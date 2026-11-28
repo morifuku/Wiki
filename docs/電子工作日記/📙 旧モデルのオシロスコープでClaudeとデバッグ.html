@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 旧モデルのオシロスコープでClaudeとデバッグ &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
+    <script src="../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/%F0%9F%93%99%20%E6%97%A7%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AE%E3%82%AA%E3%82%B7%E3%83%AD%E3%82%B9%E3%82%B3%E3%83%BC%E3%83%97%E3%81%A7Claude%E3%81%A8%E3%83%87%E3%83%90%E3%83%83%E3%82%B0.html" />
+    <link rel="icon" href="../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="🟪 雑学" href="../%E9%9B%91%E5%AD%A6/index.html" />
+    <link rel="prev" title="📙 屋内の電話線から発信者番号を抜き出す【構想のみ】" href="%F0%9F%93%99%20%E5%B1%8B%E5%86%85%E3%81%AE%E9%9B%BB%E8%A9%B1%E7%B7%9A%E3%81%8B%E3%82%89%E7%99%BA%E4%BF%A1%E8%80%85%E7%95%AA%E5%8F%B7%E3%82%92%E6%8A%9C%E3%81%8D%E5%87%BA%E3%81%99%E3%80%90%E6%A7%8B%E6%83%B3%E3%81%AE%E3%81%BF%E3%80%91.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../index.html"><img class="logo" src="../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../index.html">ホーム</a>
+    <span class="sep">»</span><a href="index.html">🟪 電子工作日記</a>
+    <span class="sep">»</span><span class="current">📙 旧モデルのオシロスコープでClaudeとデバッグ</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 電子工作日記 (6)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="%F0%9F%93%97%20%E5%8D%8A%E7%94%B0%E4%BB%98%E3%81%91%E4%BD%9C%E6%A5%AD%E6%9C%BA%E3%82%92%E6%94%B9%E9%80%A0%E3%81%97%E3%81%9F.html">📗 半田付け作業机を改造した</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%F0%9F%93%97%20%E5%A4%A9%E4%BA%95%E3%81%AE%E6%8F%9B%E6%B0%97%E5%8F%A3%E3%82%92%E5%BC%B7%E5%88%B6%E6%8E%92%E6%B0%97%E3%81%AB%E3%81%97%E3%81%9F.html">📗 天井の換気口を強制排気にした</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%F0%9F%93%97%20%E9%9B%BB%E6%BA%90%E3%82%A2%E3%83%80%E3%83%97%E3%82%BF%E3%82%92%E7%B5%B1%E5%90%88%E3%81%99%E3%82%8B.html">📗 電源アダプタを統合する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E9%9B%BB%E5%9C%A7%E9%9B%BB%E6%B5%81%E8%A8%88%E3%81%AE%E7%B9%8B%E3%81%8E%E6%96%B9.html">📙 デジタル電圧電流計の繋ぎ方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%F0%9F%93%99%20%E5%B1%8B%E5%86%85%E3%81%AE%E9%9B%BB%E8%A9%B1%E7%B7%9A%E3%81%8B%E3%82%89%E7%99%BA%E4%BF%A1%E8%80%85%E7%95%AA%E5%8F%B7%E3%82%92%E6%8A%9C%E3%81%8D%E5%87%BA%E3%81%99%E3%80%90%E6%A7%8B%E6%83%B3%E3%81%AE%E3%81%BF%E3%80%91.html">📙 屋内の電話線から発信者番号を抜き出す【構想のみ】</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 旧モデルのオシロスコープでClaudeとデバッグ</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (51)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 旧モデルのオシロスコープでClaudeとデバッグ</a><ul>
+<li><a class="reference internal" href="#q-claude-owon-sds5032e">Q: 🟩 Claudeと連携してハードウェアデバッグできるオシロスコープある？OWON SDS5032Eでできると嬉しい</a><ul>
+<li><a class="reference internal" href="#sds5032e">🟨 SDS5032E の見込み</a></li>
+<li><a class="reference internal" href="#owon-mcp">🟨 OWON 系で既に MCP 化されている例</a></li>
+<li><a class="reference internal" href="#id1">🟨 既製品で「すぐ使える」機種</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q">Q: 🟩 もしうまくインターフェースできるようになったら、どんなことができるの？波形とか、ノイズとか解析できる？</a><ul>
+<li><a class="reference internal" href="#id2">🟨 Claude ができること</a></li>
+<li><a class="reference internal" href="#id3">🟨 SDS5032E での限界</a></li>
+<li><a class="reference internal" href="#id4">🟨 向いている用途</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="claude">
+<h1>📙 旧モデルのオシロスコープでClaudeとデバッグ<a class="headerlink" href="#claude" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/29公開 2026/11/29更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/10/8</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+<li><p>写真: 秋月電子通商Webページより引用</p></li>
+</ul>
+<p><img alt="Pasted image 20261129080743" src="../_images/Pasted_image_20261129080743.png" /><br />
+<a class="reference external" href="https://akizukidenshi.com/catalog/g/g108032/">スマート・デジタルストレージオシロスコープ SDS5032E</a></p>
+<section id="q-claude-owon-sds5032e">
+<h2>Q: 🟩 Claudeと連携してハードウェアデバッグできるオシロスコープある？OWON SDS5032Eでできると嬉しい<a class="headerlink" href="#q-claude-owon-sds5032e" title="Link to this heading">¶</a></h2>
+<p>できる可能性はかなりあります。 <strong>OWON SDS5032E</strong> であれば「無理」とは限りません。</p>
+<section id="sds5032e">
+<h3>🟨 SDS5032E の見込み<a class="headerlink" href="#sds5032e" title="Link to this heading">¶</a></h3>
+<p>販売ページの仕様ではSCPI対応、通信インターフェースはUSBとLANと書かれています。SCPIが通れば、Claude Code から操作する仕組み(MCPサーバー)は薄いラッパーを書くだけで作れます。既存の汎用MCPにはSCPIのraw passthroughツールを持つものもあるので、そこに OWON 用ドライバを足す手もあります。</p>
+<p>ただし注意点が2つあります。</p>
+<ul class="simple">
+<li><p><strong>ファームウェアの世代によって違う</strong>:OWONの古い機種・古いファームは独自バイナリプロトコルしか話さないものがあります。手元の個体が SCPI に応答するかは実機で確かめる必要があります。</p></li>
+<li><p><strong>性能面の制約</strong>:帯域30MHz、2ch時125MSa/s、メモリ長はチャンネルあたり10KSaなので、取れる波形は短めです。Claude に渡す解析素材としては十分なことも多いですが、長時間のプロトコル解析には不向きです。</p></li>
+</ul>
+<p>まず試すべきは、LANでつないで本体の設定画面でIPとポートを確認し、<code class="docutils literal notranslate"><span class="pre">nc</span> <span class="pre">&lt;IP&gt;</span> <span class="pre">&lt;port&gt;</span></code> で <code class="docutils literal notranslate"><span class="pre">*IDN?</span></code> を送って応答が返るかどうかです。返ってくれば勝ち筋です。</p>
+</section>
+<section id="owon-mcp">
+<h3>🟨 OWON 系で既に MCP 化されている例<a class="headerlink" href="#owon-mcp" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>OWON VDS1022/VDS1022i USBオシロを Claude から操作する OWON-VDS1022-MCP</p></li>
+<li><p>Owon DS1102 向けの ScopeMCP(波形取得、測定値取得、設定のリモート操作)。こちらは各SCPIコマンドに4バイトのリトルエンディアン長ヘッダを付けるという OWON 独特の流儀を扱っていて、SDS5032E 用に書くときの参考になります。</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3>🟨 既製品で「すぐ使える」機種<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>新しく買う前提なら、MCPサーバーが既にある機種が楽です。</p>
+<ul class="simple">
+<li><p><strong>RIGOL DHO800/900</strong>:scopebench-mcp はRIGOL DHO800系を対象とし、DHO804Dで検証済み</p></li>
+<li><p><strong>RIGOL DS1104Z</strong>:masahiro-999/oscilloscope-mcp でAIエージェントがタイムベース、V/div、オフセット、ラベル、トリガを設定してスクリーンショットを取得した実例があります。日本語READMEもあります。</p></li>
+<li><p><strong>Siglent SDS1000X-E/2000X Plus など</strong>:ポート5025のTCPソケット経由でSCPIを送る siglent-sds-mcp</p></li>
+<li><p><strong>Teledyne LeCroy</strong>:LAN(VXI-11)またはUSB経由でSCPI制御する lecroy-mcp</p></li>
+</ul>
+<p>まずは手持ちの SDS5032E で <code class="docutils literal notranslate"><span class="pre">*IDN?</span></code> が通るか試してみてください。応答が返れば、その結果をもとに SDS5032E 用の MCP サーバーを一緒に書けます(MCPサーバーは Python が楽ですが、C++ でも組めます)。</p>
+<p>Sources:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://toolboom.com/en/digital-oscilloscope-owon-sds5032e/">OWON SDS5032E (toolboom)</a></p></li>
+<li><p><a class="reference external" href="https://www.batronix.com/shop/oscilloscopes/Owon-SDS5032E.html">Owon SDS5032E (Batronix)</a></p></li>
+<li><p><a class="reference external" href="https://glama.ai/mcp/servers/Jimbwlah/OWON-VDS1022-MCP/tree">OWON-VDS1022-MCP</a></p></li>
+<li><p><a class="reference external" href="https://glama.ai/mcp/servers/Kletternaut/ScopeMCP">ScopeMCP (Owon DS1102)</a></p></li>
+<li><p><a class="reference external" href="https://glama.ai/mcp/servers/masahiro-999/oscilloscope-mcp">masahiro-999/oscilloscope-mcp</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/scopebench-mcp/">scopebench-mcp</a></p></li>
+<li><p><a class="reference external" href="https://lobehub.com/mcp/magnusjohansson-siglent-sds-mcp">siglent-sds-mcp</a></p></li>
+<li><p><a class="reference external" href="https://pypi.org/project/lecroy-mcp/">lecroy-mcp</a></p></li>
+</ul>
+</section>
+</section>
+<section id="q">
+<h2>Q: 🟩 もしうまくインターフェースできるようになったら、どんなことができるの？波形とか、ノイズとか解析できる？<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>できます。ただ、オシロ自体が解析するというより、<strong>オシロは「目と手」、解析は Claude がPC側で行う</strong>という分担になります。Claude は生の波形データ(数千〜1万点の数値列)を受け取り、Python などで計算し、結果を言葉で説明します。</p>
+<section id="id2">
+<h3>🟨 Claude ができること<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p><strong>操作の自動化</strong></p>
+<ul class="simple">
+<li><p>タイムベース、V/div、トリガ条件などを会話で指示して設定(「CH1を立ち下がりエッジ、1.5Vでシングルトリガして」など)</p></li>
+<li><p>シングル取得を待ち、波形データやスクリーンショットを取得</p></li>
+<li><p>条件を変えながら何十回も取り直して統計を取る</p></li>
+</ul>
+<p><strong>波形・ノイズの解析</strong></p>
+<ul class="simple">
+<li><p>ノイズのRMS値、ピーク・ツー・ピーク、ヒストグラム(ガウス的か、スパイク状か)</p></li>
+<li><p>FFTによる周波数成分の特定。電源リップル、スイッチング周波数、商用50/60Hzとその高調波が乗っているかなど</p></li>
+<li><p>立ち上がり/立ち下がり時間、オーバーシュート、リンギングの周波数と減衰</p></li>
+<li><p>周期・デューティ比の揺らぎ(簡易ジッタ解析)</p></li>
+<li><p>2ch間の位相差や遅延の測定</p></li>
+</ul>
+<p><strong>デジタル信号の簡易デコード</strong></p>
+<ul class="simple">
+<li><p>UART、I2C、SPI(2本まで)をサンプル列から復号し、「このバイトでパリティエラー」「ACKが返っていない」などを指摘</p></li>
+<li><p>RS-485/RS-232 の波形品質(終端不良による反射、レベル不足)の診断</p></li>
+</ul>
+<p><strong>開発ループとの統合</strong><br />
+ここが一番おいしいところです。Claude Code がファームやC/C++のコードを修正→ビルド→実機で動かす→オシロで波形を取る→期待どおりか判定、というループを回せます。タイミング制約の確認や、修正前後の波形比較を自動でやらせられます。</p>
+</section>
+<section id="id3">
+<h3>🟨 SDS5032E での限界<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>メモリ長10Kポイント</strong>:細かい時間分解能と長い観測時間は両立しません。例えば1µs分解能なら10ms分しか取れません。長いシリアル通信のフレーム全体を高解像度で取るのは厳しいです。</p></li>
+<li><p><strong>帯域30MHz・8bit分解能</strong>:高速デジタル(数十MHz以上のクロックやエッジ)の正確な評価には力不足です。微小ノイズ(数mVレベル)は量子化に埋もれやすいので、V/divを絞って測る必要があります。</p></li>
+<li><p><strong>取得速度</strong>:LAN/USB経由の転送は遅めなので、リアルタイム監視より「トリガして取って解析」のスナップショット方式が向いています。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>🟨 向いている用途<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>制御盤まわりや組み込みなら、次のあたりはこの機種でも十分実用的です。</p>
+<ul class="simple">
+<li><p>電源ラインのリップルやノイズの原因切り分け</p></li>
+<li><p>リレーや接点のチャタリング確認</p></li>
+<li><p>RS-485 などフィールドバスの波形品質チェック</p></li>
+<li><p>センサー信号へのインバータノイズの混入確認</p></li>
+<li><p>GPIO のタイミング確認(割り込み応答時間、パルス幅)</p></li>
+</ul>
+<p>まずは <code class="docutils literal notranslate"><span class="pre">*IDN?</span></code> が通るかと、波形データ取得コマンドが使えるかを確認するところからですね。通ったら、取得→解析の最小構成から一緒に組みましょう。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="%F0%9F%93%99%20%E5%B1%8B%E5%86%85%E3%81%AE%E9%9B%BB%E8%A9%B1%E7%B7%9A%E3%81%8B%E3%82%89%E7%99%BA%E4%BF%A1%E8%80%85%E7%95%AA%E5%8F%B7%E3%82%92%E6%8A%9C%E3%81%8D%E5%87%BA%E3%81%99%E3%80%90%E6%A7%8B%E6%83%B3%E3%81%AE%E3%81%BF%E3%80%91.html"><span class="label">‹ 前へ</span><span class="title">📙 屋内の電話線から発信者番号を抜き出す【構想のみ】</span></a>
+      <a class="next" href="../%E9%9B%91%E5%AD%A6/index.html"><span class="label">次へ ›</span><span class="title">🟪 雑学</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
