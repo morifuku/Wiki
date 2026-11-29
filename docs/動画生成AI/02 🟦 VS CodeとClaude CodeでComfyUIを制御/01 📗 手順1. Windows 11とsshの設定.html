@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 Windows 11とsshの設定 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/02%20%F0%9F%9F%A6%20VS%20Code%E3%81%A8Claude%20Code%E3%81%A7ComfyUI%E3%82%92%E5%88%B6%E5%BE%A1/01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="02 📗 手順2. VS CodeからComfyUIを操作してみる" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html" />
+    <link rel="prev" title="🟦 VS CodeとClaude CodeでComfyUIを制御" href="index.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 動画生成AI</a>
+    <span class="sep">»</span><a href="index.html">🟦 VS CodeとClaude CodeでComfyUIを制御</a>
+    <span class="sep">»</span><span class="current">📗 Windows 11とsshの設定</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (6)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../01%20%F0%9F%9F%A6%20%E3%80%90%E5%85%A5%E9%96%80%E7%B7%A8%E3%80%91%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABGPU%E3%81%A7%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90/index.html">🟦 【入門編】ローカルGPUで動画生成 (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 VS CodeとClaude CodeでComfyUIを制御 (3)</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 Windows 11とsshの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html">02 📗 手順2. VS CodeからComfyUIを操作してみる</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03%20%F0%9F%93%97%20%E4%BE%BF%E5%88%A9%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89%E3%81%AE%E4%BD%9C%E6%88%90.html">📗 便利コマンドの作成</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (51)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 Windows 11とsshの設定</a><ul>
+<li><a class="reference internal" href="#windowsssh">🟨 Windowsにパスワードなしsshでログインできるようにする</a><ul>
+<li><a class="reference internal" href="#rsa">🟧 RSA鍵の登録</a></li>
+<li><a class="reference internal" href="#ssh-config">🟧 ~/.ssh/configへの追記</a></li>
+<li><a class="reference internal" href="#id1">🟧 動作確認</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#vs-codewindowsssh">🟨 VS CodeからWindowsにsshでログインできるようにする</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="windows-11ssh">
+<h1>📗 Windows 11とsshの設定<a class="headerlink" href="#windows-11ssh" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/29公開 2026/11/29更新</p>
+<section id="windowsssh">
+<h2>🟨 Windowsにパスワードなしsshでログインできるようにする<a class="headerlink" href="#windowsssh" title="Link to this heading">¶</a></h2>
+<section id="rsa">
+<h3>🟧 RSA鍵の登録<a class="headerlink" href="#rsa" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>省略。一般的な設定。</p></li>
+<li><p>adminではなく、使用するユーザに登録する。</p></li>
+</ul>
+</section>
+<section id="ssh-config">
+<h3>🟧 ~/.ssh/configへの追記<a class="headerlink" href="#ssh-config" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Host</span> <span class="n">pc13</span>
+        <span class="n">HostName</span> <span class="mf">192.168.0.113</span>
+        <span class="n">User</span> <span class="n">morif</span>
+        <span class="n">RequestTTY</span> <span class="n">yes</span>
+        <span class="n">RemoteCommand</span> <span class="n">pwsh</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Windowsにログインしたとき、PowerShell 7のシェルに入るようにする。</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3>🟧 動作確認<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">morifuku</span><span class="nd">@mac17</span> <span class="o">~</span> <span class="o">%</span> <span class="n">ssh</span> <span class="n">pc13</span>
+<span class="n">PowerShell</span> <span class="mf">7.7.0</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>無事、PowerShell 7のプロンプトがでたらOK。</p></li>
+</ul>
+</section>
+</section>
+<section id="vs-codewindowsssh">
+<h2>🟨 VS CodeからWindowsにsshでログインできるようにする<a class="headerlink" href="#vs-codewindowsssh" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>~/.ssh/configに追記したレコードを使って、VScodeのリモート接続機能を設定する</p></li>
+</ul>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="index.html"><span class="label">‹ 前へ</span><span class="title">🟦 VS CodeとClaude CodeでComfyUIを制御</span></a>
+      <a class="next" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html"><span class="label">次へ ›</span><span class="title">02 📗 手順2. VS CodeからComfyUIを操作してみる</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
