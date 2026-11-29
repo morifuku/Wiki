@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>🟦 ローカルGPUで動画生成する環境構築 &#8212; Llama in Bliss</title>
+    <title>🟦 【入門編】ローカルGPUで動画生成 &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
@@ -15,7 +15,7 @@
     <script src="../../_static/translations.js?v=4755f45a"></script>
     <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
     <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
-    <link rel="canonical" href="https://wiki.morifuku.net/%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/01%20%F0%9F%9F%A6%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABGPU%E3%81%A7%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90%E3%81%99%E3%82%8B%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89/index.html" />
+    <link rel="canonical" href="https://wiki.morifuku.net/%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/01%20%F0%9F%9F%A6%20%E3%80%90%E5%85%A5%E9%96%80%E7%B7%A8%E3%80%91%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABGPU%E3%81%A7%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90/index.html" />
     <link rel="icon" href="../../_static/llama.ico"/>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="検索" href="../../search.html" />
@@ -40,7 +40,7 @@
   <nav class="breadcrumbs" aria-label="現在位置">
     <a href="../../index.html">ホーム</a>
     <span class="sep">»</span><a href="../index.html">🟪 動画生成AI</a>
-    <span class="sep">»</span><span class="current">🟦 ローカルGPUで動画生成する環境構築</span>
+    <span class="sep">»</span><span class="current">🟦 【入門編】ローカルGPUで動画生成</span>
   </nav>
 </header>
 <div class="page">
@@ -59,7 +59,7 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (5)</a><ul class="current">
-<li class="toctree-l2 current"><a class="current reference internal" href="#">🟦 ローカルGPUで動画生成する環境構築 (3)</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">🟦 【入門編】ローカルGPUで動画生成 (3)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="00%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABGPU%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI.html">📙 概要1. ローカルGPUで使える動画生成AI</a></li>
 <li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20MiniMax%20H3%E3%81%A8%E3%81%AF.html">📙 概要2. MiniMax H3とは</a></li>
 <li class="toctree-l3"><a class="reference internal" href="10%20%F0%9F%93%97%20Windows%E6%A9%9F%E3%81%AB%E4%B8%AD%E5%8F%A4GPU%E5%85%A5%E3%82%8C%E3%81%A6MiniMax%20H3%E7%92%B0%E5%A2%83%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F.html">📗 Windows機に中古GPU入れてMiniMax H3環境を作った</a></li>
@@ -80,7 +80,7 @@
   <main class="body" role="main">
     
   <section class="tex2jax_ignore mathjax_ignore" id="gpu">
-<h1>🟦 ローカルGPUで動画生成する環境構築<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h1>
+<h1>🟦 【入門編】ローカルGPUで動画生成<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h1>
 <div class="toctree-wrapper compound">
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="00%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABGPU%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI.html">📙 概要1. ローカルGPUで使える動画生成AI</a></li>
