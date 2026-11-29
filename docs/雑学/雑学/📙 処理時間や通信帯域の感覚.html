@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 処理時間や通信帯域の感覚 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E9%9B%91%E5%AD%A6/%E9%9B%91%E5%AD%A6/%F0%9F%93%99%20%E5%87%A6%E7%90%86%E6%99%82%E9%96%93%E3%82%84%E9%80%9A%E4%BF%A1%E5%B8%AF%E5%9F%9F%E3%81%AE%E6%84%9F%E8%A6%9A.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="📙 叩かれ続けて強くなるパスワード管理サービス" href="%F0%9F%93%99%20%E5%8F%A9%E3%81%8B%E3%82%8C%E7%B6%9A%E3%81%91%E3%81%A6%E5%BC%B7%E3%81%8F%E3%81%AA%E3%82%8B%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E7%AE%A1%E7%90%86%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9.html" />
+    <link rel="prev" title="📙 円柱とコラムの関係" href="%F0%9F%93%99%20%E5%86%86%E6%9F%B1%E3%81%A8%E3%82%B3%E3%83%A9%E3%83%A0%E3%81%AE%E9%96%A2%E4%BF%82.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="index.html">🟦 その他</a>
+    <span class="sep">»</span><span class="current">📙 処理時間や通信帯域の感覚</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 雑学 (52)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../AI%E9%9B%91%E5%AD%A6/index.html">🟦 AI雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E9%9B%91%E5%AD%A6/index.html">🟦 ネットワーク雑学 (14)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E9%9B%91%E5%AD%A6/index.html">🟦 ロボット雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E5%8C%96%E5%AD%A6%E3%81%AE%E9%9B%91%E5%AD%A6/index.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 その他 (13)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E9%87%8F%E7%94%A3%E8%A8%98%E4%BA%8B%E3%81%8C%E6%B0%BE%E6%BF%AB%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B.html">📙 AI量産記事が氾濫している</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20RAID%206%E3%81%AENAS.html">📙 RAID 6のNAS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%82%AF%E3%83%9E%E9%A7%86%E9%99%A4%E3%81%AE%E5%B8%82%E5%BD%B9%E6%89%80%E3%81%B8%E3%81%AE%E8%8B%A6%E6%83%85%E9%9B%BB%E8%A9%B1%E3%82%92AI%E3%81%A7%E6%8D%8C%E3%81%8F.html">📙 クマ駆除の市役所への苦情電話をAIで捌く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%84%E3%82%A1%E3%83%A9%E3%83%88%E3%82%A5%E3%82%B9%E3%83%88%E3%83%A9%E3%81%AF%E3%81%8B%E3%81%8F%E8%AA%9E%E3%82%8A%E3%81%8D.html">📙 ツァラトゥストラはかく語りき</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%87%E3%83%BC%E3%82%BF%E3%82%BB%E3%83%B3%E3%82%BF%E3%83%BC%E3%81%AE%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97%E9%9B%BB%E6%BA%90.html">📙 データセンターのバックアップ電源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%8F%E3%83%83%E3%82%AB%E3%82%BD%E3%83%B3%E9%81%8B%E7%94%A8%E3%81%A8%E3%82%A2%E3%82%A4%E3%83%87%E3%82%A2.html">📙 ハッカソン運用とアイデア</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%A2%E3%83%AA%E3%82%B5%E3%83%AF%E3%83%95%E3%82%A9%E3%83%B3%E3%83%88.html">📙 モリサワフォント</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E4%B8%8D%E7%A2%BA%E5%AE%9A%E6%80%A7%E5%8E%9F%E7%90%86.html">📙 不確定性原理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%86%86%E5%B1%B1%E5%BF%9C%E6%8C%99%E3%81%AE%E9%81%8A%E8%99%8E%E5%9B%B3.html">📙 円山応挙の遊虎図</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%86%86%E6%9F%B1%E3%81%A8%E3%82%B3%E3%83%A9%E3%83%A0%E3%81%AE%E9%96%A2%E4%BF%82.html">📙 円柱とコラムの関係</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 処理時間や通信帯域の感覚</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%8F%A9%E3%81%8B%E3%82%8C%E7%B6%9A%E3%81%91%E3%81%A6%E5%BC%B7%E3%81%8F%E3%81%AA%E3%82%8B%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E7%AE%A1%E7%90%86%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9.html">📙 叩かれ続けて強くなるパスワード管理サービス</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%9C%B0%E6%96%B9%E9%81%B8%E6%8C%99%E3%81%AE%E8%90%BD%E9%81%B8%E5%B8%B8%E9%80%A3%E3%81%AE%E8%B3%87%E9%87%91%E6%BA%90.html">📙 地方選挙の落選常連の資金源</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 処理時間や通信帯域の感覚</a><ul>
+<li><a class="reference internal" href="#q-15ghzcpu51000110001">🟩 Q: 1ナノ秒は5GHzのCPUが５クロック分動くだけで、何もできないかんじだけど、1000倍の1マイクロ秒だとまとまった処理ができて、さらに1000倍の1ミリ秒だとひと仕事片付くイメージ</a></li>
+<li><a class="reference internal" href="#q-116kbps">🟩 Q: 1人分の音声通話の帯域が16kbpsなので。。。</a></li>
+<li><a class="reference internal" href="#q">🟩 Q: 携帯のハンドオーバーの時、基地局が音声データをバッファリングしたり、それを隣の基地局に転送するのは大したコストではないと聞いた</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 処理時間や通信帯域の感覚<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/29公開 2026/11/29更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/11/29</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-15ghzcpu51000110001">
+<h2>🟩 Q: 1ナノ秒は5GHzのCPUが５クロック分動くだけで、何もできないかんじだけど、1000倍の1マイクロ秒だとまとまった処理ができて、さらに1000倍の1ミリ秒だとひと仕事片付くイメージ<a class="headerlink" href="#q-15ghzcpu51000110001" title="Link to this heading">¶</a></h2>
+<p>その感覚、かなり正確だと思います。少し補足すると、もっと実感が湧くかもしれません。</p>
+<p><strong>1ns（5クロック）</strong><br />
+スーパースカラで IPC が 4 前後出たとしても、命令 20 個ぐらいです。L1キャッシュに1回ヒットすれば終わり、という時間です。光でも 30cm しか進まないので、「なにもできない」というより「1手打てるかどうか」ですね。DRAM アクセスは 60〜100ns かかるので、キャッシュミスを1回するだけで 1ns 単位の世界では大事件になります。</p>
+<p><strong>1μs（5,000クロック）</strong><br />
+数千〜1万命令くらいで、関数をいくつか呼んでデータを整形できる程度です。システムコールの往復やコンテキストスイッチ（数μs）、mutex の競合でカーネルに入る、RDMA の片道〜往復などがこの帯域に入ります。DPDK が割り込みやカーネルを避けるのは、このμs単位の「まとまった処理」の予算をオーバーヘッドで使い切りたくないからだ、と言えます。光は 300m 進みます。</p>
+<p><strong>1ms（500万クロック）</strong><br />
+千万命令級なので、たしかに「ひと仕事」です。PLC の1スキャン、NVMe の重めの I/O、OS のタイマ tick、同一データセンタ外とのネットワーク往復などがこのくらいです。光は 300km なので、東京から名古屋の手前あたりまで届きます。</p>
+<p><strong>人間の時間に置き換えると</strong><br />
+<mark>1クロックを1秒とすると、だいたいこうなります。</mark></p>
+<ul class="simple">
+<li><p><mark>1ns ≈ 5秒：まばたきして息を吸うくらい</mark></p></li>
+<li><p><mark>1μs ≈ 83分：映画を1本観られる</mark></p></li>
+<li><p><mark>1ms ≈ 58日：ちょっとしたプロジェクトが1つ終わる</mark></p></li>
+</ul>
+<p>この置き換えだと、DRAM アクセス1回は「8分ほど待たされる」ことになります。キャッシュミスが痛いのがよくわかります。</p>
+</section>
+<section id="q-116kbps">
+<h2>🟩 Q: 1人分の音声通話の帯域が16kbpsなので。。。<a class="headerlink" href="#q-116kbps" title="Link to this heading">¶</a></h2>
+<p>その流れだと「16Gbpsで100万人」が続きますね。人数で考えるとスケール感がつかみやすいです。</p>
+<p><strong>16kbps（1人の通話）</strong><br />
+G.728 がちょうど16kbpsで、G.729 なら8kbpsです。昔ながらの G.711 は64kbpsで、125μs（8kHz）ごとに8bitを1サンプル送ります。電話網の「125μs」というリズムは、さっきの時間スケールで言うと「まとまった処理が数十回できる間隔」にあたります。1ms分の音声は16kbpsならわずか16bitで、2バイトにしかなりません。だからRTPでは20ms分くらいをまとめて1パケットにします。</p>
+<p><strong>16Mbps（1000人分）</strong><br />
+通話1000本ぶんは、だいたい4K動画1本（15〜25Mbps）と同じくらいです。今は家庭の1本の動画ストリームが、昔の中規模交換機のトランクに相当するわけです。</p>
+<p><strong>16Gbps（100万人分）</strong><br />
+県庁所在地クラスの都市全員が同時に話しても収まる帯域です。それでもPCIe 4.0のレーン1本（16GT/s）程度で、ご自宅のNURO 2Gの8倍です。5GHzのCPUから見ると、1クロックあたり約3bitしか流れてきません。CPUにとっては「100万人の会話」でもすき間だらけです。</p>
+<p><strong>さらに1000倍の16Tbps（10億人分）</strong><br />
+海底ケーブル1本がだいたいこの桁（数十〜数百Tbps）です。地球上の人口の1割強がいっせいに電話しても、ケーブル1本で運べてしまいます。</p>
+<p>時間の話と組み合わせると、「CPUは1ns単位で動き、音声は125μs単位で1サンプル」なので、両者のあいだには約10万倍の差があります。1台のサーバで何万本もの通話をさばけるのは、この差があるからです。</p>
+</section>
+<section id="q">
+<h2>🟩 Q: 携帯のハンドオーバーの時、基地局が音声データをバッファリングしたり、それを隣の基地局に転送するのは大したコストではないと聞いた<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>そのとおりで、数字にすると本当に小さいです。</p>
+<p><strong>どれだけ溜まるか</strong><br />
+VoLTEのコーデック（AMR-WB 12.65kbps、EVS 13.2kbps）では、20msの1フレームが30〜40バイトほどです。ハンドオーバー中に途切れる時間はLTEで数十ms程度なので、仮に100ms分を溜めても5フレーム、ヘッダ込みで数百バイトにしかなりません。ヘッダはROHCで圧縮されていることが多く、実際はもっと小さくなります。同じ基地局で1000人が同時にハンドオーバーしても数百KBで、基地局のメモリから見れば誤差の範囲です。</p>
+<p><strong>転送のしくみ</strong><br />
+LTEのX2ハンドオーバーでは、元のeNBがまだ届けていないPDCPのパケットを、X2上のGTP-Uトンネルで隣のeNBへ送ります（data forwarding）。バックホールは数Gbps級あるので、数百バイトを送るのは一瞬です。経路の切り替え（Path Switch）が終わってコアからの流れが新しい基地局に直接向くまでの、つなぎの役目です。5GのXnでも基本は同じです。</p>
+<p><strong>実際にコストがかかるところ</strong><br />
+重いのはデータ量ではなく、次のような制御とタイミングです。</p>
+<ul class="simple">
+<li><p>RRCの再設定と、端末を新しいセルに同期させること</p></li>
+<li><p>ランダムアクセスの手順</p></li>
+<li><p>MME/AMFやS-GW/UPFへ経路の切り替えを通知するシグナリング</p></li>
+<li><p>順番が入れ替わらないようにパケットを並べ直すこと</p></li>
+</ul>
+<p>音声の場合はさらに事情があり、遅れて届いたフレームは受信側のジッタバッファで捨てられてしまいます。転送されても間に合わなければ意味がなく、音質を決めるのは「どれだけ溜められるか」より「切れている時間をどれだけ短くできるか」です。</p>
+<p>5G（Rel-16）の <strong>DAPS ハンドオーバー</strong>はこの考えをさらに進めたもので、新旧2つの基地局に同時につないだまま切り替え、途切れをほぼ0msにします。帯域やメモリをぜいたくに使っても、時間の短さを優先するやり方です。</p>
+<p>さきほどのスケールで言えば、データは数百バイトで帯域的にはタダ同然、本当の勝負は数十msという時間をどれだけ削れるかです。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="%F0%9F%93%99%20%E5%86%86%E6%9F%B1%E3%81%A8%E3%82%B3%E3%83%A9%E3%83%A0%E3%81%AE%E9%96%A2%E4%BF%82.html"><span class="label">‹ 前へ</span><span class="title">📙 円柱とコラムの関係</span></a>
+      <a class="next" href="%F0%9F%93%99%20%E5%8F%A9%E3%81%8B%E3%82%8C%E7%B6%9A%E3%81%91%E3%81%A6%E5%BC%B7%E3%81%8F%E3%81%AA%E3%82%8B%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89%E7%AE%A1%E7%90%86%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9.html"><span class="label">次へ ›</span><span class="title">📙 叩かれ続けて強くなるパスワード管理サービス</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
