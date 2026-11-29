@@ -63,7 +63,7 @@
 <li class="toctree-l2 current"><a class="current reference internal" href="#">🟦 VS CodeとClaude CodeでComfyUIを制御 (3)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順1. Windows 11とsshの設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html">📗 手順2. VS CodeからComfyUIを操作してみる</a></li>
-<li class="toctree-l3"><a class="reference internal" href="03%20%F0%9F%93%97%20CLI%E3%81%A7ComfyUI%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99.html">📗 CLIでComfyUIを動かす</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03%20%F0%9F%93%97%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.html">📗 pythonスクリプトでComfyUIを動かす</a></li>
 </ul>
 </li>
 </ul>
@@ -80,9 +80,13 @@
   <ul>
 <li><a class="reference internal" href="#">🟦 VS CodeとClaude CodeでComfyUIを制御</a><ul>
 <li><a class="reference internal" href="#id1">🟩 概要</a></li>
-<li><a class="reference internal" href="#id2">🟩 制約事項（できないこともある）</a><ul>
-<li><a class="reference internal" href="#id3">🟨 ワークフローファイル形式</a></li>
-<li><a class="reference internal" href="#id4">🟨 その他</a></li>
+<li><a class="reference internal" href="#comfyuipython">🟩 ComfyUIをpythonスクリプトで操作</a><ul>
+<li><a class="reference internal" href="#id2">🟨 生成された画像</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">🟩 制約事項（できないこともある）</a><ul>
+<li><a class="reference internal" href="#id4">🟨 ワークフローファイル形式</a></li>
+<li><a class="reference internal" href="#id5">🟨 その他</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#contents">🟩 Contents:</a></li>
@@ -110,18 +114,59 @@
 </li>
 </ul>
 </section>
+<section id="comfyuipython">
+<h2>🟩 ComfyUIをpythonスクリプトで操作<a class="headerlink" href="#comfyuipython" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Claude Codeにpythonのスクリプトを書いてもらった。 こんなUIが欲しかった。</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PS C:\Users\morif\Comfy@pc13\script&gt; python comfy_status.py
+ComfyUI  : http://127.0.0.1:8188  稼働中
+Version  : ComfyUI 0.46.4 / PyTorch 2.12.1+cu130 / Python 3.13.12
+RAM      : 空き 50.3 GB / 63.9 GB
+GPU      : cuda:0 NVIDIA GeForce RTX 3060 : cudaMallocAsync
+VRAM     : 使用 1.1 GB / 12.0 GB（torch 確保 0.0 GB）
+Input    : C:\Users\morif\Stage\Comfy@pc13\INPUT
+Output   : C:\Users\morif\Stage\Comfy@pc13\OUTPUT
+Queue    : 実行中 0 / 待ち 0
+
+PS C:\Users\morif\Comfy@pc13\script&gt; python comfy_run.py workflows\zimage_turbo_t2i_api.json --set "Prompt.text=桜並木と富士山" --seed random 
+ワークフロー: workflows\zimage_turbo_t2i_api.json（10 ノード）
+  設定 5.text = "桜並木と富士山"
+  seed 8.seed = 839306585527979
+キュー登録: 36fe5505-bf53-4b9b-bbfe-0b9298e82fef（待ち 5 番）
+  実行中 [3] VAE                                                         
+  実行中 [7] Size                                                        
+  実行中 [2] TextEncoder                                                 
+  実行中 [5] Prompt                                                      
+  実行中 [6] Negative                                                    
+  実行中 [1] Model                                                       
+  実行中 [4] Shift                                                       
+  実行中 [8] Sampler                                                     
+  実行中 [9] Decode                                                      
+  実行中 [10] Save                                                       
+
+完了（26.2 秒）
+  出力: C:\Users\morif\Stage\Comfy@pc13\OUTPUT\script\zimage_00002_.png
+PS C:\Users\morif\Stage\Comfy@pc13\script&gt; 
+</pre></div>
+</div>
 <section id="id2">
-<h2>🟩 制約事項（できないこともある）<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h3>🟨 生成された画像<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p><img alt="Pasted image 20261129204140" class="zoomable" src="../../_images/Pasted_image_20261129204140.png" style="width: 559px;" /></p>
+</section>
+</section>
 <section id="id3">
-<h3>🟨 ワークフローファイル形式<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<h2>🟩 制約事項（できないこともある）<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id4">
+<h3>🟨 ワークフローファイル形式<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <p>ワークフローが記述されたJSONファイルには、 <strong>API形式</strong> と <strong>UI形式</strong> がある。VS Codeは <strong>API形式</strong> のワークフローファイルを扱う。ComfiUI Desktopで編集された <strong>UI形式</strong> のワークフローファイルは、以下の方法で <strong>API形式</strong> に変換する必要がある。また、サブグラフや Set/Get ノード、一部のカスタムノードはうまく変換できないケースもある。</p>
 <ul class="simple">
 <li><p><strong>方法A（確実）：</strong> ComfyUI の画面で「Export (API)」を選んで保存します。</p></li>
 <li><p><strong>方法B（自動）：</strong> UI 形式をスクリプトで API 形式に変換します。簡単なワークフローなら変換できますが、うまく変換できないこともあります。</p></li>
 </ul>
 </section>
-<section id="id4">
-<h3>🟨 その他<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id5">
+<h3>🟨 その他<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <p>ComfyUI時起動時の、「アップデート確認と実行」や「プロファイル選択」等も、VSCodeからは実行できない。イマイチだが、当面は二刀流になる予定。</p>
 </section>
 </section>
@@ -131,7 +176,7 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順1. Windows 11とsshの設定</a></li>
 <li class="toctree-l1"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html">📗 手順2. VS CodeからComfyUIを操作してみる</a></li>
-<li class="toctree-l1"><a class="reference internal" href="03%20%F0%9F%93%97%20CLI%E3%81%A7ComfyUI%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99.html">📗 CLIでComfyUIを動かす</a></li>
+<li class="toctree-l1"><a class="reference internal" href="03%20%F0%9F%93%97%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.html">📗 pythonスクリプトでComfyUIを動かす</a></li>
 </ul>
 </div>
 </section>
