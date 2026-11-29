@@ -20,7 +20,7 @@
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="検索" href="../../search.html" />
     <link rel="next" title="🟪 FPGA回路生成AI" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html" />
-    <link rel="prev" title="02 📗 手順2. VS CodeからComfyUIを操作してみる" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html" />
+    <link rel="prev" title="📗 手順2. VS CodeからComfyUIを操作してみる" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
 <script defer src="../../_static/pagetoc.js"></script>
@@ -62,8 +62,8 @@
 <li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (6)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../01%20%F0%9F%9F%A6%20%E3%80%90%E5%85%A5%E9%96%80%E7%B7%A8%E3%80%91%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABGPU%E3%81%A7%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90/index.html">🟦 【入門編】ローカルGPUで動画生成 (3)</a></li>
 <li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 VS CodeとClaude CodeでComfyUIを制御 (3)</a><ul class="current">
-<li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Windows 11とsshの設定</a></li>
-<li class="toctree-l3"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html">02 📗 手順2. VS CodeからComfyUIを操作してみる</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順1. Windows 11とsshの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html">📗 手順2. VS CodeからComfyUIを操作してみる</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">📗 便利コマンドの作成</a></li>
 </ul>
 </li>
@@ -76,17 +76,6 @@
 </ul>
 
 </nav>
-<nav class="pagetoc" aria-labelledby="pagetoc-label">
-  <h3 id="pagetoc-label">このページの目次</h3>
-  <ul>
-<li><a class="reference internal" href="#">📗 便利コマンドの作成</a><ul>
-<li><a class="reference internal" href="#id2">前提：ワークフローの形式について</a></li>
-<li><a class="reference internal" href="#python">作れるスクリプト（Python、追加パッケージなし）</a></li>
-</ul>
-</li>
-</ul>
-
-</nav>
   </aside>
   <div class="content">
   <main class="body" role="main">
@@ -94,17 +83,6 @@
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>📗 便利コマンドの作成<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p class="page-dates">2026/11/29公開 2026/11/29更新</p>
-<p>作れるものを、用途ごとにまとめました。</p>
-<section id="id2">
-<h2>前提：ワークフローの形式について<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
-<p>手元のワークフロー JSON は<strong>すべて画面（UI）用の形式</strong>でした。API から実行するには「API 形式」の JSON が必要です。MiniMax H3 の 3 本はサブグラフも使っています。</p>
-<ul class="simple">
-<li><p><strong>方法A（確実）：</strong> ComfyUI の画面で「Export (API)」を選んで保存し、それをスクリプトで使います。</p></li>
-<li><p><strong>方法B（自動）：</strong> UI 形式の JSON をスクリプトで API 形式に変換します。簡単なワークフローなら変換できますが、サブグラフや Set/Get ノード、一部のカスタムノードはうまく変換できないことがあります。</p></li>
-</ul>
-</section>
-<section id="python">
-<h2>作れるスクリプト（Python、追加パッケージなし）<a class="headerlink" href="#python" title="Link to this heading">¶</a></h2>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>スクリプト</p></th>
@@ -138,15 +116,12 @@
 </tr>
 </tbody>
 </table>
-<p>最初は <strong><code class="docutils literal notranslate"><span class="pre">comfy_status</span></code> + <code class="docutils literal notranslate"><span class="pre">comfy_run</span></code> + <code class="docutils literal notranslate"><span class="pre">comfy_info</span></code> + <code class="docutils literal notranslate"><span class="pre">comfy_queue</span></code></strong> の 4 本を作るのがおすすめです。ほかの 3 本はその後に追加できます。</p>
-<p>どれを作りますか？また、最初に動作確認するワークフロー（例：Book-SD-MasterGuide の <code class="docutils literal notranslate"><span class="pre">workflow_t2i_hires-fix</span></code>、または MiniMax H3）を決めてもらえれば、それで試しながら仕上げます。</p>
-</section>
 </section>
 
 
   </main>
     <nav class="prev-next" aria-label="前後のページ">
-      <a class="prev" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html"><span class="label">‹ 前へ</span><span class="title">02 📗 手順2. VS CodeからComfyUIを操作してみる</span></a>
+      <a class="prev" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html"><span class="label">‹ 前へ</span><span class="title">📗 手順2. VS CodeからComfyUIを操作してみる</span></a>
       <a class="next" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html"><span class="label">次へ ›</span><span class="title">🟪 FPGA回路生成AI</span></a>
     </nav>
   </div>
