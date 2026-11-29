@@ -94,7 +94,7 @@
   <ul>
 <li><a class="reference internal" href="#">📙 処理時間や通信帯域の感覚</a><ul>
 <li><a class="reference internal" href="#q-15ghzcpu51000110001">🟩 Q: 1ナノ秒は5GHzのCPUが５クロック分動くだけで、何もできないかんじだけど、1000倍の1マイクロ秒だとまとまった処理ができて、さらに1000倍の1ミリ秒だとひと仕事片付くイメージ</a></li>
-<li><a class="reference internal" href="#q-116kbps">🟩 Q: 1人分の音声通話の帯域が16kbpsなので。。。</a></li>
+<li><a class="reference internal" href="#q-16kbps116mbps1000">🟩 Q: 16kbpsで1人分の音声通話の帯域なので、16Mbpsで1000人分、</a></li>
 <li><a class="reference internal" href="#q">🟩 Q: 携帯電話のハンドオーバーの時、基地局で音声データをバッファリングしたり、それを隣の基地局に転送するのは大したコストではないと聞いた</a></li>
 </ul>
 </li>
@@ -132,8 +132,8 @@
 </ul>
 <p>この置き換えだと、DRAM アクセス1回は「8分ほど待たされる」ことになります。キャッシュミスが痛いのがよくわかります。</p>
 </section>
-<section id="q-116kbps">
-<h2>🟩 Q: 1人分の音声通話の帯域が16kbpsなので。。。<a class="headerlink" href="#q-116kbps" title="Link to this heading">¶</a></h2>
+<section id="q-16kbps116mbps1000">
+<h2>🟩 Q: 16kbpsで1人分の音声通話の帯域なので、16Mbpsで1000人分、<a class="headerlink" href="#q-16kbps116mbps1000" title="Link to this heading">¶</a></h2>
 <p>その流れだと「16Gbpsで100万人」が続きますね。人数で考えるとスケール感がつかみやすいです。</p>
 <p><strong>16kbps（1人の通話）</strong><br />
 G.728 がちょうど16kbpsで、G.729 なら8kbpsです。昔ながらの G.711 は64kbpsで、125μs（8kHz）ごとに8bitを1サンプル送ります。電話網の「125μs」というリズムは、さっきの時間スケールで言うと「まとまった処理が数十回できる間隔」にあたります。1ms分の音声は16kbpsならわずか16bitで、2バイトにしかなりません。だからRTPでは20ms分くらいをまとめて1パケットにします。</p>
