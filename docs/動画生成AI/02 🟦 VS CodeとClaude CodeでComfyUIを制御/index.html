@@ -80,7 +80,7 @@
   <ul>
 <li><a class="reference internal" href="#">🟦 VS CodeとClaude CodeでComfyUIを制御</a><ul>
 <li><a class="reference internal" href="#id1">🟩 概要</a></li>
-<li><a class="reference internal" href="#comfyuipython">🟩 ComfyUIをpythonスクリプトで操作</a><ul>
+<li><a class="reference internal" href="#pythoncomfyui">🟩 pythonスクリプトによるComfyUIの操作例</a><ul>
 <li><a class="reference internal" href="#id2">🟨 生成された画像</a></li>
 </ul>
 </li>
@@ -114,8 +114,8 @@
 </li>
 </ul>
 </section>
-<section id="comfyuipython">
-<h2>🟩 ComfyUIをpythonスクリプトで操作<a class="headerlink" href="#comfyuipython" title="Link to this heading">¶</a></h2>
+<section id="pythoncomfyui">
+<h2>🟩 pythonスクリプトによるComfyUIの操作例<a class="headerlink" href="#pythoncomfyui" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Claude Codeにpythonのスクリプトを書いてもらった。 こんなUIが欲しかった。</p></li>
 </ul>
@@ -125,8 +125,8 @@ Version  : ComfyUI 0.46.4 / PyTorch 2.12.1+cu130 / Python 3.13.12
 RAM      : 空き 50.3 GB / 63.9 GB
 GPU      : cuda:0 NVIDIA GeForce RTX 3060 : cudaMallocAsync
 VRAM     : 使用 1.1 GB / 12.0 GB（torch 確保 0.0 GB）
-Input    : C:\Users\morif\Stage\Comfy@pc13\INPUT
-Output   : C:\Users\morif\Stage\Comfy@pc13\OUTPUT
+Input    : C:\Users\morif\Comfy@pc13\INPUT
+Output   : C:\Users\morif\Comfy@pc13\OUTPUT
 Queue    : 実行中 0 / 待ち 0
 
 PS C:\Users\morif\Comfy@pc13\script&gt; python comfy_run.py workflows\zimage_turbo_t2i_api.json --set "Prompt.text=桜並木と富士山" --seed random 
@@ -146,8 +146,8 @@ PS C:\Users\morif\Comfy@pc13\script&gt; python comfy_run.py workflows\zimage_tur
   実行中 [10] Save                                                       
 
 完了（26.2 秒）
-  出力: C:\Users\morif\Stage\Comfy@pc13\OUTPUT\script\zimage_00002_.png
-PS C:\Users\morif\Stage\Comfy@pc13\script&gt; 
+  出力: C:\Users\morif\Comfy@pc13\OUTPUT\script\zimage_00002_.png
+PS C:\Users\morif\Comfy@pc13\script&gt; 
 </pre></div>
 </div>
 <section id="id2">
