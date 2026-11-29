@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 CLIでComfyUIを動かす &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/02%20%F0%9F%9F%A6%20VS%20Code%E3%81%A8Claude%20Code%E3%81%A7ComfyUI%E3%82%92%E5%88%B6%E5%BE%A1/03%20%F0%9F%93%97%20CLI%E3%81%A7ComfyUI%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="🟪 FPGA回路生成AI" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html" />
+    <link rel="prev" title="📗 手順2. VS CodeからComfyUIを操作してみる" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 動画生成AI</a>
+    <span class="sep">»</span><a href="index.html">🟦 VS CodeとClaude CodeでComfyUIを制御</a>
+    <span class="sep">»</span><span class="current">📗 CLIでComfyUIを動かす</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (6)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../01%20%F0%9F%9F%A6%20%E3%80%90%E5%85%A5%E9%96%80%E7%B7%A8%E3%80%91%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABGPU%E3%81%A7%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90/index.html">🟦 【入門編】ローカルGPUで動画生成 (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 VS CodeとClaude CodeでComfyUIを制御 (3)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順1. Windows 11とsshの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html">📗 手順2. VS CodeからComfyUIを操作してみる</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 CLIでComfyUIを動かす</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (51)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 CLIでComfyUIを動かす</a><ul>
+<li><a class="reference internal" href="#comfyui">🟩 ComfyUI 操作スクリプト</a><ul>
+<li><a class="reference internal" href="#comfy-status-py">🟨 comfy_status.py — 状態確認</a></li>
+<li><a class="reference internal" href="#comfy-info-py">🟨 comfy_info.py — 調べる</a></li>
+<li><a class="reference internal" href="#comfy-run-py">🟨 comfy_run.py — 実行</a></li>
+<li><a class="reference internal" href="#comfy-queue-py">🟨 comfy_queue.py — キュー操作</a></li>
+<li><a class="reference internal" href="#api">🟨 ワークフローは API 形式が必要</a></li>
+<li><a class="reference internal" href="#id1">🟨 お試しワークフロー</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">🟩 実際に使ってみる</a><ul>
+<li><a class="reference internal" href="#id3">🟨 生成された画像</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="clicomfyui">
+<h1>📗 CLIでComfyUIを動かす<a class="headerlink" href="#clicomfyui" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/29公開 2026/11/29更新</p>
+<p>Claudeに以下のコマンドを作ってもらった。pythonで書かれている。PowerShellからコマンドをCLIでたたく感じで、いろいろ操作できる。</p>
+<section id="comfyui">
+<h2>🟩 ComfyUI 操作スクリプト<a class="headerlink" href="#comfyui" title="Link to this heading">¶</a></h2>
+<p>ComfyUI（Comfy Desktop の morifuku インスタンス）を API から操作するスクリプト。<br />
+Python 標準ライブラリだけで動く。接続先は環境変数 <code class="docutils literal notranslate"><span class="pre">COMFY_URL</span></code> で変更できる（既定 <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:8188</span></code>）。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>スクリプト</p></th>
+<th class="head"><p>できること</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comfy_status.py</span></code></p></td>
+<td><p>サーバーが動いているか、VRAM の空き、キューの状況を表示</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comfy_run.py</span></code></p></td>
+<td><p>API 形式のワークフローを実行して進み具合を表示し、出力ファイルの場所を表示。プロンプト・シード・入力画像・ステップ数などをコマンドで指定できる（例：<code class="docutils literal notranslate"><span class="pre">--set</span> <span class="pre">6.text=&quot;a</span> <span class="pre">cat&quot;</span> <span class="pre">--seed</span> <span class="pre">random</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comfy_batch.py</span></code></p></td>
+<td><p>1 つのワークフローを条件を変えながら連続で実行（シードを 10 個、プロンプト一覧、INPUT の画像を全部、など）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comfy_queue.py</span></code></p></td>
+<td><p>キューの一覧表示、中断（interrupt）、全消去、VRAM の解放（<code class="docutils literal notranslate"><span class="pre">/free</span></code>）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comfy_history.py</span></code></p></td>
+<td><p>最近の実行結果と、各実行で使ったパラメータを確認</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comfy_info.py</span></code></p></td>
+<td><p>ワークフローの中で変更できる項目（ノード ID と入力名）の一覧や、使えるモデル・ノード名を表示。<code class="docutils literal notranslate"><span class="pre">--set</span></code> で何を指定すればいいか調べるときに使う</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comfy_ui2api.py</span></code></p></td>
+<td><p>方法B の変換ツール（簡単なワークフロー向け）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comfy_launch.ps1</span></code></p></td>
+<td><p>Comfy Desktop を VS Code から起動（Launch ボタンだけは手で押す必要あり）</p></td>
+</tr>
+</tbody>
+</table>
+<p>先に Comfy Desktop で morifuku インスタンスを Launch しておくこと。</p>
+<section id="comfy-status-py">
+<h3>🟨 comfy_status.py — 状態確認<a class="headerlink" href="#comfy-status-py" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">comfy_status</span><span class="o">.</span><span class="n">py</span>          <span class="c1"># バージョン、VRAM、入出力フォルダ、キュー</span>
+<span class="n">python</span> <span class="n">comfy_status</span><span class="o">.</span><span class="n">py</span> <span class="o">--</span><span class="n">json</span>   <span class="c1"># system_stats をそのまま</span>
+</pre></div>
+</div>
+</section>
+<section id="comfy-info-py">
+<h3>🟨 comfy_info.py — 調べる<a class="headerlink" href="#comfy-info-py" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">workflow</span> <span class="n">workflows</span>\<span class="n">zimage_turbo_t2i_api</span><span class="o">.</span><span class="n">json</span>   <span class="c1"># 変更できる入力（--set に使う名前）</span>
+<span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">models</span>             <span class="c1"># モデルフォルダ一覧</span>
+<span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">models</span> <span class="n">loras</span>       <span class="c1"># フォルダ内のモデル</span>
+<span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">nodes</span> <span class="n">upscale</span>      <span class="c1"># ノード検索</span>
+<span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">node</span> <span class="n">KSampler</span>      <span class="c1"># ノードの入力と選択肢</span>
+</pre></div>
+</div>
+</section>
+<section id="comfy-run-py">
+<h3>🟨 comfy_run.py — 実行<a class="headerlink" href="#comfy-run-py" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span> <span class="n">WF</span><span class="o">.</span><span class="n">json</span>
+<span class="n">python</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span> <span class="n">WF</span><span class="o">.</span><span class="n">json</span> <span class="o">--</span><span class="nb">set</span> <span class="s2">"Prompt.text=夕焼けの海辺を歩く柴犬"</span> <span class="o">--</span><span class="nb">set</span> <span class="n">Size</span><span class="o">.</span><span class="n">width</span><span class="o">=</span><span class="mi">768</span> <span class="o">--</span><span class="n">seed</span> <span class="n">random</span>
+<span class="n">python</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span> <span class="n">WF</span><span class="o">.</span><span class="n">json</span> <span class="o">--</span><span class="n">image</span> <span class="n">LoadImage</span><span class="o">=..</span>\<span class="n">INPUT</span>\<span class="n">girl</span><span class="o">.</span><span class="n">jpg</span>     <span class="c1"># アップロードして設定</span>
+<span class="n">python</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span> <span class="n">WF</span><span class="o">.</span><span class="n">json</span> <span class="o">--</span><span class="n">count</span> <span class="mi">4</span> <span class="o">--</span><span class="n">seed</span> <span class="n">random</span>                 <span class="c1"># 4 回</span>
+<span class="n">python</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span> <span class="n">WF</span><span class="o">.</span><span class="n">json</span> <span class="o">--</span><span class="n">no</span><span class="o">-</span><span class="n">wait</span>                               <span class="c1"># キューに入れるだけ</span>
+<span class="n">python</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span> <span class="n">WF</span><span class="o">.</span><span class="n">json</span> <span class="o">--</span><span class="n">dry</span><span class="o">-</span><span class="n">run</span>                               <span class="c1"># 変更後の JSON を表示</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NODE</span></code> はノード ID か、タイトル（<code class="docutils literal notranslate"><span class="pre">_meta.title</span></code>）か class_type（一つに決まる場合）。</p></li>
+<li><p>値は JSON として読めれば数値・真偽値になり、それ以外は文字列。</p></li>
+<li><p>実行中は進み具合を表示し、終わったら出力ファイルのパスを表示する。Ctrl+C で待つのをやめてもジョブは続く。</p></li>
+</ul>
+</section>
+<section id="comfy-queue-py">
+<h3>🟨 comfy_queue.py — キュー操作<a class="headerlink" href="#comfy-queue-py" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">comfy_queue</span><span class="o">.</span><span class="n">py</span>               <span class="c1"># 一覧</span>
+<span class="n">python</span> <span class="n">comfy_queue</span><span class="o">.</span><span class="n">py</span> <span class="n">interrupt</span>     <span class="c1"># 実行中を中断</span>
+<span class="n">python</span> <span class="n">comfy_queue</span><span class="o">.</span><span class="n">py</span> <span class="n">clear</span>         <span class="c1"># 待ちを全削除</span>
+<span class="n">python</span> <span class="n">comfy_queue</span><span class="o">.</span><span class="n">py</span> <span class="n">delete</span> <span class="n">ID</span>     <span class="c1"># 指定した待ちを削除</span>
+<span class="n">python</span> <span class="n">comfy_queue</span><span class="o">.</span><span class="n">py</span> <span class="n">cancel</span><span class="o">-</span><span class="nb">all</span>    <span class="c1"># 待ちを全削除して実行中も中断</span>
+<span class="n">python</span> <span class="n">comfy_queue</span><span class="o">.</span><span class="n">py</span> <span class="n">free</span>          <span class="c1"># VRAM 解放（--keep-models でモデルは残す）</span>
+</pre></div>
+</div>
+</section>
+<section id="api">
+<h3>🟨 ワークフローは API 形式が必要<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<p>ComfyUI の画面で「ワークフロー &gt; エクスポート (API)」で保存した JSON を使う。<br />
+通常の保存（UI 形式）の JSON を渡すとエラーで知らせる。</p>
+</section>
+<section id="id1">
+<h3>🟨 お試しワークフロー<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">workflows/zimage_turbo_t2i_api.json</span></code> は動作確認用のサンプル（Z-Image Turbo、8 ステップ、768x1024 で約 1 分）。</p>
+</section>
+</section>
+<section id="id2">
+<h2>🟩 実際に使ってみる<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PS C:\Users\morif\Comfy@pc13\script&gt; python comfy_status.py
+ComfyUI  : http://127.0.0.1:8188  稼働中
+Version  : ComfyUI 0.46.4 / PyTorch 2.12.1+cu130 / Python 3.13.12
+RAM      : 空き 50.3 GB / 63.9 GB
+GPU      : cuda:0 NVIDIA GeForce RTX 3060 : cudaMallocAsync
+VRAM     : 使用 1.1 GB / 12.0 GB（torch 確保 0.0 GB）
+Input    : C:\Users\morif\Stage\Comfy@pc13\INPUT
+Output   : C:\Users\morif\Stage\Comfy@pc13\OUTPUT
+Queue    : 実行中 0 / 待ち 0
+
+PS C:\Users\morif\Comfy@pc13\script&gt; python comfy_run.py workflows\zimage_turbo_t2i_api.json --set "Prompt.text=桜並木と富士山" --seed random 
+ワークフロー: workflows\zimage_turbo_t2i_api.json（10 ノード）
+  設定 5.text = "桜並木と富士山"
+  seed 8.seed = 839306585527979
+キュー登録: 36fe5505-bf53-4b9b-bbfe-0b9298e82fef（待ち 5 番）
+  実行中 [3] VAE                                                         
+  実行中 [7] Size                                                        
+  実行中 [2] TextEncoder                                                 
+  実行中 [5] Prompt                                                      
+  実行中 [6] Negative                                                    
+  実行中 [1] Model                                                       
+  実行中 [4] Shift                                                       
+  実行中 [8] Sampler                                                     
+  実行中 [9] Decode                                                      
+  実行中 [10] Save                                                       
+
+完了（26.2 秒）
+  出力: C:\Users\morif\Stage\Comfy@pc13\OUTPUT\script\zimage_00002_.png
+PS C:\Users\morif\Stage\Comfy@pc13\script&gt; 
+</pre></div>
+</div>
+<section id="id3">
+<h3>🟨 生成された画像<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p><img alt="Pasted image 20261129204140" class="zoomable" src="../../_images/Pasted_image_20261129204140.png" style="width: 559px;" /></p>
+<ul class="simple">
+<li><p>CLIで、画像生成できた。いいかんじ。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20VS%20Code%E3%81%8B%E3%82%89ComfyUI%E3%82%92%E6%93%8D%E4%BD%9C%E3%81%97%E3%81%A6%E3%81%BF%E3%82%8B.html"><span class="label">‹ 前へ</span><span class="title">📗 手順2. VS CodeからComfyUIを操作してみる</span></a>
+      <a class="next" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html"><span class="label">次へ ›</span><span class="title">🟪 FPGA回路生成AI</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
