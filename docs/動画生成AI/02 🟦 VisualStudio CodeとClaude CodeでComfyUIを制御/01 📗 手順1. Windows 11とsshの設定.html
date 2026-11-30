@@ -83,6 +83,7 @@
 <li><a class="reference internal" href="#windowsssh">🟨 Windowsにパスワードなしsshでログインできるようにする</a><ul>
 <li><a class="reference internal" href="#rsa">🟧 RSA鍵の登録</a></li>
 <li><a class="reference internal" href="#ssh-config">🟧 ~/.ssh/configへの追記</a></li>
+<li><a class="reference internal" href="#windows-11">🟧 Windows 11側の設定</a></li>
 <li><a class="reference internal" href="#id1">🟧 動作確認</a></li>
 </ul>
 </li>
@@ -118,7 +119,14 @@
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>Windowsにログインしたとき、PowerShell 7のシェルに入るようにする。</p></li>
+<li><p>Windows 11のログインシェルは、PowerShell 7のシェルに入るようにする。Windows標準搭載のPowerShell 5.1ではうまくいかない。</p></li>
+</ul>
+</section>
+<section id="windows-11">
+<h3>🟧 Windows 11側の設定<a class="headerlink" href="#windows-11" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>PowerShell 7を予めインストールしておく必要がある。<code class="docutils literal notranslate"><span class="pre">winget</span> <span class="pre">install</span> <span class="pre">Microsoft.PowerShell</span></code></p></li>
+<li><p>sshで外部からログインできるように、firewallを設定しておく。</p></li>
 </ul>
 </section>
 <section id="id1">
@@ -129,7 +137,7 @@
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>無事、PowerShell 7のプロンプトがでたらOK。</p></li>
+<li><p>PowerShell 7のプロンプトがでたらOK。</p></li>
 </ul>
 </section>
 </section>
