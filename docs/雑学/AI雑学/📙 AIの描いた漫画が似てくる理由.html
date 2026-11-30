@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 AIの描いた漫画が似てくる理由 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E9%9B%91%E5%AD%A6/AI%E9%9B%91%E5%AD%A6/%F0%9F%93%99%20AI%E3%81%AE%E6%8F%8F%E3%81%84%E3%81%9F%E6%BC%AB%E7%94%BB%E3%81%8C%E4%BC%BC%E3%81%A6%E3%81%8F%E3%82%8B%E7%90%86%E7%94%B1.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="📙 AIの知能ベンチマーク" href="%F0%9F%93%99%20AI%E3%81%AE%E7%9F%A5%E8%83%BD%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF.html" />
+    <link rel="prev" title="📙 AIによる絵画や写真の評価" href="%F0%9F%93%99%20AI%E3%81%AB%E3%82%88%E3%82%8B%E7%B5%B5%E7%94%BB%E3%82%84%E5%86%99%E7%9C%9F%E3%81%AE%E8%A9%95%E4%BE%A1.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="index.html">🟦 AI雑学</a>
+    <span class="sep">»</span><span class="current">📙 AIの描いた漫画が似てくる理由</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 雑学 (55)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 AI雑学 (12)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E3%81%A8%E6%8A%80%E8%A1%93%E6%83%85%E5%A0%B1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E5%B0%86%E6%9D%A5.html">📙 AIと技術情報サイトの将来</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E3%81%AB%E3%82%88%E3%82%8B%E7%B5%B5%E7%94%BB%E3%82%84%E5%86%99%E7%9C%9F%E3%81%AE%E8%A9%95%E4%BE%A1.html">📙 AIによる絵画や写真の評価</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 AIの描いた漫画が似てくる理由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E3%81%AE%E7%9F%A5%E8%83%BD%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF.html">📙 AIの知能ベンチマーク</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Hugging%20Face%E3%81%AEMicroduck.html">📙 Hugging FaceのMicroduck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20iCloud%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%92Claude%E3%81%A7%E6%8D%8C%E3%81%8F.html">📙 iCloudメールをClaudeで捌く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%8D%E3%82%AA%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%81%A7local%20AI.html">📙 ネオクラウドでlocal AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%8F%E3%83%BC%E3%83%8D%E3%82%B9%E3%80%81%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3%E3%80%81%E3%82%AA%E3%83%BC%E3%82%B1%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.html">📙 ハーネス、パイプライン、オーケストレーション</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%93%E3%83%83%E3%82%B0%E3%83%87%E3%83%BC%E3%82%BF%E5%88%86%E6%9E%90%E3%81%A8LLM%E3%81%AE%E9%81%95%E3%81%84.html">📙 ビッグデータ分析とLLMの違い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E4%BA%BA%E5%B7%A5%E7%84%A1%E8%83%BD%E3%81%AE%E5%BE%A9%E6%A8%A9.html">📙 人工無能の復権</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%A4%AA%E9%99%BD%E5%85%89%E3%81%A7AI.html">📙 太陽光でAI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%AE%B6%E5%BA%ADPC%E3%81%A7%E3%81%AEAI%E5%88%86%E6%95%A3%E5%87%A6%E7%90%86.html">📙 家庭PCでのAI分散処理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E9%9B%91%E5%AD%A6/index.html">🟦 ネットワーク雑学 (14)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E9%9B%91%E5%AD%A6/index.html">🟦 ロボット雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E5%8C%96%E5%AD%A6%E3%81%AE%E9%9B%91%E5%AD%A6/index.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟦 その他 (15)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 AIの描いた漫画が似てくる理由</a><ul>
+<li><a class="reference internal" href="#q-ai">🟩 Q: どうして、AIの描いた漫画ってみんな似てるの？終戦直後のときに発刊された漫画のタッチとかできないの？サザエさんとか、のらくろとか</a><ul>
+<li><a class="reference internal" href="#id1">🟨 なぜ似た絵になるのか</a></li>
+<li><a class="reference internal" href="#id2">🟨 サザエさんとのらくろは、実はかなり違う</a></li>
+<li><a class="reference internal" href="#id3">🟨 AIに描かせるなら、こう指定する</a></li>
+<li><a class="reference internal" href="#id4">🟨 もう一つ面白い問題</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="ai">
+<h1>📙 AIの描いた漫画が似てくる理由<a class="headerlink" href="#ai" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/01公開 2026/12/01更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: ChatGPT</p></li>
+<li><p>回答日: 2026/11/30</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-ai">
+<h2>🟩 Q: どうして、AIの描いた漫画ってみんな似てるの？終戦直後のときに発刊された漫画のタッチとかできないの？サザエさんとか、のらくろとか<a class="headerlink" href="#q-ai" title="Link to this heading">¶</a></h2>
+<p>できます。しかも、技術的にはかなり面白い表現ができるはずです。ただ、AIが描く漫画が似たり寄ったりになるのには、ちゃんと理由があります。大きく言うと、 <mark>現在の画像生成AIは「漫画の歴史」を描いているというより、「現在のネット上で大量に流通している漫画・イラストの平均的な表現」を再現する傾向</mark> があるからです。</p>
+<section id="id1">
+<h3>🟨 なぜ似た絵になるのか<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>主な理由は4つあります。</p>
+<ol class="arabic simple">
+<li><p><strong>学習データの偏り</strong><br />
+現代のデジタルイラスト、アニメ調、Web漫画などが目立つため、そこに引っ張られます。</p></li>
+<li><p><strong>人気のある表現への収束</strong><br />
+目が大きい、輪郭が滑らか、陰影がきれい、均一な線など、学習上もっとも無難な表現に寄ります。</p></li>
+<li><p><strong>プロンプトの曖昧さ</strong><br />
+「漫画風」と指定すると、AIは現代の一般的な漫画表現を選びがちです。</p></li>
+<li><p><strong>生成AIの補正</strong><br />
+破綻の少ない、見栄えのする絵に整える方向に働きます。結果として、作家ごとの癖や時代特有の粗さが消えます。</p></li>
+</ol>
+<p>これは、ある意味でAIの弱点です。個性を指定しないと、個性の平均値が出てくるわけです。</p>
+</section>
+<section id="id2">
+<h3>🟨 サザエさんとのらくろは、実はかなり違う<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>この2つを例に挙げたのは、いい着眼点だと思います。</p>
+<p><strong>サザエさん</strong><br />
+1946年連載開始</p>
+<ul class="simple">
+<li><p>素朴な線</p></li>
+<li><p>簡略化された人物</p></li>
+<li><p>新聞の4コマ漫画</p></li>
+<li><p>日常生活の観察と風刺</p></li>
+</ul>
+<p><strong>のらくろ</strong><br />
+1931年連載開始</p>
+<ul class="simple">
+<li><p>丸みのあるデフォルメ</p></li>
+<li><p>太く勢いのある輪郭</p></li>
+<li><p>素朴な動物キャラクター</p></li>
+<li><p>舞台劇のような構図</p></li>
+</ul>
+<p>ちなみに、のらくろは戦前の1931年に始まった作品です。サザエさんとは時代も漫画表現の発展段階も違います。1940年代の漫画は、現代の漫画とはかなり異なる表現を持っていました。</p>
+</section>
+<section id="id3">
+<h3>🟨 AIに描かせるなら、こう指定する<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>単に「昭和レトロ漫画」では不十分です。例えば、こんな指定が考えられます。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="mi">1940</span><span class="n">年代後半の日本の新聞漫画</span>
+<span class="o">-</span> <span class="n">戦後間もない印刷物の雰囲気</span>
+<span class="o">-</span> <span class="n">ペンによる手描きの不均一な線</span>
+<span class="o">-</span> <span class="n">単純化された人物の造形</span>
+<span class="o">-</span> <span class="n">少ない線で表情を表現</span>
+<span class="o">-</span> <span class="n">白黒2値を基本とする</span>
+<span class="o">-</span> <span class="n">ベタ塗りと手描きのカケアミ</span>
+<span class="o">-</span> <span class="n">現代アニメ風の目や顔は禁止</span>
+<span class="o">-</span> <span class="n">デジタル的な滑らかさやグラデーションは禁止</span>
+<span class="o">-</span> <span class="n">古い新聞の紙面に掲載されたような仕上がり</span>
+</pre></div>
+</div>
+<p>重要なのは、単に古く見せるのではなく、当時の漫画家が使っていた描画技法や、印刷技術の制約まで再現させることです。</p>
+</section>
+<section id="id4">
+<h3>🟨 もう一つ面白い問題<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>実は、AIが苦手なのは絵柄の再現だけではないと思います。昔の漫画には、現在の漫画にはない独特の省略や間があります。</p>
+<ul class="simple">
+<li><p>人物の動作を数本の線だけで表現する。</p></li>
+<li><p>背景をほとんど描かずに状況を伝える。</p></li>
+<li><p>顔の表情を極端に単純化する。</p></li>
+<li><p>コマの中に余白を残す。</p></li>
+</ul>
+<p>こうした表現は、単なる画風ではなく、漫画の文法です。私は、AIに現代風の漫画を大量生産させるより、こうした古い時代の漫画表現を再発見させるほうが、ずっと面白いと思います。</p>
+<p>試しに、戦後間もない1946～1950年頃の新聞4コマ漫画を、現代の題材で描かせてみると、AIの本当の表現力が見えると思います。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="%F0%9F%93%99%20AI%E3%81%AB%E3%82%88%E3%82%8B%E7%B5%B5%E7%94%BB%E3%82%84%E5%86%99%E7%9C%9F%E3%81%AE%E8%A9%95%E4%BE%A1.html"><span class="label">‹ 前へ</span><span class="title">📙 AIによる絵画や写真の評価</span></a>
+      <a class="next" href="%F0%9F%93%99%20AI%E3%81%AE%E7%9F%A5%E8%83%BD%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF.html"><span class="label">次へ ›</span><span class="title">📙 AIの知能ベンチマーク</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
