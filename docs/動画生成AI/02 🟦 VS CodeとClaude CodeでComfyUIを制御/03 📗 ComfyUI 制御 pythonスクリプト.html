@@ -104,8 +104,11 @@
     
   <section class="tex2jax_ignore mathjax_ignore" id="comfyui-python">
 <h1>📗 ComfyUI 制御 pythonスクリプト<a class="headerlink" href="#comfyui-python" title="Link to this heading">¶</a></h1>
-<p class="page-dates">2026/11/29公開 2026/11/29更新</p>
-<p>Claudeに以下のpythonスクリプトを作ってもらった。PowerShellからコマンドたたく感じで、いろいろ操作できる。</p>
+<p class="page-dates">2026/11/29公開 2026/11/30更新</p>
+<ul class="simple">
+<li><p>Claudeに以下のpythonスクリプトを作ってもらった。PowerShellからコマンドたたく感じで、いろいろ操作できる。</p></li>
+<li><p>作ってもらったスクリプトはGitHubで公開するかもしれないが、それぞれの環境にあわせてClaudeに作ってもらうほうがよいと思う。</p></li>
+</ul>
 <section id="comfyui">
 <h2>🟩 ComfyUI 操作スクリプト<a class="headerlink" href="#comfyui" title="Link to this heading">¶</a></h2>
 <p>ComfyUI（Comfy Desktop の morifuku インスタンス）を API から操作するスクリプト。<br />
@@ -143,7 +146,8 @@ Python 標準ライブラリだけで動く。接続先は環境変数 <code cla
 </tr>
 </tbody>
 </table>
-<p>先に Comfy Desktop で morifuku インスタンスを Launch しておくこと。</p>
+<p><strong>注意事項</strong><br />
+先に Comfy Desktop で インスタンスを Launch しておくこと。</p>
 <section id="comfy-status-py">
 <h3>🟨 comfy_status.py — 状態確認<a class="headerlink" href="#comfy-status-py" title="Link to this heading">¶</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">comfy_status</span><span class="o">.</span><span class="n">py</span>          <span class="c1"># バージョン、VRAM、入出力フォルダ、キュー</span>
