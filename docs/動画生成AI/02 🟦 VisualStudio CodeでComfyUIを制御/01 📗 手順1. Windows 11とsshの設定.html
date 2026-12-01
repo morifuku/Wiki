@@ -81,13 +81,13 @@
   <ul>
 <li><a class="reference internal" href="#">📗 手順1. Windows 11とsshの設定</a><ul>
 <li><a class="reference internal" href="#windowsssh">🟨 Windowsにパスワードなしsshでログインできるようにする</a><ul>
-<li><a class="reference internal" href="#rsa">🟧 RSA鍵の登録</a></li>
+<li><a class="reference internal" href="#comfyuivisualstudio-code">🟧 ComfyUIマシンにVisualStudio Code端末の公開鍵を登録</a></li>
 <li><a class="reference internal" href="#ssh-config">🟧 ~/.ssh/configへの追記</a></li>
 <li><a class="reference internal" href="#windows-11">🟧 Windows 11側の設定</a></li>
 <li><a class="reference internal" href="#id1">🟧 動作確認</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#visualstudio-codewindowsssh">🟨 VisualStudio CodeからWindowsにsshでログインするようにする</a></li>
+<li><a class="reference internal" href="#visualstudio-codewindows">🟨 VisualStudio CodeからWindowsへリモート起動するようにする</a></li>
 </ul>
 </li>
 </ul>
@@ -100,17 +100,22 @@
   <section class="tex2jax_ignore mathjax_ignore" id="windows-11ssh">
 <h1>📗 手順1. Windows 11とsshの設定<a class="headerlink" href="#windows-11ssh" title="Link to this heading">¶</a></h1>
 <p class="page-dates">2026/11/29公開 2026/12/01更新</p>
+<p>ViaulStudio CodeでComfy UIを制御するための設定。手順1/2。</p>
 <section id="windowsssh">
 <h2>🟨 Windowsにパスワードなしsshでログインできるようにする<a class="headerlink" href="#windowsssh" title="Link to this heading">¶</a></h2>
-<section id="rsa">
-<h3>🟧 RSA鍵の登録<a class="headerlink" href="#rsa" title="Link to this heading">¶</a></h3>
+<section id="comfyuivisualstudio-code">
+<h3>🟧 ComfyUIマシンにVisualStudio Code端末の公開鍵を登録<a class="headerlink" href="#comfyuivisualstudio-code" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>省略。一般的な設定。</p></li>
-<li><p>adminではなく、使用するユーザに登録する。</p></li>
+<li><p>省略。よくある一般的な設定。</p></li>
+<li><p>adminではなく、ComfyUIを使用するユーザに登録する。</p></li>
 </ul>
 </section>
 <section id="ssh-config">
 <h3>🟧 ~/.ssh/configへの追記<a class="headerlink" href="#ssh-config" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>ViaulStudio Code端末からComfy UIマシンにログインできるようにする。</p></li>
+<li><p>Windows 11のログインシェルは、<strong>PowerShell 7</strong> のシェルに入るようにする。Windows標準搭載のPowerShell 5.1ではうまくいかない。</p></li>
+</ul>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Host</span> <span class="n">pc13</span>
         <span class="n">HostName</span> <span class="mf">192.168.0.113</span>
         <span class="n">User</span> <span class="n">morif</span>
@@ -118,34 +123,32 @@
         <span class="n">RemoteCommand</span> <span class="n">pwsh</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>Windows 11のログインシェルは、PowerShell 7のシェルに入るようにする。Windows標準搭載のPowerShell 5.1ではうまくいかない。</p></li>
-</ul>
 </section>
 <section id="windows-11">
 <h3>🟧 Windows 11側の設定<a class="headerlink" href="#windows-11" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>PowerShell 7を予めインストールしておく必要がある。<code class="docutils literal notranslate"><span class="pre">winget</span> <span class="pre">install</span> <span class="pre">Microsoft.PowerShell</span></code></p></li>
+<li><p>PowerShell 7はデフォルトで入ってはいないので、予めインストールしておく必要がある。<code class="docutils literal notranslate"><span class="pre">winget</span> <span class="pre">install</span> <span class="pre">Microsoft.PowerShell</span></code>を実行する。</p></li>
 <li><p>sshで外部からログインできるように、firewallを設定しておく。</p></li>
 </ul>
 </section>
 <section id="id1">
 <h3>🟧 動作確認<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>ViaulStudio Code端末のコンソールからComfy UIマシンにログインし、以下のようなPowerShell 7のプロンプトがでれば完了。</p></li>
+</ul>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">morifuku</span><span class="nd">@mac17</span> <span class="o">~</span> <span class="o">%</span> <span class="n">ssh</span> <span class="n">pc13</span>
 <span class="n">PowerShell</span> <span class="mf">7.7.0</span>
 <span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span><span class="o">&gt;</span>
 </pre></div>
 </div>
-<ul class="simple">
-<li><p>PowerShell 7のプロンプトがでたらOK。</p></li>
-</ul>
 </section>
 </section>
-<section id="visualstudio-codewindowsssh">
-<h2>🟨 VisualStudio CodeからWindowsにsshでログインするようにする<a class="headerlink" href="#visualstudio-codewindowsssh" title="Link to this heading">¶</a></h2>
+<section id="visualstudio-codewindows">
+<h2>🟨 VisualStudio CodeからWindowsへリモート起動するようにする<a class="headerlink" href="#visualstudio-codewindows" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>~/.ssh/configに追記したレコードを使って、VisualStudio Codeのリモート接続機能を設定する。</p></li>
-<li><p>初回ログイン時、Windows側にVisualStudio Codeと連携するための <strong>お膳立て</strong> （拡張機能のインストール等）が行われる。</p></li>
+<li><p>単純なsshでのリモート接続ではなく、VisualStudioが丸ごとWindows環境へログインしてVisualStudioがWindows側で動き始めるイメージ。</p></li>
+<li><p>~/.ssh/configに追記したレコードを使って、VisualStudio Codeへのリモート起動を設定する。</p></li>
+<li><p>初回のリモート起動時、Windows側にVisualStudio Codeと連携するための <strong>お膳立て</strong> （拡張機能のインストール等）が行われる。</p></li>
 </ul>
 </section>
 </section>

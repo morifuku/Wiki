@@ -103,21 +103,17 @@
 <h1>🟦 VisualStudio CodeでComfyUIを制御<a class="headerlink" href="#visualstudio-codecomfyui" title="Link to this heading">¶</a></h1>
 <section id="id1">
 <h2>🟩 概要<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>Comfy UI DesctopのUIがクセが強くて馴染めない。また、手厚いClaude Codeのサポートを受けたい。ということで、VisualStudio Codeから以下を実現する方法を検討している。</p>
 <ul class="simple">
-<li><p>Comfy UI DesctopのUIがクセが強くて馴染めない。手厚いClaude Codeのサポートを受けたい。</p></li>
-<li><p>VisualStudio Codeから以下を行う方式とする。</p>
-<ul>
 <li><p>入力ファイル、出力ファイル、設定ファイル、ワークフローファイル、その他各種ファイルをGitで管理する。</p></li>
-<li><p>Claude Codeを統合して、─ <mark>①各種便利スクリプトを作成、②Comfyやその他で発生した問題の解析と解決、③新機能のセットアップ、④その他</mark> ─をやってもらう（ほぼ丸投げ）。</p></li>
-<li><p>VisualStudio Codeは別の端末から、sshでComfy UIマシンにログインし、操作する。</p></li>
-</ul>
-</li>
+<li><p>Claude Codeに全面的にサポートしてもらい、─ <mark>①各種便利スクリプトを作成、②Comfyやその他で発生した問題の解析と解決、③新機能のセットアップ、④その他</mark> ─をやってもらう（ほぼ丸投げ）。</p></li>
+<li><p>VisualStudio CodeをComfyUIマシンだけで使用するのではなく、別の端末から、sshでComfy UIマシンにログインして操作できるようにする。</p></li>
 </ul>
 </section>
 <section id="pythoncomfyui">
 <h2>🟩 pythonスクリプトによるComfyUIの操作例<a class="headerlink" href="#pythoncomfyui" title="Link to this heading">¶</a></h2>
 <ul class="simple">
-<li><p>Claude Codeにpythonのスクリプトを書いてもらった。 こんなUIが欲しかった。</p></li>
+<li><p>Claude Codeにpythonのスクリプト群を書いてもらった。 こんなUIが欲しかった。これらを、VisualStudio Codeから実行できるようにする。</p></li>
 </ul>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PS C:\Users\morif\Comfy@pc13\script&gt; python comfy_status.py
 ComfyUI  : http://127.0.0.1:8188  稼働中
@@ -159,7 +155,7 @@ PS C:\Users\morif\Comfy@pc13\script&gt;
 <h2>🟩 制約事項（できないこともある）<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <section id="id4">
 <h3>🟨 ワークフローファイル形式<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
-<p>ワークフローが記述されたJSONファイルには、 <strong>API形式</strong> と <strong>UI形式</strong> がある。VisualStudio Codeは <strong>API形式</strong> のワークフローファイルを扱う。ComfiUI Desktopで編集された <strong>UI形式</strong> のワークフローファイルは、以下の方法で <strong>API形式</strong> に変換する必要がある。また、サブグラフや Set/Get ノード、一部のカスタムノードはうまく変換できないケースもある。</p>
+<p>ワークフローが記述されたJSONファイルには、 <strong>API形式</strong> と <strong>UI形式</strong> があり、VisualStudio Codeからは <strong>API形式</strong> のワークフローファイルを扱うことになる。ComfiUI Desktopで編集された <strong>UI形式</strong> のワークフローファイルは、予め以下の方法で <strong>API形式</strong> に変換しておく必要がある。また、サブグラフや Set/Get ノード、一部のカスタムノードはうまく変換できないケースもあるらしい。</p>
 <ul class="simple">
 <li><p><strong>方法A（確実）：</strong> ComfyUI の画面で「Export (API)」を選んで保存します。</p></li>
 <li><p><strong>方法B（自動）：</strong> UI 形式をスクリプトで API 形式に変換します。簡単なワークフローなら変換できますが、うまく変換できないこともあります。</p></li>
@@ -167,7 +163,7 @@ PS C:\Users\morif\Comfy@pc13\script&gt;
 </section>
 <section id="id5">
 <h3>🟨 その他<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
-<p>ComfyUI時起動時の、「アップデート確認と実行」や「プロファイル選択」等も、VisualStudio Codeからは実行できない。イマイチだが、当面は二刀流になる予定。</p>
+<p>ComfyUI時起動時の、「アップデート確認と実行」や「プロファイル選択」等も、VisualStudio Codeからは実行できない。イマイチだが、当面はComfyUI DesktopとVisualStudio Codeの二刀流になる予定。</p>
 </section>
 </section>
 <section id="contents">
