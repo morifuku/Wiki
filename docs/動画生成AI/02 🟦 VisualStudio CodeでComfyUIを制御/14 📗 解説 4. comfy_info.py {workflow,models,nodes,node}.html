@@ -19,7 +19,7 @@
     <link rel="icon" href="../../_static/llama.ico"/>
     <link rel="index" title="索引" href="../../genindex.html" />
     <link rel="search" title="検索" href="../../search.html" />
-    <link rel="next" title="📗 ComfyUI 制御 pythonスクリプト一覧" href="21%20%F0%9F%93%97%20ComfyUI%20%E5%88%B6%E5%BE%A1%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%B8%80%E8%A6%A7.html" />
+    <link rel="next" title="📗 解説 A. 文章から画像を 1 枚作る" href="21%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%20A.%20%E6%96%87%E7%AB%A0%E3%81%8B%E3%82%89%E7%94%BB%E5%83%8F%E3%82%92%201%20%E6%9E%9A%E4%BD%9C%E3%82%8B.html" />
     <link rel="prev" title="📗 解説 3. comfy_common.py" href="13%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%203.%20comfy_common.py.html" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
@@ -59,16 +59,18 @@
 <nav class="globaltoc" aria-label="サイトナビゲーション">
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (10)</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (12)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../01%20%F0%9F%9F%A6%20%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88/index.html">🟦 ローカルGPUで動画生成クイックスタート (3)</a></li>
-<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 VisualStudio CodeでComfyUIを制御 (7)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 VisualStudio CodeでComfyUIを制御 (9)</a><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順1. Windows 11とsshの設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20Claude%20Code%E3%81%A8ComfyUI%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順2. Claude CodeとComfyUIの設定</a></li>
-<li class="toctree-l3"><a class="reference internal" href="11%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%201.%20comfy_status.html">📗 解説 1. comfy_status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%200.%20%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E8%B5%B7%E5%8B%95%E6%BA%96%E5%82%99.html">📗 解説 0. スクリプト起動準備</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%201.%20comfy_status.py.html">📗 解説 1. comfy_status.py</a></li>
 <li class="toctree-l3"><a class="reference internal" href="12%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%202.%20comfy_queue.py.html">📗 解説 2. comfy_queue.py</a></li>
 <li class="toctree-l3"><a class="reference internal" href="13%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%203.%20comfy_common.py.html">📗 解説 3. comfy_common.py</a></li>
 <li class="toctree-l3 current"><a class="current reference internal" href="#">📗 解説 4. comfy_info.py {workflow,models,nodes,node}</a></li>
-<li class="toctree-l3"><a class="reference internal" href="21%20%F0%9F%93%97%20ComfyUI%20%E5%88%B6%E5%BE%A1%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%B8%80%E8%A6%A7.html">📗 ComfyUI 制御 pythonスクリプト一覧</a></li>
+<li class="toctree-l3"><a class="reference internal" href="21%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%20A.%20%E6%96%87%E7%AB%A0%E3%81%8B%E3%82%89%E7%94%BB%E5%83%8F%E3%82%92%201%20%E6%9E%9A%E4%BD%9C%E3%82%8B.html">📗 解説 A. 文章から画像を 1 枚作る</a></li>
+<li class="toctree-l3"><a class="reference internal" href="31%20%F0%9F%93%97%20ComfyUI%20%E5%88%B6%E5%BE%A1%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%B8%80%E8%A6%A7.html">📗 ComfyUI 制御 pythonスクリプト一覧</a></li>
 </ul>
 </li>
 </ul>
@@ -158,7 +160,7 @@
   </main>
     <nav class="prev-next" aria-label="前後のページ">
       <a class="prev" href="13%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%203.%20comfy_common.py.html"><span class="label">‹ 前へ</span><span class="title">📗 解説 3. comfy_common.py</span></a>
-      <a class="next" href="21%20%F0%9F%93%97%20ComfyUI%20%E5%88%B6%E5%BE%A1%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%B8%80%E8%A6%A7.html"><span class="label">次へ ›</span><span class="title">📗 ComfyUI 制御 pythonスクリプト一覧</span></a>
+      <a class="next" href="21%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%20A.%20%E6%96%87%E7%AB%A0%E3%81%8B%E3%82%89%E7%94%BB%E5%83%8F%E3%82%92%201%20%E6%9E%9A%E4%BD%9C%E3%82%8B.html"><span class="label">次へ ›</span><span class="title">📗 解説 A. 文章から画像を 1 枚作る</span></a>
     </nav>
   </div>
 </div>
