@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>11 📗 解説 1. comfy_status &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/02%20%F0%9F%9F%A6%20VisualStudio%20Code%E3%81%A7ComfyUI%E3%82%92%E5%88%B6%E5%BE%A1/11%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%201.%20comfy_status.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="12 📗 解説 2. comfy_queue.py" href="12%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%202.%20comfy_queue.py.html" />
+    <link rel="prev" title="📗 手順2. Claude CodeとComfyUIの設定" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20Claude%20Code%E3%81%A8ComfyUI%E3%81%AE%E8%A8%AD%E5%AE%9A.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 動画生成AI</a>
+    <span class="sep">»</span><a href="index.html">🟦 VisualStudio CodeでComfyUIを制御</a>
+    <span class="sep">»</span><span class="current">11 📗 解説 1. comfy_status</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (10)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../01%20%F0%9F%9F%A6%20%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88/index.html">🟦 ローカルGPUで動画生成クイックスタート (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 VisualStudio CodeでComfyUIを制御 (7)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順1. Windows 11とsshの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20Claude%20Code%E3%81%A8ComfyUI%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順2. Claude CodeとComfyUIの設定</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">11 📗 解説 1. comfy_status</a></li>
+<li class="toctree-l3"><a class="reference internal" href="12%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%202.%20comfy_queue.py.html">12 📗 解説 2. comfy_queue.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="13%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%203.%20comfy_common.py.html">13 📗 解説 3. comfy_common.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="14%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%204.%20comfy_info.py%20%7Bworkflow%2Cmodels%2Cnodes%2Cnode%7D.html">14 📗 解説 4. comfy_info.py {workflow,models,nodes,node}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="21%20%F0%9F%93%97%20ComfyUI%20%E5%88%B6%E5%BE%A1%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.html">📗 ComfyUI 制御 pythonスクリプト</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (55)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">11 📗 解説 1. comfy_status</a><ul>
+<li><a class="reference internal" href="#id1">🟩 コンソールに入って、スクリプトのあるパスに移動</a></li>
+<li><a class="reference internal" href="#id2">🟩 comfy_status実行</a><ul>
+<li><a class="reference internal" href="#id3">🟨 解説</a><ul>
+<li><a class="reference internal" href="#input-output-stage">🟧 注意：Input と Output は Stage のままです</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="comfy-status">
+<h1>11 📗 解説 1. comfy_status<a class="headerlink" href="#comfy-status" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/01公開 2026/12/01更新</p>
+<section id="id1">
+<h2>🟩 コンソールに入って、スクリプトのあるパスに移動<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">pwd</span>                     
+
+<span class="n">Path</span>
+<span class="o">----</span>
+<span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span>
+
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">ls</span>
+
+    <span class="n">ディレクトリ</span><span class="p">:</span><span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span>
+
+<span class="n">Mode</span>                 <span class="n">LastWriteTime</span>         <span class="n">Length</span> <span class="n">Name</span>
+<span class="o">----</span>                 <span class="o">-------------</span>         <span class="o">------</span> <span class="o">----</span>
+<span class="n">d</span><span class="o">----</span>          <span class="mi">2026</span><span class="o">/</span><span class="mi">12</span><span class="o">/</span><span class="mi">01</span>    <span class="mi">15</span><span class="p">:</span><span class="mi">43</span>                <span class="n">__pycache__</span>
+<span class="n">d</span><span class="o">----</span>          <span class="mi">2026</span><span class="o">/</span><span class="mi">11</span><span class="o">/</span><span class="mi">29</span>    <span class="mi">14</span><span class="p">:</span><span class="mi">06</span>                <span class="n">workflows</span>
+<span class="o">-</span><span class="n">a</span><span class="o">---</span>          <span class="mi">2026</span><span class="o">/</span><span class="mi">11</span><span class="o">/</span><span class="mi">29</span>    <span class="mi">14</span><span class="p">:</span><span class="mi">07</span>           <span class="mi">9839</span> <span class="n">comfy_common</span><span class="o">.</span><span class="n">py</span>
+<span class="o">-</span><span class="n">a</span><span class="o">---</span>          <span class="mi">2026</span><span class="o">/</span><span class="mi">11</span><span class="o">/</span><span class="mi">29</span>    <span class="mi">14</span><span class="p">:</span><span class="mi">06</span>           <span class="mi">4698</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span>
+<span class="o">-</span><span class="n">a</span><span class="o">---</span>          <span class="mi">2026</span><span class="o">/</span><span class="mi">11</span><span class="o">/</span><span class="mi">29</span>    <span class="mi">14</span><span class="p">:</span><span class="mi">06</span>           <span class="mi">2816</span> <span class="n">comfy_queue</span><span class="o">.</span><span class="n">py</span>
+<span class="o">-</span><span class="n">a</span><span class="o">---</span>          <span class="mi">2026</span><span class="o">/</span><span class="mi">11</span><span class="o">/</span><span class="mi">29</span>    <span class="mi">14</span><span class="p">:</span><span class="mi">07</span>           <span class="mi">9101</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span>
+<span class="o">-</span><span class="n">a</span><span class="o">---</span>          <span class="mi">2026</span><span class="o">/</span><span class="mi">11</span><span class="o">/</span><span class="mi">29</span>    <span class="mi">14</span><span class="p">:</span><span class="mi">06</span>           <span class="mi">1780</span> <span class="n">comfy_status</span><span class="o">.</span><span class="n">py</span>
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h2>🟩 comfy_status実行<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PS C:\Users\morif\Open\Comfy@pc13\script&gt; python .\comfy_status.py
+ComfyUI  : http://127.0.0.1:8188  稼働中
+Version  : ComfyUI 0.47.0 / PyTorch 2.12.1+cu130 / Python 3.13.12
+RAM      : 空き 50.8 GB / 63.9 GB
+GPU      : cuda:0 NVIDIA GeForce RTX 3060 : cudaMallocAsync
+VRAM     : 使用 1.0 GB / 12.0 GB（torch 確保 0.0 GB）
+Input    : C:\Users\morif\Stage\Comfy@pc13\INPUT
+Output   : C:\Users\morif\Stage\Comfy@pc13\OUTPUT
+Queue    : 実行中 0 / 待ち 0
+PS C:\Users\morif\Open\Comfy@pc13\script&gt; 
+</pre></div>
+</div>
+<section id="id3">
+<h3>🟨 解説<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>ComfyUI は正常に動いていて、待っているジョブもなく、すぐに実行できる状態です。各行の意味は次のとおりです。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>行</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>ComfyUI : <a class="reference external" href="http://127.0.0.1:8188">http://127.0.0.1:8188</a> 稼働中</strong></p></td>
+<td><p>スクリプトの接続先（自分の PC の 8188 番ポート）で ComfyUI が応答しています。止まっているときは、ここで「接続できません」と表示されます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Version</strong></p></td>
+<td><p>ComfyUI 本体は <strong>0.47.0</strong> です。PyTorch 2.12.1（CUDA 13.0 版）と Python 3.13.12 は ComfyUI が使っているもので、ターミナルの <code class="docutils literal notranslate"><span class="pre">python</span></code>（3.14）とは別です。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>RAM</strong></p></td>
+<td><p>PC のメモリは 63.9 GB 中 50.8 GB が空いています。大きなモデルは一時的に RAM に置かれるので、動画生成の前などに見ておくとよい値です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>GPU</strong></p></td>
+<td><p>RTX 3060 を使っています。<code class="docutils literal notranslate"><span class="pre">cudaMallocAsync</span></code> は VRAM の確保のしかたの名前で、気にしなくて大丈夫です。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>VRAM : 使用 1.0 GB / 12.0 GB</strong></p></td>
+<td><p>GPU メモリ全体の使用量です。この 1.0 GB は Windows の画面表示やほかのアプリが使っている分です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>（torch 確保 0.0 GB）</strong></p></td>
+<td><p>ComfyUI が使っている VRAM の量です。0.0 なので、モデルは何も読み込まれていません。生成すると増え、<code class="docutils literal notranslate"><span class="pre">comfy_queue.py</span> <span class="pre">free</span></code> を実行すると 0 に戻ります。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Input / Output</strong></p></td>
+<td><p>ComfyUI が画像を読み込むフォルダと保存するフォルダです。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Queue : 実行中 0 / 待ち 0</strong></p></td>
+<td><p>実行中のジョブも、待っているジョブもありません。</p></td>
+</tr>
+</tbody>
+</table>
+<section id="input-output-stage">
+<h4>🟧 注意：Input と Output は Stage のままです<a class="headerlink" href="#input-output-stage" title="Link to this heading">¶</a></h4>
+<p>スクリプトは <code class="docutils literal notranslate"><span class="pre">Open\Comfy&#64;pc13\script</span></code> から実行していますが、Input と Output は <code class="docutils literal notranslate"><span class="pre">Stage\Comfy&#64;pc13\...</span></code> のままです。これは正常です。この 2 つは ComfyUI 本体の設定（Comfy Desktop のインスタンス設定）で決まっていて、スクリプトをどこに置くかとは関係ありません。そのため、Open 側から生成しても、画像は <code class="docutils literal notranslate"><span class="pre">Stage\Comfy&#64;pc13\OUTPUT</span></code> に保存されます。</p>
+<p>保存先を変えたい場合は、Comfy Desktop のインスタンス設定で入出力フォルダを変更します。</p>
+</section>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20Claude%20Code%E3%81%A8ComfyUI%E3%81%AE%E8%A8%AD%E5%AE%9A.html"><span class="label">‹ 前へ</span><span class="title">📗 手順2. Claude CodeとComfyUIの設定</span></a>
+      <a class="next" href="12%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%202.%20comfy_queue.py.html"><span class="label">次へ ›</span><span class="title">12 📗 解説 2. comfy_queue.py</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>

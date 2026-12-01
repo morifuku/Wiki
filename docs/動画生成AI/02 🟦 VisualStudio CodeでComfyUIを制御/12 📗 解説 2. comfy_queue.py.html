@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>12 📗 解説 2. comfy_queue.py &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/02%20%F0%9F%9F%A6%20VisualStudio%20Code%E3%81%A7ComfyUI%E3%82%92%E5%88%B6%E5%BE%A1/12%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%202.%20comfy_queue.py.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="13 📗 解説 3. comfy_common.py" href="13%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%203.%20comfy_common.py.html" />
+    <link rel="prev" title="11 📗 解説 1. comfy_status" href="11%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%201.%20comfy_status.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 動画生成AI</a>
+    <span class="sep">»</span><a href="index.html">🟦 VisualStudio CodeでComfyUIを制御</a>
+    <span class="sep">»</span><span class="current">12 📗 解説 2. comfy_queue.py</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (10)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../01%20%F0%9F%9F%A6%20%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88/index.html">🟦 ローカルGPUで動画生成クイックスタート (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 VisualStudio CodeでComfyUIを制御 (7)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%97%20%E6%89%8B%E9%A0%861.%20Windows%2011%E3%81%A8ssh%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順1. Windows 11とsshの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="02%20%F0%9F%93%97%20%E6%89%8B%E9%A0%862.%20Claude%20Code%E3%81%A8ComfyUI%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 手順2. Claude CodeとComfyUIの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="11%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%201.%20comfy_status.html">11 📗 解説 1. comfy_status</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">12 📗 解説 2. comfy_queue.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="13%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%203.%20comfy_common.py.html">13 📗 解説 3. comfy_common.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="14%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%204.%20comfy_info.py%20%7Bworkflow%2Cmodels%2Cnodes%2Cnode%7D.html">14 📗 解説 4. comfy_info.py {workflow,models,nodes,node}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="21%20%F0%9F%93%97%20ComfyUI%20%E5%88%B6%E5%BE%A1%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.html">📗 ComfyUI 制御 pythonスクリプト</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (55)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">12 📗 解説 2. comfy_queue.py</a><ul>
+<li><a class="reference internal" href="#id1">🟩 comfy_queue.py実行</a><ul>
+<li><a class="reference internal" href="#id2">🟨 解説</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="comfy-queue-py">
+<h1>12 📗 解説 2. comfy_queue.py<a class="headerlink" href="#comfy-queue-py" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/01公開 2026/12/01更新</p>
+<section id="id1">
+<h2>🟩 comfy_queue.py実行<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_queue</span><span class="o">.</span><span class="n">py</span>                                                                                   
+<span class="n">キューは空です</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
+<section id="id2">
+<h3>🟨 解説<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_queue.py</span></code> は、引数をつけずに実行するとキューの一覧を表示します（<code class="docutils literal notranslate"><span class="pre">list</span></code> を指定したのと同じです）。</p>
+<p>「キューは空です」は、実行中のジョブも、待っているジョブも 1 件もないという意味です。直前の <code class="docutils literal notranslate"><span class="pre">comfy_status.py</span></code> の「Queue : 実行中 0 / 待ち 0」と同じ状態です。</p>
+<p>ジョブがある場合は、たとえば次のように 1 件ずつ表示されます。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="p">[</span><span class="n">実行中</span><span class="p">]</span> <span class="c1">#1  796f844e-3ea4-4b43-a8a2-05da6b20e47e  10 ノード / 出力: SaveImage</span>
+<span class="p">[</span><span class="n">待ち</span><span class="p">]</span> <span class="c1">#2  8a6f6c50-b106-4f76-9cc9-fe423e2863d8  10 ノード / 出力: SaveImage</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>部分</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">[実行中]</span></code> / <code class="docutils literal notranslate"><span class="pre">[待ち]</span></code></p></td>
+<td><p>今 GPU で処理しているジョブか、順番を待っているジョブか</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">#1</span></code></p></td>
+<td><p>キューに入った順番の番号</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">796f844e-...</span></code></p></td>
+<td><p>prompt_id（ジョブの ID）。<code class="docutils literal notranslate"><span class="pre">delete</span></code> で消すときに指定します</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">10</span> <span class="pre">ノード</span> <span class="pre">/</span> <span class="pre">出力:</span> <span class="pre">SaveImage</span></code></p></td>
+<td><p>ワークフローのノード数と、何を出力するノードがあるか</p></td>
+</tr>
+</tbody>
+</table>
+<p>ほかの使い方です。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>コマンド</p></th>
+<th class="head"><p>できること</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_queue.py</span> <span class="pre">interrupt</span></code></p></td>
+<td><p>実行中のジョブを止める（待っているジョブは残る）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_queue.py</span> <span class="pre">clear</span></code></p></td>
+<td><p>待っているジョブを全部消す（実行中のジョブは続く）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_queue.py</span> <span class="pre">delete</span> <span class="pre">ID</span></code></p></td>
+<td><p>指定した待ちジョブだけを消す</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_queue.py</span> <span class="pre">cancel-all</span></code></p></td>
+<td><p>待ちを全部消して、実行中も止める</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_queue.py</span> <span class="pre">free</span></code></p></td>
+<td><p>VRAM を空ける。モデルも外すので、次の生成は読み込みから始まります</p></td>
+</tr>
+</tbody>
+</table>
+<p>試すには、<code class="docutils literal notranslate"><span class="pre">comfy_run.py</span> <span class="pre">...</span> <span class="pre">--count</span> <span class="pre">3</span> <span class="pre">--seed</span> <span class="pre">random</span> <span class="pre">--no-wait</span></code> でジョブを 3 件入れてから <code class="docutils literal notranslate"><span class="pre">comfy_queue.py</span></code> を実行すると、一覧が表示されます。止めるときは <code class="docutils literal notranslate"><span class="pre">cancel-all</span></code> を使います。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="11%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%201.%20comfy_status.html"><span class="label">‹ 前へ</span><span class="title">11 📗 解説 1. comfy_status</span></a>
+      <a class="next" href="13%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%203.%20comfy_common.py.html"><span class="label">次へ ›</span><span class="title">13 📗 解説 3. comfy_common.py</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
