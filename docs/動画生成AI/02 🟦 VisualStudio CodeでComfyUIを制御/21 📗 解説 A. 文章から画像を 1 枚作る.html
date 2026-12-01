@@ -96,6 +96,7 @@
 <li><a class="reference internal" href="#id4">🟨 よく変える値と指定の例</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#id5">🟩 実行例</a></li>
 </ul>
 </li>
 </ul>
@@ -274,6 +275,26 @@
 </div>
 <p>変更できる入力の一覧は、<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_info.py</span> <span class="pre">workflow</span> <span class="pre">workflows\zimage_turbo_t2i_api.json</span></code> で表示できます。</p>
 </section>
+</section>
+<section id="id5">
+<h2>🟩 実行例<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PS C:\Users\morif\Open\Comfy@pc13\script&gt; python comfy_run.py workflows\zimage_turbo_t2i_api.json --set "Prompt.text=波が高い海から見た富士山を浮世絵風に" --seed random 
+ワークフロー: workflows\zimage_turbo_t2i_api.json（10 ノード）
+  設定 5.text = "波が高い海から見た富士山を浮世絵風に"
+  seed 8.seed = 783357465636972
+キュー登録: 9baf4074-5bff-472d-bd79-2b22aea35202（待ち 2 番）
+  実行中 [5] Prompt                                                      
+  実行中 [6] Negative                                                    
+  実行中 [8] Sampler                                                     
+  実行中 [9] Decode                                                      
+  実行中 [10] Save                                                       
+
+完了（21.5 秒）
+  出力: C:\Users\morif\Stage\Comfy@pc13\OUTPUT\script\zimage_00005_.png
+PS C:\Users\morif\Open\Comfy@pc13\script&gt; 
+</pre></div>
+</div>
+<p><img alt="Pasted image 20261201221923" class="zoomable" src="../../_images/Pasted_image_20261201221923.png" style="width: 628px;" /></p>
 </section>
 </section>
 
