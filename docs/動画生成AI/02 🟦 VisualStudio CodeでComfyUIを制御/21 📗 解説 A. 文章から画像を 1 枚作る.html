@@ -295,6 +295,39 @@ PS C:\Users\morif\Open\Comfy@pc13\script&gt;
 </pre></div>
 </div>
 <p><img alt="Pasted image 20261201221923" class="zoomable" src="../../_images/Pasted_image_20261201221923.png" style="width: 628px;" /></p>
+<p>使われるデフォルトパラメータを見てみる。注：Prompt.textは差し替えられる前の値になっている。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">workflow</span> <span class="n">workflows</span>\<span class="n">zimage_turbo_t2i_api</span><span class="o">.</span><span class="n">json</span>                                                  
+<span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="n">Model</span>  <span class="p">(</span><span class="n">UNETLoader</span><span class="p">)</span>
+    <span class="mf">1.</span><span class="n">unet_name</span> <span class="o">=</span> <span class="s1">'z_image_turbo_bf16.safetensors'</span>
+    <span class="mf">1.</span><span class="n">weight_dtype</span> <span class="o">=</span> <span class="s1">'default'</span>
+<span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="n">TextEncoder</span>  <span class="p">(</span><span class="n">CLIPLoader</span><span class="p">)</span>
+    <span class="mf">2.</span><span class="n">clip_name</span> <span class="o">=</span> <span class="s1">'qwen_3_4b.safetensors'</span>
+    <span class="mf">2.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">'lumina2'</span>
+    <span class="mf">2.</span><span class="n">device</span> <span class="o">=</span> <span class="s1">'default'</span>
+<span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="n">VAE</span>  <span class="p">(</span><span class="n">VAELoader</span><span class="p">)</span>
+    <span class="mf">3.</span><span class="n">vae_name</span> <span class="o">=</span> <span class="s1">'ae.safetensors'</span>
+<span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="n">Shift</span>  <span class="p">(</span><span class="n">ModelSamplingAuraFlow</span><span class="p">)</span>
+    <span class="mf">4.</span><span class="n">shift</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="n">Prompt</span>  <span class="p">(</span><span class="n">CLIPTextEncode</span><span class="p">)</span>
+    <span class="mf">5.</span><span class="n">text</span> <span class="o">=</span> <span class="s1">'A cozy Japanese cafe on a rainy evening, warm lights, a cup of mat...</span>
+<span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="n">Negative</span>  <span class="p">(</span><span class="n">ConditioningZeroOut</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="n">Size</span>  <span class="p">(</span><span class="n">EmptySD3LatentImage</span><span class="p">)</span>
+    <span class="mf">7.</span><span class="n">width</span> <span class="o">=</span> <span class="mi">1024</span>
+    <span class="mf">7.</span><span class="n">height</span> <span class="o">=</span> <span class="mi">1024</span>
+    <span class="mf">7.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="n">Sampler</span>  <span class="p">(</span><span class="n">KSampler</span><span class="p">)</span>
+    <span class="mf">8.</span><span class="n">seed</span> <span class="o">=</span> <span class="mi">42</span>
+    <span class="mf">8.</span><span class="n">steps</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="mf">8.</span><span class="n">cfg</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="mf">8.</span><span class="n">sampler_name</span> <span class="o">=</span> <span class="s1">'res_multistep'</span>
+    <span class="mf">8.</span><span class="n">scheduler</span> <span class="o">=</span> <span class="s1">'simple'</span>
+    <span class="mf">8.</span><span class="n">denoise</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="n">Decode</span>  <span class="p">(</span><span class="n">VAEDecode</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">]</span> <span class="n">Save</span>  <span class="p">(</span><span class="n">SaveImage</span><span class="p">)</span>
+    <span class="mf">10.</span><span class="n">filename_prefix</span> <span class="o">=</span> <span class="s1">'script/zimage'</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
 </section>
 </section>
 
