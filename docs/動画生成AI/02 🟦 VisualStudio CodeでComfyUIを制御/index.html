@@ -86,13 +86,14 @@
   <ul>
 <li><a class="reference internal" href="#">🟦 VisualStudio CodeでComfyUIを制御</a><ul>
 <li><a class="reference internal" href="#id1">🟩 概要</a></li>
-<li><a class="reference internal" href="#pythoncomfyui">🟩 pythonスクリプトによるComfyUIの操作</a><ul>
-<li><a class="reference internal" href="#id2">🟨 生成された画像</a></li>
+<li><a class="reference internal" href="#id2">🟩 本章の構成</a></li>
+<li><a class="reference internal" href="#pythoncomfyui">🟩 pythonスクリプトによるComfyUIの操作例</a><ul>
+<li><a class="reference internal" href="#id3">🟨 生成された画像</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id3">🟩 制約事項（できないこともある）</a><ul>
-<li><a class="reference internal" href="#id4">🟨 ワークフローファイル形式</a></li>
-<li><a class="reference internal" href="#id5">🟨 その他</a></li>
+<li><a class="reference internal" href="#id4">🟩 制約事項（できないこともある）</a><ul>
+<li><a class="reference internal" href="#id5">🟨 ワークフローファイル形式</a></li>
+<li><a class="reference internal" href="#id6">🟨 その他</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#contents">🟩 Contents:</a></li>
@@ -117,8 +118,29 @@
 <li><p>スクリプトは <a class="reference external" href="https://github.com/morifuku/Open/blob/main/Comfy%40pc13/script/README.md">GitHubで公開</a> している。</p></li>
 </ul>
 </section>
+<section id="id2">
+<h2>🟩 本章の構成<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>節</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>手順 1〜</p></td>
+<td><p>VisualStudio CodeでComfyUIを制御する仕組みの構築手順</p></td>
+</tr>
+<tr class="row-odd"><td><p>解説 0〜</p></td>
+<td><p>各pythonスクリプトの仕様解説</p></td>
+</tr>
+<tr class="row-even"><td><p>解説 A〜</p></td>
+<td><p>API形式の各ワークフローの仕様解説</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 <section id="pythoncomfyui">
-<h2>🟩 pythonスクリプトによるComfyUIの操作<a class="headerlink" href="#pythoncomfyui" title="Link to this heading">¶</a></h2>
+<h2>🟩 pythonスクリプトによるComfyUIの操作例<a class="headerlink" href="#pythoncomfyui" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>Claude Codeにpythonのスクリプト群を書いてもらった。 こんなUIが欲しかった。これらを、VisualStudio Codeから実行できるようにする。</p></li>
 </ul>
@@ -153,23 +175,23 @@ PS C:\Users\morif\Comfy@pc13\script&gt; python comfy_run.py workflows\zimage_tur
 PS C:\Users\morif\Comfy@pc13\script&gt; 
 </pre></div>
 </div>
-<section id="id2">
-<h3>🟨 生成された画像<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<section id="id3">
+<h3>🟨 生成された画像<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <p><img alt="Pasted image 20261129204140" class="zoomable" src="../../_images/Pasted_image_20261129204140.png" style="width: 559px;" /></p>
 </section>
 </section>
-<section id="id3">
-<h2>🟩 制約事項（できないこともある）<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <section id="id4">
-<h3>🟨 ワークフローファイル形式<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<h2>🟩 制約事項（できないこともある）<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<section id="id5">
+<h3>🟨 ワークフローファイル形式<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
 <p>ワークフローが記述されたJSONファイルには、 <strong>API形式</strong> と <strong>UI形式</strong> があり、VisualStudio Codeからは <strong>API形式</strong> のワークフローファイルを扱うことになる。ComfiUI Desktopで編集された <strong>UI形式</strong> のワークフローファイルは、予め以下の方法で <strong>API形式</strong> に変換しておく必要がある。また、サブグラフや Set/Get ノード、一部のカスタムノードはうまく変換できないケースもあるらしい。</p>
 <ul class="simple">
 <li><p><strong>方法A（確実）：</strong> ComfyUI の画面で「Export (API)」を選んで保存します。</p></li>
 <li><p><strong>方法B（自動）：</strong> UI 形式をスクリプトで API 形式に変換します。簡単なワークフローなら変換できますが、うまく変換できないこともあります。</p></li>
 </ul>
 </section>
-<section id="id5">
-<h3>🟨 その他<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<section id="id6">
+<h3>🟨 その他<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
 <p>ComfyUI時起動時の、「アップデート確認と実行」や「プロファイル選択」等も、VisualStudio Codeからは実行できない。イマイチだが、当面はComfyUI DesktopとVisualStudio Codeの二刀流になる予定。</p>
 </section>
 </section>
