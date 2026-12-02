@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 Scatter-Gather Listの通信方式が、うまくいく理由 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E9%9B%91%E5%AD%A6/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E9%9B%91%E5%AD%A6/%F0%9F%93%99%20Scatter-Gather%20List%E3%81%AE%E9%80%9A%E4%BF%A1%E6%96%B9%E5%BC%8F%E3%81%8C%E3%80%81%E3%81%86%E3%81%BE%E3%81%8F%E3%81%84%E3%81%8F%E7%90%86%E7%94%B1.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="📙 pingに応答するもの" href="%F0%9F%93%99%20ping%E3%81%AB%E5%BF%9C%E7%AD%94%E3%81%99%E3%82%8B%E3%82%82%E3%81%AE.html" />
+    <link rel="prev" title="📙 NVIDIAによるMellanox買収" href="%F0%9F%93%99%20NVIDIA%E3%81%AB%E3%82%88%E3%82%8BMellanox%E8%B2%B7%E5%8F%8E.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="index.html">🟦 ネットワーク雑学</a>
+    <span class="sep">»</span><span class="current">📙 Scatter-Gather Listの通信方式が、うまくいく理由</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (7)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (12)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 雑学 (57)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../AI%E9%9B%91%E5%AD%A6/index.html">🟦 AI雑学 (15)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 ネットワーク雑学 (15)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20010677%E3%81%A7%E5%A7%8B%E3%81%BE%E3%82%8B%E9%9B%BB%E8%A9%B1%E7%95%AA%E5%8F%B7.html">📙 010677で始まる電話番号</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20ASIC%E3%81%A7%E3%81%AE%E3%83%81%E3%82%A7%E3%83%83%E3%82%AF%E3%82%B5%E3%83%A0%E8%A8%88%E7%AE%97.html">📙 ASICでのチェックサム計算</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20NVIDIA%E3%81%AB%E3%82%88%E3%82%8BMellanox%E8%B2%B7%E5%8F%8E.html">📙 NVIDIAによるMellanox買収</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 Scatter-Gather Listの通信方式が、うまくいく理由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20ping%E3%81%AB%E5%BF%9C%E7%AD%94%E3%81%99%E3%82%8B%E3%82%82%E3%81%AE.html">📙 pingに応答するもの</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3%E3%83%99%E3%83%B3%E3%83%80%E3%83%BC%E3%81%AE%E6%A5%AD%E6%85%8B%E5%A4%89%E5%8C%96.html">📙 セキュリティベンダーの業態変化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%A2%E3%83%90%E3%82%A4%E3%83%AB%E7%B6%B2%E3%81%AEHSS%E3%81%A8%E5%9B%BA%E5%AE%9A%E7%B6%B2%E3%81%AEHSS.html">📙 モバイル網のHSSと固定網のHSS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E4%B8%AD%E8%8F%AFNIC%E3%81%AF%E3%81%AA%E3%81%9C%E5%AE%89%E3%81%84.html">📙 中華NICはなぜ安い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%9F%BA%E5%9C%B0%E5%B1%80%E3%81%AE%E4%BD%8D%E7%BD%AE%E6%83%85%E5%A0%B1.html">📙 基地局の位置情報</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%AE%B6%E5%BA%AD%E5%90%91%E3%81%9110Gbp%E5%85%89%E5%9B%9E%E7%B7%9A%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%A8%E5%A5%91%E7%B4%84%E3%81%99%E3%82%8B%E6%84%8F%E5%91%B3.html">📙 家庭向け10Gbp光回線サービスと契約する意味</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E8%A1%9B%E6%98%9F%E5%9F%BA%E5%9C%B0%E5%B1%80%E9%96%93%E3%81%AE%E3%83%8F%E3%83%B3%E3%83%89%E3%82%AA%E3%83%BC%E3%83%90.html">📙 衛星基地局間のハンドオーバ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E8%BB%8A%E8%BC%89%E5%9E%8B%E5%9F%BA%E5%9C%B0%E5%B1%80.html">📙 車載型基地局</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E9%96%89%E5%9F%9F%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%AF%E3%82%BB%E3%82%AD%E3%83%A5%E3%82%A2%E3%81%AA%E3%81%AE%E3%81%8B.html">📙 閉域ネットワークはセキュアなのか</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E9%9B%BB%E6%B3%A2%E6%9A%97%E5%AE%A4%E3%81%A8%E7%84%A1%E9%9F%BF%E5%AE%A4.html">📙 電波暗室と無響室</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E9%9B%BB%E9%9B%BB%E5%85%AC%E7%A4%BE%E3%81%AE%E9%9B%BB%E6%9F%B1%E3%81%AB%E6%AE%8B%E3%82%8B%E5%8F%A4%E3%81%84%E5%9C%B0%E5%90%8D.html">📙 電電公社の電柱に残る古い地名</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E9%9B%91%E5%AD%A6/index.html">🟦 ロボット雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E5%8C%96%E5%AD%A6%E3%81%AE%E9%9B%91%E5%AD%A6/index.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟦 その他 (13)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 Scatter-Gather Listの通信方式が、うまくいく理由</a><ul>
+<li><a class="reference internal" href="#q-scatter-gather-list">🟩 Q: Scatter-Gather Listの通信方式が、うまくいく理由</a><ul>
+<li><a class="reference internal" href="#id1">🟨 結論</a></li>
+<li><a class="reference internal" href="#id2">🟨 仕組み</a></li>
+<li><a class="reference internal" href="#id3">🟨 うまくいく理由</a></li>
+<li><a class="reference internal" href="#c">🟨 例（C言語）</a></li>
+<li><a class="reference internal" href="#id4">🟨 うまくいかないケース</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q">🟩 Q: 通信の「開始」はわかるけど、「完了」はわからないのでは？</a><ul>
+<li><a class="reference internal" href="#id5">🟨 完了通知の流れ</a></li>
+<li><a class="reference internal" href="#id6">🟨 この方式が成り立つ理由</a></li>
+<li><a class="reference internal" href="#id7">🟨 「完了」が意味する範囲に注意</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q-scattergather">🟩 Q: scatterしたパケットが全部gatherされたかどうかの判定</a><ul>
+<li><a class="reference internal" href="#rdma-rc-infiniband-rocev2">🟨 判定の仕組み（RDMA RC：InfiniBand / RoCEv2）</a></li>
+<li><a class="reference internal" href="#sgl">🟨 受信側SGLへの振り分け</a></li>
+<li><a class="reference internal" href="#id8">🟨 トランスポートごとの違い</a></li>
+<li><a class="reference internal" href="#id9">🟨 順序どおりを前提にしない方向へ</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id10">🟩 Q: 通信失敗信号を受け取らないかぎり、通信は成功している前提</a><ul>
+<li><a class="reference internal" href="#ack">🟨 トランスポート層：ACKが来るまで成功とはみなさない</a></li>
+<li><a class="reference internal" href="#id11">🟨 アプリ層：ご指摘の前提に近い使い方</a><ul>
+<li><a class="reference internal" href="#unsignaled-wr">🟧 Unsignaled WR</a></li>
+<li><a class="reference internal" href="#id12">🟧 累積ACK</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id13">🟨 本当に成功が確かめられない場合</a></li>
+<li><a class="reference internal" href="#id14">🟨 ACKが保証する範囲</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="scatter-gather-list">
+<h1>📙 Scatter-Gather Listの通信方式が、うまくいく理由<a class="headerlink" href="#scatter-gather-list" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/02公開 2026/12/02更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/2</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-scatter-gather-list">
+<h2>🟩 Q: Scatter-Gather Listの通信方式が、うまくいく理由<a class="headerlink" href="#q-scatter-gather-list" title="Link to this heading">¶</a></h2>
+<section id="id1">
+<h3>🟨 結論<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>SGLがうまくいくのは、<strong>「どこにデータがあるか」という記述と、データを実際に運ぶ処理を分けている</strong>からです。CPUは小さな記述子を書くだけで、データの読み集めはDMAエンジンが行います。</p>
+</section>
+<section id="id2">
+<h3>🟨 仕組み<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>SGLは、SGE（Scatter/Gather Element）という要素を並べた配列です。verbs.hでは、各SGEは開始仮想アドレス <code class="docutils literal notranslate"><span class="pre">addr</span></code>、長さ <code class="docutils literal notranslate"><span class="pre">length</span></code>、メモリ領域のキー <code class="docutils literal notranslate"><span class="pre">lkey</span></code> の3つで定義されています。</p>
+<p>3つのバッファがメモリ上でばらばらの場所にあっても、RDMAハードウェアがSGLを読んで順にまとめるので、ワイヤ上には長さN1+N2+N3の連続したバイト列として流れます。</p>
+</section>
+<section id="id3">
+<h3>🟨 うまくいく理由<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p><strong>1. ゼロコピーになる</strong><br />
+ヘッダとペイロードが別々のバッファにあっても、CPUで <code class="docutils literal notranslate"><span class="pre">memcpy</span></code> して1つにまとめる必要がありません。考え方は <code class="docutils literal notranslate"><span class="pre">writev()</span></code> の iovec と同じで、それをNICやSSDコントローラの側で処理していると考えると分かりやすいです。</p>
+<p><strong>2. 「仮想アドレスでは連続、物理アドレスではばらばら」という食い違いを吸収できる</strong><br />
+ユーザ空間の大きなバッファも、物理メモリ上ではページ単位で散らばっています。SGLは任意の長さの (addr, len) を並べられるので、ページごとに1エントリが必要なPRPより記述子の数が少なくて済みます。</p>
+<p><strong>3. 受け手は区切りを知らなくてよい</strong><br />
+ワイヤ上ではただのバイト列なので、分割されていたことは送信側だけの話です。宛先側のバッファは連続している必要があり、そうしておけばDMAは順番に書き込むだけで済み、アドレスを判断する処理がいらなくなります。設計を片側に寄せて、ハードウェアを単純にしているわけです。</p>
+<p><strong>4. メモリ保護とピン留めが前提として組み込まれている</strong><br />
+SGEに <code class="docutils literal notranslate"><span class="pre">lkey</span></code> が付いているので、あらかじめ <code class="docutils literal notranslate"><span class="pre">ibv_reg_mr</span></code> で登録（ピン留めとアドレス変換）された領域しか指せません。DMAの途中でページがスワップアウトされたり移動したりしないことが保証されるので、ハードウェアはアドレスを信用してそのまま読めます。ここがこの方式の安全性の要です。</p>
+<p><strong>5. ネットワーク越しにも同じ形で使える（NVMe-oF）</strong><br />
+NVMe over PCIeではI/OコマンドでSGLとPRPのどちらも使え、管理コマンドはPRPだけです。一方NVMe over Fabricsでは、どちらのコマンドもSGLしか使えません。PRPはホストの物理アドレスを前提にしているので、ネットワーク越しには意味を持ちません。SGLには鍵付きの記述子があり、Keyed SGL Data Blockの記述子は、ホストメモリへのアクセスに使うキーを持っています。ターゲットはこれを使って、RDMA READ/WRITEでイニシエータのメモリから直接データを取りに行けます。</p>
+</section>
+<section id="c">
+<h3>🟨 例（C言語）<a class="headerlink" href="#c" title="Link to this heading">¶</a></h3>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ibv_sge</span><span class="w"> </span><span class="n">sge</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">hdr</span><span class="p">,</span><span class="w">     </span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="o">*</span><span class="n">hdr</span><span class="p">),</span><span class="w"> </span><span class="p">.</span><span class="n">lkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mr_hdr</span><span class="o">-&gt;</span><span class="n">lkey</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">addr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="kt">uintptr_t</span><span class="p">)</span><span class="n">payload</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">length</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">payload_len</span><span class="p">,</span><span class="w">  </span><span class="p">.</span><span class="n">lkey</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mr_pl</span><span class="o">-&gt;</span><span class="n">lkey</span><span class="w">  </span><span class="p">},</span>
+<span class="p">};</span>
+<span class="k">struct</span><span class="w"> </span><span class="nc">ibv_send_wr</span><span class="w"> </span><span class="n">wr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">sg_list</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">sge</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">num_sge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="p">.</span><span class="n">opcode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IBV_WR_SEND</span><span class="p">,</span>
+<span class="w">    </span><span class="p">.</span><span class="n">send_flags</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">IBV_SEND_SIGNALED</span><span class="p">,</span>
+<span class="p">};</span>
+<span class="n">ibv_post_send</span><span class="p">(</span><span class="n">qp</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">wr</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">bad_wr</span><span class="p">);</span><span class="w">   </span><span class="cm">/* 相手からは連続した1メッセージに見える */</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>🟨 うまくいかないケース<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>細かい断片が多すぎる場合</strong>：SGEごとにPCIeのDMA読み出しが別々に発生し、TLPのオーバーヘッドが効いてきます。小さなデータなら、<code class="docutils literal notranslate"><span class="pre">IBV_SEND_INLINE</span></code> を使うかCPUでコピーしてまとめるほうが速いことがよくあります。</p></li>
+<li><p><strong>要素数の上限</strong>：<code class="docutils literal notranslate"><span class="pre">max_sge</span></code> を超えるものは分割が必要です。</p></li>
+<li><p><strong>アラインメントの制約</strong>：コントローラがDword単位のアラインメントにしか対応していない場合、データブロック記述子のアドレスと長さは下位2ビットが0でなければなりません。</p></li>
+</ul>
+<p>まとめると、「記述子は軽く、データは動かさず、メモリは事前に固定しておく」という3つの条件がそろっているので、CPUを使わずに高い帯域が出せる、ということです。</p>
+</section>
+</section>
+<section id="q">
+<h2>🟩 Q: 通信の「開始」はわかるけど、「完了」はわからないのでは？<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>おっしゃる通り、SGL自体は「どこからどこへ運ぶか」を書いた記述にすぎず、完了を知らせる仕組みは持っていません。完了は別の仕組み、<strong>完了キュー（Completion Queue, CQ）</strong> で通知されます。RDMAもNVMeも、投入するキュー（Send/Submission Queue）と完了を受け取るキュー（Completion Queue）を対にした構造になっています。</p>
+<section id="id5">
+<h3>🟨 完了通知の流れ<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>CPUがWR（Work Request）をキューに書き、ドアベルレジスタを叩く。ここまでが開始。</p></li>
+<li><p>デバイスがSGLを辿ってDMAで転送する。</p></li>
+<li><p>転送が終わると、デバイスが<strong>完了エントリ（CQE）をホストメモリにDMAで書き込む</strong>。</p></li>
+<li><p>CPUは割り込みを待つか、CQをポーリングして新しいCQEを見つける。</p></li>
+</ol>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ibv_wc</span><span class="w"> </span><span class="n">wc</span><span class="p">;</span>
+<span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">;</span>
+<span class="k">while</span><span class="w"> </span><span class="p">((</span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ibv_poll_cq</span><span class="p">(</span><span class="n">cq</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">wc</span><span class="p">))</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span>
+<span class="w">    </span><span class="p">;</span><span class="w">                                   </span><span class="cm">/* busy poll */</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">wc</span><span class="p">.</span><span class="n">status</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">IBV_WC_SUCCESS</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="cm">/* エラー処理 */</span><span class="w"> </span><span class="p">}</span>
+<span class="cm">/* wc.wr_id で、どの WR が終わったかを判別する */</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">wr_id</span></code> には、投入時に好きな64bit値（ポインタなど）を入れておけます。それがそのまま返ってくるので、どの要求が終わったのかが分かります。</p>
+</section>
+<section id="id6">
+<h3>🟨 この方式が成り立つ理由<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p><strong>PCIeの順序保証</strong><br />
+デバイスは、データのDMA書き込みを済ませてからCQEを書きます。PCIeのposted write同士は追い越しが起きないので、CPUからCQEが見えた時点で、データもメモリに届いていることが保証されます。この順序保証がなければ、CQEを見ても安心してデータを読めません。</p>
+<p><strong>「新しいエントリかどうか」をメモリだけで判定できる</strong><br />
+NVMeのCQEには<strong>Phase Tag</strong>という1ビットがあります。コントローラは、CQを1周するたびにこのビットの値を反転させて書き込みます。そのためホストは、デバイスのレジスタを読まずに、自分のメモリ上のビットを見るだけで新着かどうかを判定できます。MMIO読み出しは遅いので、これを避けられることが性能上効いています。読み終えたら、ホストがCQのheadドアベルを書いて、その領域を返却します。</p>
+<p><strong>完了通知を間引ける</strong><br />
+すべてのWRに完了通知を付ける必要はありません。RDMAでは <code class="docutils literal notranslate"><span class="pre">IBV_SEND_SIGNALED</span></code> を付けたWRだけがCQEを生成します。同じQP内では完了が順序通りなので、N個おきに1つだけSIGNALEDにしておけば、そのCQEが返った時点で、それより前のWRもすべて終わっていると判断できます。</p>
+</section>
+<section id="id7">
+<h3>🟨 「完了」が意味する範囲に注意<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>操作</p></th>
+<th class="head"><p>CQEが意味すること</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SEND（RC）</p></td>
+<td><p>相手のHCAがACKを返した。相手のアプリが処理したかどうかは分からない</p></td>
+</tr>
+<tr class="row-odd"><td><p>SEND（UD）</p></td>
+<td><p>ローカルから送出しただけ。届いた保証はない</p></td>
+</tr>
+<tr class="row-even"><td><p>RDMA WRITE</p></td>
+<td><p>相手のHCAが受け取った。<strong>ただし相手側には何も通知されない</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>NVMe</p></td>
+<td><p>コマンドの処理が完了した（ステータス付き）</p></td>
+</tr>
+</tbody>
+</table>
+<p>ご指摘が特に当てはまるのは <strong>RDMA WRITEの受信側</strong>です。これは片側通信（one-sided）なので、書き込まれた側のCPUにはCQEが一切来ません。受信側に完了を知らせる方法は、たとえば次のとおりです。</p>
+<ul class="simple">
+<li><p><strong>RDMA WRITE with Immediate</strong>：受信側のRecv WRを1つ消費して、受信側のCQにもCQEを出す。32bitのimmediate値も一緒に渡せる。</p></li>
+<li><p><strong>WRITEの後にSENDを送る</strong>：同じQP内では順序が保証されるので、SENDを受け取った時点でWRITEも反映済みになっている。</p></li>
+<li><p><strong>バッファ末尾のフラグをポーリングする</strong>：手軽ですが、IBの仕様上、1つのWRITEの中でバイトが書かれる順序は保証されていません。データ用のWRITEとは別に、フラグ用のWRITEを後から出すほうが安全です。</p></li>
+</ul>
+<p>NVMe-oFでは、ターゲットがデータをRDMA WRITEで書いたあと、応答カプセルをSENDで送ります。2つ目の方法と同じ形で、ホスト側の完了を確定させています。</p>
+</section>
+</section>
+<section id="q-scattergather">
+<h2>🟩 Q: scatterしたパケットが全部gatherされたかどうかの判定<a class="headerlink" href="#q-scattergather" title="Link to this heading">¶</a></h2>
+<p>ここでいう「scatter」がワイヤ上のパケット分割の話なのか、受信側のSGLへの書き込みの話なのかで、話が二段階に分かれます。</p>
+<ol class="arabic simple">
+<li><p>ワイヤ上で、メッセージがMTU単位のパケットに分割される</p></li>
+<li><p>受信側で、届いたバイト列が受信バッファのSGL（複数のSGE）に振り分けて書かれる</p></li>
+</ol>
+<p>全部揃ったかどうかの判定は、主に1の段階で、 <mark>受信側のHCA（NIC）がハードウェアで行います</mark> 。</p>
+<section id="rdma-rc-infiniband-rocev2">
+<h3>🟨 判定の仕組み（RDMA RC：InfiniBand / RoCEv2）<a class="headerlink" href="#rdma-rc-infiniband-rocev2" title="Link to this heading">¶</a></h3>
+<p>各パケットのBTH（Base Transport Header）に、判定に使う情報が入っています。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>フィールド</p></th>
+<th class="head"><p>役割</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>PSN</strong>（Packet Sequence Number, 24bit）</p></td>
+<td><p>QPごとの通し番号</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>OpCode</strong></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">FIRST</span></code> / <code class="docutils literal notranslate"><span class="pre">MIDDLE</span></code> / <code class="docutils literal notranslate"><span class="pre">LAST</span></code> / <code class="docutils literal notranslate"><span class="pre">ONLY</span></code>。メッセージ内のどの位置のパケットか</p></td>
+</tr>
+<tr class="row-even"><td><p>RETH（WRITEの先頭パケットのみ）</p></td>
+<td><p>書き込み先VA、rkey、<strong>総DMA長</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>ICRC</p></td>
+<td><p>パケット単位の破損検出</p></td>
+</tr>
+</tbody>
+</table>
+<p>受信側HCAは、QPごとに「次に来るべきPSN（ePSN）」を1つだけ持っていて、次のように処理します。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="cm">/* 受信側HCAのQPごとの状態（概念図） */</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pkt</span><span class="p">.</span><span class="n">psn</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">qp</span><span class="o">-&gt;</span><span class="n">epsn</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* 抜けか重複 → NAK(PSN Sequence Error) を返し、このパケットは捨てる */</span>
+<span class="w">    </span><span class="n">send_nak</span><span class="p">(</span><span class="n">qp</span><span class="p">,</span><span class="w"> </span><span class="n">qp</span><span class="o">-&gt;</span><span class="n">epsn</span><span class="p">);</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span>
+<span class="p">}</span>
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">icrc_ok</span><span class="p">(</span><span class="o">&amp;</span><span class="n">pkt</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">return</span><span class="p">;</span><span class="w">                                  </span><span class="cm">/* 黙って捨てる → 送信側がタイムアウトで再送 */</span>
+<span class="p">}</span>
+<span class="n">place_payload</span><span class="p">(</span><span class="n">qp</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">pkt</span><span class="p">);</span><span class="w">                     </span><span class="cm">/* SGL上の現在オフセットに書く */</span>
+<span class="n">qp</span><span class="o">-&gt;</span><span class="n">offset</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">pkt</span><span class="p">.</span><span class="n">payload_len</span><span class="p">;</span>
+<span class="n">qp</span><span class="o">-&gt;</span><span class="n">epsn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">qp</span><span class="o">-&gt;</span><span class="n">epsn</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="mh">0xFFFFFF</span><span class="p">;</span>
+
+<span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">pkt</span><span class="p">.</span><span class="n">opcode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">LAST</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">pkt</span><span class="p">.</span><span class="n">opcode</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ONLY</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="cm">/* WRITEなら RETH の総長と qp-&gt;offset が一致するかを確認 */</span>
+<span class="w">    </span><span class="n">send_ack</span><span class="p">(</span><span class="n">qp</span><span class="p">,</span><span class="w"> </span><span class="n">pkt</span><span class="p">.</span><span class="n">psn</span><span class="p">);</span>
+<span class="w">    </span><span class="n">generate_cqe</span><span class="p">(</span><span class="n">qp</span><span class="p">,</span><span class="w"> </span><span class="cm">/*byte_len=*/</span><span class="n">qp</span><span class="o">-&gt;</span><span class="n">offset</span><span class="p">);</span><span class="w">   </span><span class="cm">/* ここで初めて「全部揃った」 */</span>
+<span class="w">    </span><span class="n">qp</span><span class="o">-&gt;</span><span class="n">offset</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p>ポイントは、<strong>PSNが順番どおりに来ることを強制しているので、LASTが届いた時点でそれより前のパケットは全部揃っていると言える</strong>ことです。どのパケットが届いたかを記録するビットマップや個数カウンタは要りません。抜けがあればGo-Back-Nで、その位置から送り直させます。</p>
+<p>また、途中のパケット（MIDDLE）は書き込み先アドレスを持っていません。書き込み位置は「先頭アドレス＋ここまでに受け取ったバイト数」から決まるので、順序どおりに届くことが配置の正しさの前提にもなっています。</p>
+</section>
+<section id="sgl">
+<h3>🟨 受信側SGLへの振り分け<a class="headerlink" href="#sgl" title="Link to this heading">¶</a></h3>
+<p>SENDの受信では、Recv WRのSGLに対して、届いたバイトを先頭のSGEから順に詰めていきます。</p>
+<ul class="simple">
+<li><p>メッセージがSGLの合計長より長い → <strong>Local Length Error</strong> でエラーのCQEになる</p></li>
+<li><p>短い → 問題なし。実際に受け取った長さは <code class="docutils literal notranslate"><span class="pre">wc.byte_len</span></code> に入る</p></li>
+</ul>
+<p>途中まで書かれたデータがバッファに見えていることはありえますが、<strong>CQEが出るまでは中身が有効だとはみなしません</strong>。アプリ側から見ると、CQEが出たかどうかが「全部揃ったか」の判定そのものです。</p>
+</section>
+<section id="id8">
+<h3>🟨 トランスポートごとの違い<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方式</p></th>
+<th class="head"><p>欠落時の挙動</p></th>
+<th class="head"><p>揃ったことの判定</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>RC</p></td>
+<td><p>NAKか再送で回復</p></td>
+<td><p>期待PSNどおりにLASTまで届いたらCQE</p></td>
+</tr>
+<tr class="row-odd"><td><p>UC</p></td>
+<td><p><strong>メッセージ全体を黙って破棄</strong>（再送なし）</p></td>
+<td><p>同上。欠けたメッセージにはCQEが出ないだけ</p></td>
+</tr>
+<tr class="row-even"><td><p>UD</p></td>
+<td><p>分割しない（1メッセージ ≤ MTU）</p></td>
+<td><p>1パケット＝1メッセージなので判定不要</p></td>
+</tr>
+<tr class="row-odd"><td><p>iWARP（DDP）</p></td>
+<td><p>TCPが再送</p></td>
+<td><p>各セグメントが自分の書き込み先オフセットを持つので順不同でも配置でき、Lastフラグとメッセージ番号で完了を判定</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id9">
+<h3>🟨 順序どおりを前提にしない方向へ<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p>Go-Back-Nは仕組みが単純な反面、パケットロスがあると、それ以降を全部再送することになります。またマルチパスで経路を分散させると到着順が入れ替わります。そのため <mark>最近は、順不同での受信を前提にした方式</mark> が広がっています。</p>
+<ul class="simple">
+<li><p>AWS EFAのSRD、Ultra EthernetのUET、新しいRoCE NICのselective repeatなど</p></li>
+<li><p><strong>各パケットに書き込み先オフセットを載せて</strong>、届いた順にそのまま配置する</p></li>
+<li><p>完了判定は「LASTが来たか」ではなく、 <mark><strong>受信済みビットマップやバイト数が総長に達したか</strong></mark> で行う</p></li>
+</ul>
+<p>まとめると、従来のRDMAは「順序どおり＋LASTが来たら完了」という単純さで判定をハードウェアに収めています。新しい方式は、その代わりに各パケットへのアドレス付与と受信済みの管理を追加して、順不同の到着に対応しています。</p>
+</section>
+</section>
+<section id="id10">
+<h2>🟩 Q: 通信失敗信号を受け取らないかぎり、通信は成功している前提<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h2>
+<p>半分は正しくて、半分は違います。<strong>RDMA RCのトランスポート層は「失敗の連絡がなければ成功」という前提では動いていません</strong>。送信側は、成功の確認（ACK）を受け取って初めて成功と判断します。一方、アプリケーションから見ると、ご指摘の形に近い使い方をしている場面もあります。</p>
+<section id="ack">
+<h3>🟨 トランスポート層：ACKが来るまで成功とはみなさない<a class="headerlink" href="#ack" title="Link to this heading">¶</a></h3>
+<p>送信側のHCA（NIC）が持つ状態は、次の3つです。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>状況</p></th>
+<th class="head"><p>送信側の判断</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ACKを受信</p></td>
+<td><p>成功。ここで成功のCQEを出す</p></td>
+</tr>
+<tr class="row-odd"><td><p>NAKを受信</p></td>
+<td><p>失敗が分かったので、すぐに再送</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>何も来ない</strong></p></td>
+<td><p><strong>まだ分からない</strong>。成功とはみなさずに待つ</p></td>
+</tr>
+</tbody>
+</table>
+<p>「何も来ない」状態が、成功扱いにならない点が重要です。</p>
+<ul class="simple">
+<li><p>受信側はICRCが合わないパケットを<strong>黙って捨て</strong>、NAKも返しません。</p></li>
+<li><p>そのため、送信側に失敗の連絡が届かないことは普通にあり、NAKは「早く気づくための補助」にすぎません。</p></li>
+<li><p>最終的な頼りはタイムアウトです。一定時間ACKが来なければ再送し、それを <code class="docutils literal notranslate"><span class="pre">retry_cnt</span></code> 回繰り返してもだめなら <code class="docutils literal notranslate"><span class="pre">IBV_WC_RETRY_EXC_ERR</span></code> でエラーのCQEを出します。</p></li>
+</ul>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="k">struct</span><span class="w"> </span><span class="nc">ibv_qp_attr</span><span class="w"> </span><span class="n">attr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="p">.</span><span class="n">timeout</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span><span class="w">  </span><span class="cm">/* 4.096us × 2^14 ≒ 67ms */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">retry_cnt</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">   </span><span class="cm">/* ACKが来ないときの再送回数 */</span>
+<span class="w">    </span><span class="p">.</span><span class="n">rnr_retry</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">7</span><span class="p">,</span><span class="w">   </span><span class="cm">/* 受信側のRecv WR不足による再送。7 は無制限 */</span>
+<span class="p">};</span>
+</pre></div>
+</div>
+<p>つまり、設計の前提は楽観ではありません。<strong>投入したWRには、成功かエラーのどちらかで必ず決着がつく</strong>という保証になっています。QPがエラー状態になると、残っているWRはすべて <code class="docutils literal notranslate"><span class="pre">IBV_WC_WR_FLUSH_ERR</span></code> で返されるので、結果が分からないまま放置されるWRはありません。</p>
+</section>
+<section id="id11">
+<h3>🟨 アプリ層：ご指摘の前提に近い使い方<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<section id="unsignaled-wr">
+<h4>🟧 Unsignaled WR<a class="headerlink" href="#unsignaled-wr" title="Link to this heading">¶</a></h4>
+<p><code class="docutils literal notranslate"><span class="pre">IBV_SEND_SIGNALED</span></code> を付けないWRは、成功してもCQEを出しません。ただし<strong>エラーのときは必ずCQEが出ます</strong>。アプリから見ると「エラーが来なければ成功」に近い扱いです。ただし、その成功が確定するのは、後に続くSIGNALED付きWRの成功CQEが返った時点です。それまでは結果が未確定です。</p>
+</section>
+<section id="id12">
+<h4>🟧 累積ACK<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h4>
+<p>受信側は、パケットごとにACKを返すとは限りません。PSN NへのACKは、N以前のパケットをすべてまとめて確認する意味を持ちます。個々のパケットについては推論で成功とみなしていますが、根拠になっているのはあくまで明示的なACKです。</p>
+</section>
+</section>
+<section id="id13">
+<h3>🟨 本当に成功が確かめられない場合<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>場面</p></th>
+<th class="head"><p>実際に起きていること</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>UC / UD の送信</p></td>
+<td><p>成功のCQEは「ローカルから送出した」という意味だけ。届いたかどうかは<strong>誰にも分からない</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>UC の受信</p></td>
+<td><p>欠落したメッセージにはCQEが出ないだけ。受信側は欠落に気づかない</p></td>
+</tr>
+<tr class="row-even"><td><p>RDMA WRITE の受信側</p></td>
+<td><p>書き込まれたことすら通知されない（前回お話しした点）</p></td>
+</tr>
+</tbody>
+</table>
+<p>こうしたトランスポートを使う場合は、アプリ側で連番やタイムアウトを持たせる必要があります。</p>
+</section>
+<section id="id14">
+<h3>🟨 ACKが保証する範囲<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h3>
+<p>RCのACKが保証しているのは、<strong>受信側のHCAが受け取ったこと</strong>です。</p>
+<ul class="simple">
+<li><p>受信側アプリが処理したことは保証しません。</p></li>
+<li><p>書き込みが永続化されたこと（PMEMやNVMeに書かれたこと）も保証しません。そのためにIBTAはRDMA FLUSHを追加しましたし、以前から WRITE の後に READ を送って確認する方法も使われています。</p></li>
+<li><p>ACKが失われると、送信側は再送します。受信側は重複したPSNを見て、ACKだけを返し直します。WRITE はもう一度実行しても同じ結果になるので問題ありませんが、Atomic操作は二重に実行すると結果が変わるので、受信側は応答をキャッシュしておいて、その結果を返します。</p></li>
+</ul>
+<p>まとめると、RCは <mark>「失敗の連絡がなければ成功」ではなく、「ACKで成功を確認し、ACKが来なければタイムアウトで失敗を確定させる」設計です</mark> 。そのうえで、アプリ層では一部の成功通知を省いて効率を上げています。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="%F0%9F%93%99%20NVIDIA%E3%81%AB%E3%82%88%E3%82%8BMellanox%E8%B2%B7%E5%8F%8E.html"><span class="label">‹ 前へ</span><span class="title">📙 NVIDIAによるMellanox買収</span></a>
+      <a class="next" href="%F0%9F%93%99%20ping%E3%81%AB%E5%BF%9C%E7%AD%94%E3%81%99%E3%82%8B%E3%82%82%E3%81%AE.html"><span class="label">次へ ›</span><span class="title">📙 pingに応答するもの</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
