@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 参考4. MCPサーバ開発の段取り &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
+    <script src="../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/94%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html" />
+    <link rel="icon" href="../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="🟪 動画生成AI" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html" />
+    <link rel="prev" title="📙 参考3. AnythingLLMチュートリアル集" href="93%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../index.html"><img class="logo" src="../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../index.html">ホーム</a>
+    <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📙 参考4. MCPサーバ開発の段取り</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 ローカルLLM構築 (8)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20Ollama%2BMCP%2BRAG%E3%81%A7%E6%A7%8B%E6%88%90%E3%81%99%E3%82%8B.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20Mac%20mini%20M4%E3%81%AELLM%E3%82%92%E4%BD%BF%E3%81%86.html">📙 概要2. macOS 27のLLMを使う</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11%20%F0%9F%93%97%20Step%201.%20Ollama%E3%81%A8AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. OllamaとAnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12%20%F0%9F%93%97%20Step%202.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="91%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="92%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="93%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 参考4. MCPサーバ開発の段取り</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (12)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (57)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 参考4. MCPサーバ開発の段取り</a><ul>
+<li><a class="reference internal" href="#q-mcpanythingllm">🟩 Q: MCPサーバ構築中は、AnythingLLMで疎通検証するのが良さそう</a><ul>
+<li><a class="reference internal" href="#anythingllm">🟨 AnythingLLMが向いている点</a></li>
+<li><a class="reference internal" href="#id1">🟨 注意点</a></li>
+<li><a class="reference internal" href="#id2">🟨 おすすめの検証手順</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q-mcpcifsimapsql">🟩 Q: MCPをつかって、CIFS、IMAP、SQLの通信をしたい。別々に立てるの？</a><ul>
+<li><a class="reference internal" href="#id3">🟨 別々に立てるのが基本な理由</a></li>
+<li><a class="reference internal" href="#id4">🟨 プロトコルごとの実現方法</a></li>
+<li><a class="reference internal" href="#id5">🟨 1つにまとめる場合</a></li>
+<li><a class="reference internal" href="#id6">🟨 注意点：どこから使うか</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="mcp">
+<h1>📙 参考4. MCPサーバ開発の段取り<a class="headerlink" href="#mcp" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/02公開 2026/12/02更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/2</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-mcpanythingllm">
+<h2>🟩 Q: MCPサーバ構築中は、AnythingLLMで疎通検証するのが良さそう<a class="headerlink" href="#q-mcpanythingllm" title="Link to this heading">¶</a></h2>
+<p>良い選択だと思います。ただ、AnythingLLMは「LLMを通した結合テスト」に向いたツールです。サーバー単体の疎通確認には、もっと手前で使う道具を挟むと切り分けが楽になります。</p>
+<section id="anythingllm">
+<h3>🟨 AnythingLLMが向いている点<a class="headerlink" href="#anythingllm" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>設定をそのまま持ち回せる</strong>：サーバーは <code class="docutils literal notranslate"><span class="pre">plugins</span></code> ディレクトリの <code class="docutils literal notranslate"><span class="pre">anythingllm_mcp_servers.json</span></code> に書きます。ファイルの構造はMCPの仕様と同じなので、検証が終わったらClaude Desktop / Claude Codeの設定へほぼそのまま移せます。</p></li>
+<li><p><strong>管理画面が開発中に便利</strong>：MCPの管理画面からは次の操作ができます。</p>
+<ul>
+<li><p>設定ファイルの変更後に全サーバーを再読み込み・再起動する</p></li>
+<li><p>各サーバーの状態とエラーログを見る</p></li>
+<li><p>サーバーを個別に止めたり動かしたりする</p></li>
+<li><p>読み込めたツールの一覧を確認する</p></li>
+</ul>
+</li>
+<li><p><strong>API料金を気にせず試せる</strong>：ローカルLLMを使えば、何度でも呼び出せます。</p></li>
+</ul>
+</section>
+<section id="id1">
+<h3>🟨 注意点<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>確認できるのはツールだけ</strong>：AnythingLLMが読み込むのはツールだけで、Resources・Prompts・Samplingは対象外です。たとえばCIFS上のファイルをResourceとして公開する設計にした場合、AnythingLLMでは確認できません。</p></li>
+<li><p><strong>起動のタイミング</strong>：MCPサーバーが起動するのは、Agent Skillsの画面を開いたときか、<code class="docutils literal notranslate"><span class="pre">&#64;agent</span></code> で呼び出したときです。普通のチャットではツールが呼ばれないので、「つながらない」と勘違いしやすい点に注意してください。</p></li>
+<li><p><strong>Docker版で動かす場合</strong>：コンテナ内で動くので、<code class="docutils literal notranslate"><span class="pre">uvx</span></code> や <code class="docutils literal notranslate"><span class="pre">node</span></code> がコンテナに入っていること、コンテナからSMB・IMAP・DBへのネットワーク経路があることが必要です。マウント済みのCIFSを使う構成なら、ボリュームのマウントも必要になります。</p></li>
+<li><p><strong>失敗の原因が分かりにくい</strong>：ローカルLLMはtool callingが苦手なことがあります。ツールが呼ばれなくても、サーバーの不具合かモデルの判断ミスかを見分けにくいです。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>🟨 おすすめの検証手順<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>MCP Inspector</strong>（<code class="docutils literal notranslate"><span class="pre">npx</span> <span class="pre">&#64;modelcontextprotocol/inspector</span></code>）で、サーバー単体を確認する。LLMを通さずにツールを直接呼べるので、引数の型、エラー応答、タイムアウトを確実に確かめられます。CIFS・IMAP・SQLの接続エラーもここで切り分けられます。</p></li>
+<li><p><strong>AnythingLLM</strong>で、LLMがツールを正しく選んで呼べるかを確認する。ツールの説明文（description）が分かりやすいかどうかも、ここで調整できます。</p></li>
+<li><p>最後に本番で使うクライアント（Claude Desktop / Claude Codeなど）で確認する。</p></li>
+</ol>
+<p>手順1で「サーバーは正しく動く」と確定させておけば、手順2で問題が出たときは「説明文かモデルの問題」と絞り込めます。</p>
+</section>
+</section>
+<section id="q-mcpcifsimapsql">
+<h2>🟩 Q: MCPをつかって、CIFS、IMAP、SQLの通信をしたい。別々に立てるの？<a class="headerlink" href="#q-mcpcifsimapsql" title="Link to this heading">¶</a></h2>
+<p>基本は<strong>別々に立てる</strong>のが普通です。ただ、1つにまとめることもできます。MCPクライアント（Claude Desktop、Claude Codeなど）は複数のサーバーに同時に接続できるので、分けても使い勝手はほとんど変わりません。</p>
+<section id="id3">
+<h3>🟨 別々に立てるのが基本な理由<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>権限を分けられる</strong>：SMBの資格情報、IMAPのパスワード、DBの接続文字列がそれぞれのプロセスに閉じます。どれか1つに穴があっても、他には影響しません。</p></li>
+<li><p><strong>障害が切り離せる</strong>：IMAPサーバーが応答しなくなっても、SQLのツールは使えます。</p></li>
+<li><p><strong>既存のサーバーをそのまま使える</strong>：自分で書く量が減ります。</p></li>
+<li><p><strong>使うものだけ有効にできる</strong>：ツール定義はコンテキストを消費するので、作業に必要なサーバーだけをオンにできます。</p></li>
+</ul>
+<p>設定ファイルにはサーバーを並べるだけです。</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"/mnt/share"</span><span class="p">]</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"mail"</span><span class="p">:</span><span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"IMAP_HOST"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"db"</span><span class="p">:</span><span class="w">    </span><span class="p">{</span><span class="w"> </span><span class="nt">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="p">,</span><span class="w"> </span><span class="nt">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nt">"DATABASE_URL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="p">}</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>🟨 プロトコルごとの実現方法<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>用途</p></th>
+<th class="head"><p>おすすめ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>CIFS</strong></p></td>
+<td><p>MCPでSMBを直接話す必要はありません。OS側でマウントして（<code class="docutils literal notranslate"><span class="pre">mount</span> <span class="pre">-t</span> <span class="pre">cifs</span></code>、Windowsならドライブ割り当て）、公式の <strong>filesystem サーバー</strong>にそのパスを渡すのが一番簡単で確実です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>IMAP</strong></p></td>
+<td><p>コミュニティ製のIMAP MCPサーバーがいくつかあります。品質にばらつきがあるので、中身を読んで選ぶか、Pythonの <code class="docutils literal notranslate"><span class="pre">imaplib</span></code> で検索・取得用の数ツールだけを自作するのが安全です。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>SQL</strong></p></td>
+<td><p>PostgreSQL、MySQL、SQLiteなど、DB別のMCPサーバーがあります。どれを使う場合も、<strong>読み取り専用のDBユーザー</strong>で接続することをおすすめします。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h3>🟨 1つにまとめる場合<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>「1プロセスで管理したい」「ツール同士を連携させたい（例：メールの添付ファイルを共有フォルダに保存してDBに記録する）」といった場合は、1つのサーバーに <code class="docutils literal notranslate"><span class="pre">smb_*</span></code>、<code class="docutils literal notranslate"><span class="pre">imap_*</span></code>、<code class="docutils literal notranslate"><span class="pre">sql_*</span></code> のようなツールを並べる形でも問題ありません。PythonのFastMCPなら数百行で書けます。MCPの公式SDKはPython、TypeScriptなどが中心で、C/C++の公式SDKはありません。この用途なら、Pythonで書くのが現実的です。</p>
+</section>
+<section id="id6">
+<h3>🟨 注意点：どこから使うか<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Claude Desktop / Claude Code（ローカル）から使う</strong>：stdioのサーバーとして、ローカルで起動すれば済みます。</p></li>
+<li><p><strong>claude.ai（Web）から使う</strong>：リモートMCPとしてHTTPで公開する必要があります。社内LANのサーバーで動かし、外から届く経路（リバースプロキシ＋認証など）を用意することになります。この場合はサーバーの数だけ公開と認証の手間が増えるので、「1つにまとめて認証を1か所にする」設計にも利点があります。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="93%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html"><span class="label">‹ 前へ</span><span class="title">📙 参考3. AnythingLLMチュートリアル集</span></a>
+      <a class="next" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html"><span class="label">次へ ›</span><span class="title">🟪 動画生成AI</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
