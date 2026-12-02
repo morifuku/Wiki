@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 概要3. 自由に使えるサンプル画像 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/01%20%F0%9F%9F%A6%20%E3%82%AF%E3%82%A4%E3%83%83%E3%82%AF%E3%82%B9%E3%82%BF%E3%83%BC%E3%83%88/03%20%F0%9F%93%99%20%E6%A6%82%E8%A6%813.%20%E8%87%AA%E7%94%B1%E3%81%AB%E4%BD%BF%E3%81%88%E3%82%8B%E3%82%B5%E3%83%B3%E3%83%97%E3%83%AB%E7%94%BB%E5%83%8F.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="📗 Windows機に中古GPU入れてMiniMax H3環境を作った" href="10%20%F0%9F%93%97%20Windows%E6%A9%9F%E3%81%AB%E4%B8%AD%E5%8F%A4GPU%E5%85%A5%E3%82%8C%E3%81%A6MiniMax%20H3%E7%92%B0%E5%A2%83%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F.html" />
+    <link rel="prev" title="📙 概要2. MiniMax H3とは" href="01%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20MiniMax%20H3%E3%81%A8%E3%81%AF.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 動画生成AI</a>
+    <span class="sep">»</span><a href="index.html">🟦 ローカルGPUで動画生成クイックスタート</a>
+    <span class="sep">»</span><span class="current">📙 概要3. 自由に使えるサンプル画像</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (8)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 動画生成AI (13)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 ローカルGPUで動画生成クイックスタート (4)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="00%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABGPU%E3%81%A7%E4%BD%BF%E3%81%88%E3%82%8B%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI.html">📙 概要1. ローカルGPUで使える動画生成AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="01%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20MiniMax%20H3%E3%81%A8%E3%81%AF.html">📙 概要2. MiniMax H3とは</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 概要3. 自由に使えるサンプル画像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="10%20%F0%9F%93%97%20Windows%E6%A9%9F%E3%81%AB%E4%B8%AD%E5%8F%A4GPU%E5%85%A5%E3%82%8C%E3%81%A6MiniMax%20H3%E7%92%B0%E5%A2%83%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F.html">📗 Windows機に中古GPU入れてMiniMax H3環境を作った</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../02%20%F0%9F%9F%A6%20VisualStudio%20Code%E3%81%A7ComfyUI%E3%82%92%E5%88%B6%E5%BE%A1/index.html">🟦 VisualStudio CodeでComfyUIを制御 (9)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (57)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 概要3. 自由に使えるサンプル画像</a><ul>
+<li><a class="reference internal" href="#q-ai">🟩 Q: 自由にAI加工できるリアルな人間の写真ないかな？</a><ul>
+<li><a class="reference internal" href="#id2">🟨 おすすめの素材サイト</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 概要3. 自由に使えるサンプル画像<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/02公開 2026/12/02更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: ChatGPT</p></li>
+<li><p>回答日: 2026/12/2</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-ai">
+<h2>🟩 Q: 自由にAI加工できるリアルな人間の写真ないかな？<a class="headerlink" href="#q-ai" title="Link to this heading">¶</a></h2>
+<p>あります。AI加工の素材として使うなら、<strong>実在する人物が写っていて、ダウンロードして自由に画像編集・AI加工できる写真</strong>を探すことになります。ただし、次の2つは分けて考えた方がよいです。</p>
+<ul class="simple">
+<li><p><strong>画像を自由に加工できる</strong>：顔の変更、服装変更、背景変更、年齢変更など。</p></li>
+<li><p><strong>人物の肖像を自由に利用できる</strong>：加工画像の公開、商用利用、別人のように見せることまで許されるか。</p></li>
+</ul>
+<p>写真の著作権が自由でも、人物の肖像・プライバシーに関する権利は別問題です。候補はこの3つです。</p>
+<section id="id2">
+<h3>🟨 おすすめの素材サイト<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p><strong>1.</strong> <strong>Unsplash</strong></p>
+<ul class="simple">
+<li><p>写真の加工利用が可能</p></li>
+<li><p>実在の人物の写真が豊富</p></li>
+<li><p>無料で改変・商用利用可能</p></li>
+<li><p>AI加工も画像の改変として利用可能。</p></li>
+<li><p>人物の肖像権には別途注意。</p></li>
+</ul>
+<p><strong>2.</strong> <strong>Pexels</strong></p>
+<ul class="simple">
+<li><p>人物写真が豊富</p></li>
+<li><p>無料でダウンロード</p></li>
+<li><p>写真の編集・加工が許可されている</p></li>
+</ul>
+<p><strong>3.</strong> <strong>place.photo</strong></p>
+<ul class="simple">
+<li><p>人物の肖像権問題を回避しやすい</p></li>
+<li><p>実在しない人物のリアルな写真</p></li>
+<li><p>商用利用も無料</p></li>
+<li><p>1024×1024の画像</p></li>
+</ul>
+<p>考えているAI加工は、どちらに近いでしょう？</p>
+<ol class="arabic simple">
+<li><p><strong>画像編集実験</strong>：実写の人物を使って、髪型・服装・年齢・表情などを自由に変更する。</p></li>
+<li><p><strong>生成AIの実験</strong>：実写の人物を元に、別の場面やポーズ、背景などを生成する。</p></li>
+<li><p><strong>ComfyUIなどの技術検証</strong>：ControlNet、Inpainting、IP-Adapterなどの入力素材として使う。</p></li>
+</ol>
+<p>特に3なら、顔のアップだけでなく、全身・横顔・複数のポーズが揃った素材があると実験しやすいです。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="01%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20MiniMax%20H3%E3%81%A8%E3%81%AF.html"><span class="label">‹ 前へ</span><span class="title">📙 概要2. MiniMax H3とは</span></a>
+      <a class="next" href="10%20%F0%9F%93%97%20Windows%E6%A9%9F%E3%81%AB%E4%B8%AD%E5%8F%A4GPU%E5%85%A5%E3%82%8C%E3%81%A6MiniMax%20H3%E7%92%B0%E5%A2%83%E3%82%92%E4%BD%9C%E3%81%A3%E3%81%9F.html"><span class="label">次へ ›</span><span class="title">📗 Windows機に中古GPU入れてMiniMax H3環境を作った</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
