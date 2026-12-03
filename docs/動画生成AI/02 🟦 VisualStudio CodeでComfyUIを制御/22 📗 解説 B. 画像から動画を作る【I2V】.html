@@ -89,13 +89,19 @@
 <li><a class="reference internal" href="#">📗 解説 B. 画像から動画を作る【I2V】</a><ul>
 <li><a class="reference internal" href="#minimax-h3-i2v-api-json">🟩 minimax_h3_i2v_api.json</a><ul>
 <li><a class="reference internal" href="#id1">🟨 使い方</a></li>
-<li><a class="reference internal" href="#set">🟨 主な設定（<code class="docutils literal notranslate"><span class="pre">--set</span></code> で変更できます）</a></li>
+<li><a class="reference internal" href="#id2">🟨 よく変えるパラメータ</a></li>
+<li><a class="reference internal" href="#id3">🟨 たまに変えるパラメータ</a></li>
+<li><a class="reference internal" href="#id4">🟨 基本的に変えないパラメータ</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">🟨 注意点</a><ul>
 <li><a class="reference internal" href="#comfyui">🟨 備考: ComfyUI公式テンプレートから変えたところ（手元の環境に合わせました）</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id2">🟩 実行例</a><ul>
-<li><a class="reference internal" href="#id3">🟨 入力画像</a></li>
-<li><a class="reference internal" href="#id4">🟨 出力動画</a></li>
+<li><a class="reference internal" href="#id6">🟩 実行例</a><ul>
+<li><a class="reference internal" href="#id7">🟨 入力画像</a></li>
+<li><a class="reference internal" href="#id8">🟨 出力動画</a></li>
+<li><a class="reference internal" href="#id9">🟨 デフォルトパラメータ</a></li>
 </ul>
 </li>
 </ul>
@@ -120,8 +126,8 @@
 </pre></div>
 </div>
 </section>
-<section id="set">
-<h3>🟨 主な設定（<code class="docutils literal notranslate"><span class="pre">--set</span></code> で変更できます）<a class="headerlink" href="#set" title="Link to this heading">¶</a></h3>
+<section id="id2">
+<h3>🟨 よく変えるパラメータ<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>指定</p></th>
@@ -132,27 +138,125 @@
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">I2V.prompt</span></code></p></td>
 <td><p>英語のサンプル</p></td>
-<td><p>映像の指示。<code class="docutils literal notranslate"><span class="pre">Audio:</span></code> で音声も指示できる</p></td>
+<td><p>映像と音声の指示。英語の方が安定しやすいです。「The scene opens exactly on image 1」で書き出すと入力画像から始まりやすくなり、<code class="docutils literal notranslate"><span class="pre">Audio:</span></code> の行で効果音やBGMを指示できます。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">I2V.length</span></code></p></td>
-<td><p>73（約3秒）</p></td>
-<td><p>フレーム数。5 + 17の倍数（5, 22, 39, 56, 73, 90, 107, 124…）にする</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">73</span></code></p></td>
+<td><p>フレーム数（24fps）。<strong>5 + 17の倍数</strong>にしてください（5, 22, 39, 56, 73, 90, 107, 124 …）。73なら約3秒、124なら約5秒です。長いほど時間とVRAMを使います。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Resize.megapixels</span></code></p></td>
-<td><p>0.4</p></td>
-<td><p>出力解像度。縦横比は入力画像に合わせて自動で決まる</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">0.4</span></code></p></td>
+<td><p>出力の総画素数（百万画素）。縦横比は入力画像に合わせて自動で決まります。目安として、16:9なら0.4で約832×480、0.9で約1280×720です。</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Scheduler.steps</span></code></p></td>
-<td><p>20</p></td>
-<td><p>ステップ数</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">20</span></code></p></td>
+<td><p>ステップ数。少ないほど速くなりますが、画質は下がります。Turbo LoRAがない今の構成では20前後がおすすめです。</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Noise.noise_seed</span></code></p></td>
-<td><p>42</p></td>
-<td><p><code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">random</span></code> で毎回変えられる</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">42</span></code></p></td>
+<td><p>シード値。<code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">random</span></code> を付けると毎回ランダムになります。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Save.filename_prefix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">script/minimax_h3_i2v</span></code></p></td>
+<td><p>保存先とファイル名の頭。OUTPUTフォルダからの相対パスで指定します。</p></td>
 </tr>
 </tbody>
 </table>
 </section>
+<section id="id3">
+<h3>🟨 たまに変えるパラメータ<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>指定</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">SamplerSelect.sampler_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">res_multistep</span></code></p></td>
+<td><p>サンプラー。公式テンプレートと同じものです。<code class="docutils literal notranslate"><span class="pre">euler</span></code> なども選べます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Scheduler.scheduler</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">simple</span></code></p></td>
+<td><p>スケジューラ。<code class="docutils literal notranslate"><span class="pre">beta</span></code>、<code class="docutils literal notranslate"><span class="pre">normal</span></code> なども選べます。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Resize.upscale_method</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lanczos</span></code></p></td>
+<td><p>入力画像を縮小・拡大するときの補間方法。<code class="docutils literal notranslate"><span class="pre">bicubic</span></code>、<code class="docutils literal notranslate"><span class="pre">area</span></code> なども選べます。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Resize.resolution_steps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">32</span></code></p></td>
+<td><p>幅と高さをこの数の倍数にそろえます。モデルが32刻みを前提にしているので、<strong>32のままにしてください</strong>。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Save.format</span></code> / <code class="docutils literal notranslate"><span class="pre">Save.format.codec</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">auto</span></code> / <code class="docutils literal notranslate"><span class="pre">auto</span></code></p></td>
+<td><p>出力形式とコーデック。autoのままならmp4（H.264）になります。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>🟨 基本的に変えないパラメータ<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>指定</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Model.unet_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minimax_h3_fl2va_pruned_int8_convrot.safetensors</span></code></p></td>
+<td><p>動画モデル本体</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Model.weight_dtype</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">default</span></code></p></td>
+<td><p>重みの型。すでにint8なので、defaultのままにしてください。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TextEncoder.clip_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qwen3vl_32b_minimax_h3_int8_convrot.safetensors</span></code></p></td>
+<td><p>テキストエンコーダ。RTX 3060ではNVFP4版が使えないので、int8版にしています。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TextEncoder.type</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minimax</span></code></p></td>
+<td><p>変えると動きません。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TextEncoder.device</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">default</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cpu</span></code> にするとVRAMは節約できますが、かなり遅くなります。</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VideoVAE.vae_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minimax_h3_video_vae_fp16.safetensors</span></code></p></td>
+<td><p>映像VAE</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">AudioVAE.vae_name</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minimax_h3_audio_vae_fp32.safetensors</span></code></p></td>
+<td><p>音声VAE</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">CreateVideo.fps</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">24</span></code></p></td>
+<td><p>モデルは24fpsで作られています。変えると再生速度がずれて、音声とも合わなくなります。</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Scheduler.denoise</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">1.0</span></code></p></td>
+<td><p>このワークフローは何もない状態から生成するので、1.0のままにしてください。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id5">
+<h2>🟨 注意点<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>入力画像は <code class="docutils literal notranslate"><span class="pre">--image</span></code> で指定します。</strong> <code class="docutils literal notranslate"><span class="pre">--image</span> <span class="pre">FirstFrame=..\INPUT\xxx.jpg</span></code> とすると、画像を自動でアップロードしてセットします。<code class="docutils literal notranslate"><span class="pre">--set</span> <span class="pre">FirstFrame.image=名前</span></code> はINPUTフォルダにすでにある画像を使う場合だけです。</p></li>
+<li><p><strong>幅と高さは直接指定できません。</strong> <code class="docutils literal notranslate"><span class="pre">I2V.width</span></code> と <code class="docutils literal notranslate"><span class="pre">I2V.height</span></code> は入力画像のサイズから自動で決まるようにつないであるので、<code class="docutils literal notranslate"><span class="pre">--set</span></code> で変えようとするとエラーになります。解像度は <code class="docutils literal notranslate"><span class="pre">Resize.megapixels</span></code> で調整してください。</p></li>
+<li><p>現在の設定値は <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_info.py</span> <span class="pre">workflow</span> <span class="pre">workflows\minimax_h3_i2v_api.json</span></code> で一覧表示でき、ノードごとの選択肢は <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_info.py</span> <span class="pre">node</span> <span class="pre">BasicScheduler</span></code> のように調べられます。</p></li>
+</ul>
+<p><strong>例：5秒・720p相当・シードはランダム</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span> <span class="n">workflows</span>\<span class="n">minimax_h3_i2v_api</span><span class="o">.</span><span class="n">json</span> <span class="o">--</span><span class="n">image</span> <span class="n">FirstFrame</span><span class="o">=..</span>\<span class="n">INPUT</span>\<span class="n">girl</span><span class="o">.</span><span class="n">jpg</span> <span class="o">--</span><span class="nb">set</span> <span class="n">I2V</span><span class="o">.</span><span class="n">length</span><span class="o">=</span><span class="mi">124</span> <span class="o">--</span><span class="nb">set</span> <span class="n">Resize</span><span class="o">.</span><span class="n">megapixels</span><span class="o">=</span><span class="mf">0.9</span> <span class="o">--</span><span class="n">seed</span> <span class="n">random</span>
+</pre></div>
+</div>
 <section id="comfyui">
 <h3>🟨 備考: ComfyUI公式テンプレートから変えたところ（手元の環境に合わせました）<a class="headerlink" href="#comfyui" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -163,8 +267,8 @@
 <p>最初と最後のフレームを指定したい場合は <code class="docutils literal notranslate"><span class="pre">last_frame</span></code> を、クラウドで速く回したい場合はAPIノード版（<code class="docutils literal notranslate"><span class="pre">MinimaxHailuo03...</span></code>。有料クレジットを使います）を、それぞれ別のワークフローとして作れます。</p>
 </section>
 </section>
-<section id="id2">
-<h2>🟩 実行例<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id6">
+<h2>🟩 実行例<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PS C:\Users\morif\Stage\Comfy@pc13\script&gt; python comfy_run.py workflows\minimax_h3_i2v_api.json --image FirstFrame=..\INPUT\ASM.jpeg --set "I2V.prompt=ロボットが振り向いて微笑む。Audio: 風の音"　--set "I2V.length=141" --seed random
 ワークフロー: workflows\minimax_h3_i2v_api.json（17 ノード）
   設定 8.prompt = "ロボットが振り向いて微笑む。Audio: 風の音"
@@ -187,16 +291,62 @@ PS C:\Users\morif\Stage\Comfy@pc13\script&gt;
 </pre></div>
 </div>
 <ul class="simple">
-<li><p>約5秒の動画生成に671.5秒かかっている</p></li>
+<li><p>約6秒の動画生成に671.5秒かかっている</p></li>
 <li><p>スクリプトがシンプルすぎて、芸がない。</p></li>
 </ul>
-<section id="id3">
-<h3>🟨 入力画像<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<section id="id7">
+<h3>🟨 入力画像<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
 <p><img alt="ASM" src="../../_images/ASM.jpeg" style="width: 519px;" /></p>
 </section>
-<section id="id4">
-<h3>🟨 出力動画<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<section id="id8">
+<h3>🟨 出力動画<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
 <p><video class="embed-video" src="/_videos/minimax_h3_i2v_00002_.mp4" controls preload="metadata" playsinline></video></p>
+</section>
+<section id="id9">
+<h3>🟨 デフォルトパラメータ<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Stage</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">workflow</span> <span class="n">workflows</span>\<span class="n">minimax_h3_i2v_api</span><span class="o">.</span><span class="n">json</span>                                                                                         
+<span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="n">Model</span>  <span class="p">(</span><span class="n">UNETLoader</span><span class="p">)</span>                          
+    <span class="mf">1.</span><span class="n">unet_name</span> <span class="o">=</span> <span class="s1">'minimax_h3_fl2va_pruned_int8_convrot.safetensors'</span>
+    <span class="mf">1.</span><span class="n">weight_dtype</span> <span class="o">=</span> <span class="s1">'default'</span>
+<span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="n">TextEncoder</span>  <span class="p">(</span><span class="n">CLIPLoader</span><span class="p">)</span>
+    <span class="mf">2.</span><span class="n">clip_name</span> <span class="o">=</span> <span class="s1">'qwen3vl_32b_minimax_h3_int8_convrot.safetensors'</span>
+    <span class="mf">2.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">'minimax'</span>
+    <span class="mf">2.</span><span class="n">device</span> <span class="o">=</span> <span class="s1">'default'</span>
+<span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="n">VideoVAE</span>  <span class="p">(</span><span class="n">VAELoader</span><span class="p">)</span>
+    <span class="mf">3.</span><span class="n">vae_name</span> <span class="o">=</span> <span class="s1">'minimax_h3_video_vae_fp16.safetensors'</span>
+<span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="n">AudioVAE</span>  <span class="p">(</span><span class="n">VAELoader</span><span class="p">)</span>
+    <span class="mf">4.</span><span class="n">vae_name</span> <span class="o">=</span> <span class="s1">'minimax_h3_audio_vae_fp32.safetensors'</span>
+<span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="n">FirstFrame</span>  <span class="p">(</span><span class="n">LoadImage</span><span class="p">)</span>
+    <span class="mf">5.</span><span class="n">image</span> <span class="o">=</span> <span class="s1">'ASM.jpeg'</span>
+<span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="n">Resize</span>  <span class="p">(</span><span class="n">ImageScaleToTotalPixels</span><span class="p">)</span>
+    <span class="mf">6.</span><span class="n">upscale_method</span> <span class="o">=</span> <span class="s1">'lanczos'</span>
+    <span class="mf">6.</span><span class="n">megapixels</span> <span class="o">=</span> <span class="mf">0.4</span>
+    <span class="mf">6.</span><span class="n">resolution_steps</span> <span class="o">=</span> <span class="mi">32</span>
+<span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="n">Size</span>  <span class="p">(</span><span class="n">GetImageSize</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="n">I2V</span>  <span class="p">(</span><span class="n">MiniMaxH3ImageToVideo</span><span class="p">)</span>
+    <span class="mf">8.</span><span class="n">length</span> <span class="o">=</span> <span class="mi">73</span>
+    <span class="mf">8.</span><span class="n">prompt</span> <span class="o">=</span> <span class="s1">'The scene opens exactly on image 1. The camera slowly pushes in as...</span>
+<span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="n">Noise</span>  <span class="p">(</span><span class="n">RandomNoise</span><span class="p">)</span>
+    <span class="mf">9.</span><span class="n">noise_seed</span> <span class="o">=</span> <span class="mi">42</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">]</span> <span class="n">Guider</span>  <span class="p">(</span><span class="n">BasicGuider</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">11</span><span class="p">]</span> <span class="n">SamplerSelect</span>  <span class="p">(</span><span class="n">KSamplerSelect</span><span class="p">)</span>
+    <span class="mf">11.</span><span class="n">sampler_name</span> <span class="o">=</span> <span class="s1">'res_multistep'</span>
+<span class="p">[</span><span class="mi">12</span><span class="p">]</span> <span class="n">Scheduler</span>  <span class="p">(</span><span class="n">BasicScheduler</span><span class="p">)</span>
+    <span class="mf">12.</span><span class="n">scheduler</span> <span class="o">=</span> <span class="s1">'simple'</span>
+    <span class="mf">12.</span><span class="n">steps</span> <span class="o">=</span> <span class="mi">20</span>
+    <span class="mf">12.</span><span class="n">denoise</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="p">[</span><span class="mi">13</span><span class="p">]</span> <span class="n">Sampler</span>  <span class="p">(</span><span class="n">SamplerCustomAdvanced</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">14</span><span class="p">]</span> <span class="n">DecodeVideo</span>  <span class="p">(</span><span class="n">VAEDecode</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">15</span><span class="p">]</span> <span class="n">DecodeAudio</span>  <span class="p">(</span><span class="n">VAEDecodeAudio</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">16</span><span class="p">]</span> <span class="n">CreateVideo</span>
+    <span class="mf">16.</span><span class="n">fps</span> <span class="o">=</span> <span class="mi">24</span>
+<span class="p">[</span><span class="mi">17</span><span class="p">]</span> <span class="n">Save</span>  <span class="p">(</span><span class="n">SaveVideo</span><span class="p">)</span>
+    <span class="mf">17.</span><span class="n">filename_prefix</span> <span class="o">=</span> <span class="s1">'script/minimax_h3_i2v'</span>
+    <span class="mf">17.</span><span class="n">format</span> <span class="o">=</span> <span class="s1">'auto'</span>
+    <span class="mf">17.</span><span class="n">format</span><span class="o">.</span><span class="n">codec</span> <span class="o">=</span> <span class="s1">'auto'</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Stage</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
 </section>
 </section>
 </section>
