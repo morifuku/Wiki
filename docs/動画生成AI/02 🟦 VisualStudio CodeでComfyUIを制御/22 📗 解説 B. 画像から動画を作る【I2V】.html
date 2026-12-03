@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>📗 解説 B. 画像から動画を作る【I2V】 &#8212; Llama in Bliss</title>
+    <title>22 📗 解説 B. 画像から動画を作る【I2V】 &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
@@ -41,7 +41,7 @@
     <a href="../../index.html">ホーム</a>
     <span class="sep">»</span><a href="../index.html">🟪 動画生成AI</a>
     <span class="sep">»</span><a href="index.html">🟦 VisualStudio CodeでComfyUIを制御</a>
-    <span class="sep">»</span><span class="current">📗 解説 B. 画像から動画を作る【I2V】</span>
+    <span class="sep">»</span><span class="current">22 📗 解説 B. 画像から動画を作る【I2V】</span>
   </nav>
 </header>
 <div class="page">
@@ -70,7 +70,7 @@
 <li class="toctree-l3"><a class="reference internal" href="13%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%203.%20comfy_common.py.html">📗 解説 3. comfy_common.py</a></li>
 <li class="toctree-l3"><a class="reference internal" href="14%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%204.%20comfy_info.py%20%7Bworkflow%2Cmodels%2Cnodes%2Cnode%7D.html">📗 解説 4. comfy_info.py {workflow,models,nodes,node}</a></li>
 <li class="toctree-l3"><a class="reference internal" href="21%20%F0%9F%93%97%20%E8%A7%A3%E8%AA%AC%20A.%20%E6%96%87%E7%AB%A0%E3%81%8B%E3%82%89%E7%94%BB%E5%83%8F%E3%82%92%201%20%E6%9E%9A%E4%BD%9C%E3%82%8B%E3%80%90T2I%E3%80%91.html">📗 解説 A. 文章から画像を 1 枚作る【T2I】</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 解説 B. 画像から動画を作る【I2V】</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">22 📗 解説 B. 画像から動画を作る【I2V】</a></li>
 <li class="toctree-l3"><a class="reference internal" href="31%20%F0%9F%93%97%20ComfyUI%20%E5%88%B6%E5%BE%A1%20python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88%E4%B8%80%E8%A6%A7.html">📗 ComfyUI 制御 pythonスクリプト一覧</a></li>
 </ul>
 </li>
@@ -86,8 +86,18 @@
 <nav class="pagetoc" aria-labelledby="pagetoc-label">
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
-<li><a class="reference internal" href="#">📗 解説 B. 画像から動画を作る【I2V】</a><ul>
-<li><a class="reference internal" href="#id1">🟩</a></li>
+<li><a class="reference internal" href="#">22 📗 解説 B. 画像から動画を作る【I2V】</a><ul>
+<li><a class="reference internal" href="#minimax-h3-i2v-api-json">🟩 minimax_h3_i2v_api.json</a><ul>
+<li><a class="reference internal" href="#id1">🟨 使い方</a></li>
+<li><a class="reference internal" href="#set">🟨 主な設定（<code class="docutils literal notranslate"><span class="pre">--set</span></code> で変更できます）</a></li>
+<li><a class="reference internal" href="#comfyui">🟨 備考: ComfyUI公式テンプレートから変えたところ（手元の環境に合わせました）</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">🟩 実行例</a><ul>
+<li><a class="reference internal" href="#id3">🟨 入力画像</a></li>
+<li><a class="reference internal" href="#id4">🟨 出力動画</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -98,11 +108,93 @@
   <main class="body" role="main">
     
   <section class="tex2jax_ignore mathjax_ignore" id="b-i2v">
-<h1>📗 解説 B. 画像から動画を作る【I2V】<a class="headerlink" href="#b-i2v" title="Link to this heading">¶</a></h1>
+<h1>22 📗 解説 B. 画像から動画を作る【I2V】<a class="headerlink" href="#b-i2v" title="Link to this heading">¶</a></h1>
 <p class="page-dates">2026/12/03公開 2026/12/03更新</p>
+<p>[/Users/morifuku/Stage/Comfy&#64;pc13/OUTPUT/script/minimax_h3_i2v_00002_.mp4](file:///Users/morifuku/Stage/Comfy%40pc13/OUTPUT/script/minimax_h3_i2v_00002_.mp4)# 📗 解説 B. 画像から動画を作る【I2V】</p>
+<section id="minimax-h3-i2v-api-json">
+<h2>🟩 <a class="reference external" href="https://github.com/morifuku/Open/blob/main/Comfy%40pc13/script/workflows/minimax_h3_i2v_api.json">minimax_h3_i2v_api.json</a><a class="headerlink" href="#minimax-h3-i2v-api-json" title="Link to this heading">¶</a></h2>
+<p>MiniMax H3を使うI2Vのワークフローを作りました。ComfyUI公式テンプレート <code class="docutils literal notranslate"><span class="pre">video_minimax_h3_i2v</span></code> をもとにして、PCでローカル実行する構成です。<br />
+いわゆる、 <mark>Image-to-Video (I2V)</mark> です。</p>
 <section id="id1">
-<h2>🟩<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>いわゆる、 <mark>Image-to-Video (I2V)</mark> です。</p>
+<h3>🟨 使い方<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">comfy_run</span><span class="o">.</span><span class="n">py</span> <span class="n">workflows</span>\<span class="n">minimax_h3_i2v_api</span><span class="o">.</span><span class="n">json</span> <span class="o">--</span><span class="n">image</span> <span class="n">FirstFrame</span><span class="o">=..</span>\<span class="n">INPUT</span>\<span class="n">girl</span><span class="o">.</span><span class="n">jpg</span> <span class="o">--</span><span class="nb">set</span> <span class="s2">"I2V.prompt=少女が振り向いて微笑む。Audio: 風の音"</span> <span class="o">--</span><span class="n">seed</span> <span class="n">random</span>
+</pre></div>
+</div>
+</section>
+<section id="set">
+<h3>🟨 主な設定（<code class="docutils literal notranslate"><span class="pre">--set</span></code> で変更できます）<a class="headerlink" href="#set" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>指定</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">I2V.prompt</span></code></p></td>
+<td><p>英語のサンプル</p></td>
+<td><p>映像の指示。<code class="docutils literal notranslate"><span class="pre">Audio:</span></code> で音声も指示できる</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">I2V.length</span></code></p></td>
+<td><p>73（約3秒）</p></td>
+<td><p>フレーム数。5 + 17の倍数（5, 22, 39, 56, 73, 90, 107, 124…）にする</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Resize.megapixels</span></code></p></td>
+<td><p>0.4</p></td>
+<td><p>出力解像度。縦横比は入力画像に合わせて自動で決まる</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Scheduler.steps</span></code></p></td>
+<td><p>20</p></td>
+<td><p>ステップ数</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Noise.noise_seed</span></code></p></td>
+<td><p>42</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">random</span></code> で毎回変えられる</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="comfyui">
+<h3>🟨 備考: ComfyUI公式テンプレートから変えたところ（手元の環境に合わせました）<a class="headerlink" href="#comfyui" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>テキストエンコーダ:</strong> NVFP4版ではなく <code class="docutils literal notranslate"><span class="pre">qwen3vl_32b_minimax_h3_int8_convrot</span></code> を使っています。RTX 3060ではNVFP4が使えないためです。</p></li>
+<li><p><strong>映像VAE:</strong> テンプレートのint8版は手元にないので、<code class="docutils literal notranslate"><span class="pre">minimax_h3_video_vae_fp16</span></code> を使っています。</p></li>
+<li><p><strong>Turbo LoRA:</strong> テンプレートが使う8ステップ用LoRA（<code class="docutils literal notranslate"><span class="pre">minimax_h3_fl2v_turbo_8step_v1.0_comfyui_bf16.safetensors</span></code>）は手元にないので、LoRAなしの20ステップにしています。このLoRAを入れれば、8ステップに減らして速くできます。</p></li>
+</ul>
+<p>最初と最後のフレームを指定したい場合は <code class="docutils literal notranslate"><span class="pre">last_frame</span></code> を、クラウドで速く回したい場合はAPIノード版（<code class="docutils literal notranslate"><span class="pre">MinimaxHailuo03...</span></code>。有料クレジットを使います）を、それぞれ別のワークフローとして作れます。</p>
+</section>
+</section>
+<section id="id2">
+<h2>🟩 実行例<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PS C:\Users\morif\Stage\Comfy@pc13\script&gt; python comfy_run.py workflows\minimax_h3_i2v_api.json --image FirstFrame=..\INPUT\ASM.jpeg --set "I2V.prompt=ロボットが振り向いて微笑む。Audio: 風の音"　--set "I2V.length=141" --seed random
+ワークフロー: workflows\minimax_h3_i2v_api.json（17 ノード）
+  設定 8.prompt = "ロボットが振り向いて微笑む。Audio: 風の音"
+  設定 8.length = 141
+  画像 5.image = ASM.jpeg
+  seed 9.noise_seed = 632264080980265
+キュー登録: a8c3b6d8-adce-49d3-aa3f-6c427000b457（待ち 2 番）
+  実行中 [8] I2V                                                         
+  実行中 [10] Guider                                                     
+  実行中 [9] Noise                                                       
+  実行中 [13] Sampler                                                    
+  実行中 [15] DecodeAudio                                                
+  実行中 [14] DecodeVideo                                                
+  実行中 [16] CreateVideo                                                
+  実行中 [17] Save                                                       
+
+完了（671.5 秒）
+  出力: C:\Users\morif\Stage\Comfy@pc13\OUTPUT\script\minimax_h3_i2v_00002_.mp4
+PS C:\Users\morif\Stage\Comfy@pc13\script&gt; 
+</pre></div>
+</div>
+<section id="id3">
+<h3>🟨 入力画像<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p><img alt="ASM" src="../../_images/ASM.jpeg" style="width: 519px;" /></p>
+</section>
+<section id="id4">
+<h3>🟨 出力動画<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p><video class="embed-video" src="/_videos/minimax_h3_i2v_00002_.mp4" controls preload="metadata" playsinline></video></p>
+</section>
 </section>
 </section>
 
