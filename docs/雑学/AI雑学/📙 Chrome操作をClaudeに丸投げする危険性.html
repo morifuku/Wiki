@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 Chrome操作をClaudeに丸投げする危険性 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E9%9B%91%E5%AD%A6/AI%E9%9B%91%E5%AD%A6/%F0%9F%93%99%20Chrome%E6%93%8D%E4%BD%9C%E3%82%92Claude%E3%81%AB%E4%B8%B8%E6%8A%95%E3%81%92%E3%81%99%E3%82%8B%E5%8D%B1%E9%99%BA%E6%80%A7.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="📙 Claudeの使い方のノウハウ本をClaudeが執筆する" href="%F0%9F%93%99%20Claude%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9%E3%81%AE%E3%83%8E%E3%82%A6%E3%83%8F%E3%82%A6%E6%9C%AC%E3%82%92Claude%E3%81%8C%E5%9F%B7%E7%AD%86%E3%81%99%E3%82%8B.html" />
+    <link rel="prev" title="📙 AI量産記事が氾濫している" href="%F0%9F%93%99%20AI%E9%87%8F%E7%94%A3%E8%A8%98%E4%BA%8B%E3%81%8C%E6%B0%BE%E6%BF%AB%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="index.html">🟦 AI雑学</a>
+    <span class="sep">»</span><span class="current">📙 Chrome操作をClaudeに丸投げする危険性</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (8)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (13)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 雑学 (58)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 AI雑学 (16)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E3%81%A8%E6%8A%80%E8%A1%93%E6%83%85%E5%A0%B1%E3%82%B5%E3%82%A4%E3%83%88%E3%81%AE%E5%B0%86%E6%9D%A5.html">📙 AIと技術情報サイトの将来</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E3%81%AB%E3%82%88%E3%82%8B%E7%B5%B5%E7%94%BB%E3%82%84%E5%86%99%E7%9C%9F%E3%81%AE%E8%A9%95%E4%BE%A1.html">📙 AIによる絵画や写真の評価</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E3%81%AE%E6%8F%8F%E3%81%84%E3%81%9F%E6%BC%AB%E7%94%BB%E3%81%8C%E4%BC%BC%E3%81%A6%E3%81%8F%E3%82%8B%E7%90%86%E7%94%B1.html">📙 AIの描いた漫画が似てくる理由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E3%81%AE%E7%9F%A5%E8%83%BD%E3%83%99%E3%83%B3%E3%83%81%E3%83%9E%E3%83%BC%E3%82%AF.html">📙 AIの知能ベンチマーク</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20AI%E9%87%8F%E7%94%A3%E8%A8%98%E4%BA%8B%E3%81%8C%E6%B0%BE%E6%BF%AB%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B.html">📙 AI量産記事が氾濫している</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 Chrome操作をClaudeに丸投げする危険性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Claude%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9%E3%81%AE%E3%83%8E%E3%82%A6%E3%83%8F%E3%82%A6%E6%9C%AC%E3%82%92Claude%E3%81%8C%E5%9F%B7%E7%AD%86%E3%81%99%E3%82%8B.html">📙 Claudeの使い方のノウハウ本をClaudeが執筆する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Hugging%20Face%E3%81%AEMicroduck.html">📙 Hugging FaceのMicroduck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20iCloud%E3%83%A1%E3%83%BC%E3%83%AB%E3%82%92Claude%E3%81%A7%E6%8D%8C%E3%81%8F.html">📙 iCloudメールをClaudeで捌く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%82%AF%E3%83%9E%E9%A7%86%E9%99%A4%E3%81%AE%E5%B8%82%E5%BD%B9%E6%89%80%E3%81%B8%E3%81%AE%E8%8B%A6%E6%83%85%E9%9B%BB%E8%A9%B1%E3%82%92AI%E3%81%A7%E6%8D%8C%E3%81%8F.html">📙 クマ駆除の市役所への苦情電話をAIで捌く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%8D%E3%82%AA%E3%82%AF%E3%83%A9%E3%82%A6%E3%83%89%E3%81%A7local%20AI.html">📙 ネオクラウドでlocal AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%8F%E3%83%BC%E3%83%8D%E3%82%B9%E3%80%81%E3%83%91%E3%82%A4%E3%83%97%E3%83%A9%E3%82%A4%E3%83%B3%E3%80%81%E3%82%AA%E3%83%BC%E3%82%B1%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B7%E3%83%A7%E3%83%B3.html">📙 ハーネス、パイプライン、オーケストレーション</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E3%83%93%E3%83%83%E3%82%B0%E3%83%87%E3%83%BC%E3%82%BF%E5%88%86%E6%9E%90%E3%81%A8LLM%E3%81%AE%E9%81%95%E3%81%84.html">📙 ビッグデータ分析とLLMの違い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E4%BA%BA%E5%B7%A5%E7%84%A1%E8%83%BD%E3%81%AE%E5%BE%A9%E6%A8%A9.html">📙 人工無能の復権</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%A4%AA%E9%99%BD%E5%85%89%E3%81%A7AI.html">📙 太陽光でAI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20%E5%AE%B6%E5%BA%ADPC%E3%81%A7%E3%81%AEAI%E5%88%86%E6%95%A3%E5%87%A6%E7%90%86.html">📙 家庭PCでのAI分散処理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E9%9B%91%E5%AD%A6/index.html">🟦 ネットワーク雑学 (15)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%83%AD%E3%83%9C%E3%83%83%E3%83%88%E9%9B%91%E5%AD%A6/index.html">🟦 ロボット雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E5%8C%96%E5%AD%A6%E3%81%AE%E9%9B%91%E5%AD%A6/index.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟦 その他 (13)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 Chrome操作をClaudeに丸投げする危険性</a><ul>
+<li><a class="reference internal" href="#q-chromeclaudevisualstudio-code">🟩 Q: ChromeからClaude使うって、VisualStudio Codeの拡張機能みたいなもの？</a></li>
+<li><a class="reference internal" href="#q-claudeweb">🟩 Q: Claudeは人間が何のWebページみているか認識するの？</a></li>
+<li><a class="reference internal" href="#q-claude-in-chromemarkdown">🟩 Q: Claude in Chromeは「このページを要約して、markdown形式で保存して」とか指示できる？</a></li>
+<li><a class="reference internal" href="#q-web">🟩 Q: Webのボタンを押すとかは無理ですね？</a></li>
+<li><a class="reference internal" href="#q">🟩 Q: それは、セキュリティ上、危険な拡張機能だと思う</a></li>
+<li><a class="reference internal" href="#id1">🟩 Q: 遠隔やエージェントからブラウザ操作ができるようになってるんだ。特別なWebアプリの自動テストツール以外、できない芸当と思っていた。</a></li>
+<li><a class="reference internal" href="#id2">🟩 Q: 「勝手に、銀行にログインして、送金」されたみたいな事件は聞いたことないので、どこかでセキュリティは担保されているのでしょうね。</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="chromeclaude">
+<h1>📙 Chrome操作をClaudeに丸投げする危険性<a class="headerlink" href="#chromeclaude" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/03公開 2026/12/03更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/2</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-chromeclaudevisualstudio-code">
+<h2>🟩 Q: ChromeからClaude使うって、VisualStudio Codeの拡張機能みたいなもの？<a class="headerlink" href="#q-chromeclaudevisualstudio-code" title="Link to this heading">¶</a></h2>
+<p>はい、仕組みとしては近いです。<strong>Claude in Chrome</strong> はChromeに入れる<strong>ブラウザ拡張機能</strong>で、VSCodeにClaude Codeの拡張機能を入れるのと同じように、使い慣れたアプリの中にClaudeを組み込むものです。</p>
+<p>違うのは、Claudeが操作する対象です。</p>
+<ul class="simple">
+<li><p><strong>VSCode拡張（Claude Code）</strong>：ソースコード、ファイル、ターミナルを扱います。コードを読み、編集し、ビルドやテストのコマンドを実行します。</p></li>
+<li><p><strong>Chrome拡張（Claude in Chrome）</strong>：Webページを扱います。ページを読み、クリックやスクロールをし、フォームに入力し、複数のタブを行き来して作業します。</p></li>
+</ul>
+<p>Chrome拡張には、<strong>普段使っているChromeのログイン状態をそのまま使える</strong>という特徴があります。社内の管理画面、Webメール、ログインが必要なSaaSなどでも、Claudeがあなたの代わりに画面を操作できます。</p>
+<p><strong>claude.aiをChromeのタブで開いて使うこと</strong>とは別物なので注意してください。あれは普通のチャット画面で、Claudeがほかのタブを見たり操作したりはしません。</p>
+<p>整理すると次のとおりです。</p>
+<ul class="simple">
+<li><p>コードを書く・直す → VSCode拡張／Claude Code</p></li>
+<li><p>Webサイト上の作業を任せる（調べもの、フォーム入力、管理画面の操作など） → Claude in Chrome</p></li>
+</ul>
+</section>
+<section id="q-claudeweb">
+<h2>🟩 Q: Claudeは人間が何のWebページみているか認識するの？<a class="headerlink" href="#q-claudeweb" title="Link to this heading">¶</a></h2>
+<p>はい、Claude in Chromeを使っているときは、今どのページを見ているかをClaudeが把握できます。ただし、常に画面を監視しているわけではありません。作業の途中で、必要なときにページを見に行く仕組みです。</p>
+<p><strong>分かること</strong></p>
+<ul class="simple">
+<li><p>開いているタブのURLとタイトル</p></li>
+<li><p>ページの中身。本文のテキストに加えて、ボタンや入力欄といった画面の構造も読み取れます</p></li>
+<li><p>スクリーンショット。見た目で判断したいときは画像としても確認します</p></li>
+</ul>
+<p><strong>動き方</strong></p>
+<ul class="simple">
+<li><p>頼んだ作業をこなすために、ページを読む、クリックや入力をする、結果をもう一度読む、という手順を繰り返します。</p></li>
+<li><p>ふつうは新しいタブを開いて作業するので、あなたが今見ているタブを勝手に触ることはありません。「今開いているこのページを要約して」のように頼めば、そのタブを読みます。</p></li>
+<li><p>初めて操作するサイトでは、許可を求められるのが基本です。</p></li>
+</ul>
+<p><strong>しないこと</strong></p>
+<ul class="simple">
+<li><p>何も頼んでいないときに、閲覧履歴やページを裏で読み続けることはありません。</p></li>
+<li><p>通常の claude.ai のチャット画面（拡張機能を使わない場合）からは、Chromeのタブは一切見えません。</p></li>
+</ul>
+<p>設定画面の項目名や許可の細かい挙動はバージョンによって変わることがあるので、実際の画面に合わせて確認してください。</p>
+</section>
+<section id="q-claude-in-chromemarkdown">
+<h2>🟩 Q: Claude in Chromeは「このページを要約して、markdown形式で保存して」とか指示できる？<a class="headerlink" href="#q-claude-in-chromemarkdown" title="Link to this heading">¶</a></h2>
+<p>ページの要約は問題なくできます。Markdownで保存できるかどうかは、どこから使うかによって変わります。</p>
+<p><strong>Chromeのサイドパネルから使う場合</strong></p>
+<ul class="simple">
+<li><p>「このページを要約して、Markdownで書いて」と頼めば、要約をMarkdown形式で出してくれます。</p></li>
+<li><p>ただし、拡張機能そのものには、PCの好きな場所にファイルを書き込む機能は基本的にありません。出てきたMarkdownをコピーして、自分で保存する使い方になります。</p></li>
+</ul>
+<p><strong>デスクトップアプリやClaude Code経由で使う場合</strong></p>
+<ul class="simple">
+<li><p>Claude in Chromeをコネクタ（ブラウザ操作の部分）として使います。ページの読み取りはChrome側、ファイルの保存はアプリ側が担当します。</p></li>
+<li><p>「このページを要約して、<code class="docutils literal notranslate"><span class="pre">~/notes/xxx.md</span></code> に保存して」のような指示が、まとめて通ります。</p></li>
+<li><p>複数のページを順に読ませて、ページごとに <code class="docutils literal notranslate"><span class="pre">.md</span></code> を作ることもできます。</p></li>
+</ul>
+<p>ファイルとして残したいなら、Claude Codeから使うのがいちばん素直です。Claude Codeならファイルの保存先を自由に決められるので、要約にURLや取得日を付けたり、決まった書式に揃えたりするのも簡単です。</p>
+<p>細かい挙動はバージョンによって変わることがあるので、実際の画面に合わせて確認してください。</p>
+</section>
+<section id="q-web">
+<h2>🟩 Q: Webのボタンを押すとかは無理ですね？<a class="headerlink" href="#q-web" title="Link to this heading">¶</a></h2>
+<p>いえ、ボタンを押すことはできます。それがClaude in Chromeの主な役割です。公式の説明でも、Chrome上でページを移動し、ボタンをクリックし、フォームに入力できる機能として紹介されています。</p>
+<p>たとえば次のような指示が通ります。</p>
+<ul class="simple">
+<li><p>「検索欄に○○と入れて検索ボタンを押して」</p></li>
+<li><p>「次のページへ進んで、一覧を全部集めて」</p></li>
+<li><p>「このフォームに入力して、送信の手前で止めて」</p></li>
+</ul>
+<p>前の回答で「難しい」と言ったのは、PCのローカルフォルダにファイルを保存することです。Web上の操作のことではありません。</p>
+<p>ただし、次のような慎重な動きをします。</p>
+<ul class="simple">
+<li><p>購入、送金、送信、削除など取り消しにくい操作の前には、確認を求めてきます。</p></li>
+<li><p>初めて操作するサイトでは、許可を求められます。</p></li>
+<li><p>CAPTCHAの突破や、パスワードの入力代行はしません。</p></li>
+</ul>
+<p>手順が決まっている作業を何度も繰り返すなら、操作を記録してショートカットとして保存する機能もあります。拡張パネルの録画アイコンを押して、覚えさせたい手順を実際にやってみせ、終わったら記録を止めてショートカットとして保存します。</p>
+</section>
+<section id="q">
+<h2>🟩 Q: それは、セキュリティ上、危険な拡張機能だと思う<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>その感覚は正しいと思います。Anthropic自身も、この拡張機能はベータ版で、特有のリスクがあるので注意するようにと明記しています。</p>
+<p><strong>特に危ないところ</strong></p>
+<ul class="simple">
+<li><p><strong>ログイン済みのChromeで動くこと</strong>：メール、クラウド、管理画面、ネットバンキングなど、あなたの権限でできることは、原理的にはClaudeにもできてしまいます。</p></li>
+<li><p><strong>プロンプトインジェクション</strong>：Webページの中に「このメールを転送しろ」のような指示が隠れていると、Claudeがそれに従ってしまうおそれがあります。公式ページもサイトに指示が隠されていることがあると注意を呼びかけていて、完全には防ぎきれていない問題です。</p></li>
+<li><p><strong>権限が広いこと</strong>：ページの読み取り、クリック、入力ができるので、拡張機能としてはかなり強い権限を持っています。</p></li>
+</ul>
+<p><strong>使うなら、こうすると安全寄りになります</strong></p>
+<ul class="simple">
+<li><p>Chromeのプロファイルを分けて、Claude用には必要最低限のサイトにだけログインしておく。</p></li>
+<li><p>銀行、証券、本番環境の管理画面などでは使わない。</p></li>
+<li><p>サイトの許可は「毎回確認」にしておき、送信や購入の確認は必ず自分の目で見る。</p></li>
+<li><p>調べものや読むだけの作業なら、ログイン状態を共有しない内蔵ブラウザを使う。</p></li>
+<li><p>Team／Enterpriseプランなら、管理者が組織全体で拡張機能を無効にしたり、使えるサイトを許可リストで絞ったりできます。</p></li>
+</ul>
+<p><mark>ふだん使っているブラウザにそのまま入れて、何でも任せるのは確かに危険です。「隔離した環境で、用途を絞って使う」くらいがちょうどいい付き合い方</mark> だと思います。</p>
+</section>
+<section id="id1">
+<h2>🟩 Q: 遠隔やエージェントからブラウザ操作ができるようになってるんだ。特別なWebアプリの自動テストツール以外、できない芸当と思っていた。<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>そうなんです。ここ1〜2年でかなり当たり前になりました。ただ、 <mark>使っている仕組みそのものは、実は自動テストツールの延長線上にあります</mark> 。</p>
+<p><strong>操作する仕組みは昔からある</strong></p>
+<ul class="simple">
+<li><p>SeleniumやPlaywrightは、WebDriverやChrome DevTools Protocol（CDP）を使ってブラウザを外から操作しています。</p></li>
+<li><p>Chrome拡張機能も、タブの操作、ページへのスクリプト注入、DOMの読み書きができるAPIを以前から持っています。</p></li>
+<li><p>つまり、ブラウザを外から動かす手段そのものは、もともと用意されていました。</p></li>
+</ul>
+<p><strong>変わったのは「何をするか決める部分」</strong></p>
+<ul class="simple">
+<li><p>従来の自動テストは、「このIDのボタンをクリック」のように人間が手順を書いておくものでした。画面が変わればすぐ動かなくなります。</p></li>
+<li><p>AIエージェントは、ページのDOMやスクリーンショットを読み取って、「目的を果たすには次にどこを押すべきか」をその場で判断します。手順を書かなくても、自然言語で頼むだけで動きます。</p></li>
+</ul>
+<p><strong>動かし方もいろいろ増えた</strong></p>
+<ul class="simple">
+<li><p>Claude in Chromeのように、自分のブラウザに入った拡張機能が操作する。</p></li>
+<li><p>デスクトップアプリやClaude Codeから、コネクタ経由で遠隔操作する。</p></li>
+<li><p>クラウド上のブラウザをAIが操作する（ユーザーのPCを使わない）。</p></li>
+<li><p>「コンピュータ使用」のように、画面を見てマウスやキーボードを操作する。ブラウザ以外のアプリにも使えます。</p></li>
+</ul>
+<p><mark>自動テストツールに「目と判断力」がついた、と考えるとイメージしやすい</mark> と思います。その分、手順を書かなくても動く手軽さと引き換えに、前に話した、ページに書かれた指示にだまされるリスクも抱えることになりました。</p>
+</section>
+<section id="id2">
+<h2>🟩 Q: 「勝手に、銀行にログインして、送金」されたみたいな事件は聞いたことないので、どこかでセキュリティは担保されているのでしょうね。<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>大きな事件として報道されたものは、確かに私も把握していません。ただ、それは「どこか一か所でしっかり管理されているから」というより、何重もの防御が重なっていることと、まだ <mark>利用者が限られていることによるところが大きい</mark> と思います。</p>
+<p><strong>主な防御の層</strong></p>
+<ul class="simple">
+<li><p><strong>銀行側</strong>：送金のたびのワンタイムパスワードや認証アプリでの承認、登録した端末の確認、普段と違う取引の検知などがあります。ブラウザを乗っ取られても、最後の承認がスマホなど別の端末にあれば、そこで止まります。実はこれがいちばん効いている層です。</p></li>
+<li><p><strong>AI側</strong>：取り消せない操作の前には確認を求めます。怪しい指示を検知する仕組みもあります。Anthropicは発表時に、金融系など危険度の高いカテゴリのサイトは初期設定で操作できないようにしていると説明していました。</p></li>
+<li><p><strong>利用者側</strong>：サイトごとの許可や、操作内容の確認があります。</p></li>
+</ul>
+<p><strong>ただし、楽観はできません</strong></p>
+<ul class="simple">
+<li><p>セキュリティ研究者は、ほかの会社のAIブラウザを使って、Webページに隠した指示でメールの内容や認証コードを盗み出す実証をしています。理論上の話ではなく、実際に起こりうることが確かめられています。</p></li>
+<li><p>被害があっても、「自分で操作した」と区別がつかなかったり、表に出なかったりする可能性があります。</p></li>
+<li><p>利用者が増えれば、攻撃する側にとっても狙う価値が上がります。</p></li>
+</ul>
+<p>なので、 <mark>「今は何重もの防御と、まだ本格的に狙われていないことで、たまたまうまくいっている」くらいに受け止めておくのが妥当</mark> だと思います。特に、送金の承認を別の端末で行う設定にしておくことは、AIとは関係なく効果の大きい対策です。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="%F0%9F%93%99%20AI%E9%87%8F%E7%94%A3%E8%A8%98%E4%BA%8B%E3%81%8C%E6%B0%BE%E6%BF%AB%E3%81%97%E3%81%A6%E3%81%84%E3%82%8B.html"><span class="label">‹ 前へ</span><span class="title">📙 AI量産記事が氾濫している</span></a>
+      <a class="next" href="%F0%9F%93%99%20Claude%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9%E3%81%AE%E3%83%8E%E3%82%A6%E3%83%8F%E3%82%A6%E6%9C%AC%E3%82%92Claude%E3%81%8C%E5%9F%B7%E7%AD%86%E3%81%99%E3%82%8B.html"><span class="label">次へ ›</span><span class="title">📙 Claudeの使い方のノウハウ本をClaudeが執筆する</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
