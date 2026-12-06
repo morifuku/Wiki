@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
+    <script src="../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/95%20%F0%9F%93%99%20%E5%8F%82%E8%80%835.%20%20AnythingLLM%20%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.html" />
+    <link rel="icon" href="../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="🟪 動画生成AI" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html" />
+    <link rel="prev" title="📙 参考4. MCPサーバ開発の段取り" href="94%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../index.html"><img class="logo" src="../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../index.html">ホーム</a>
+    <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 ローカルLLM構築 (9)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20Ollama%2BMCP%2BRAG%E3%81%A7%E6%A7%8B%E6%88%90%E3%81%99%E3%82%8B.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20Mac%20mini%20M4%E3%81%AELLM%E3%82%92%E4%BD%BF%E3%81%86.html">📙 概要2. macOS 27のLLMを使う</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11%20%F0%9F%93%97%20Step%201.%20Ollama%E3%81%A8AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. OllamaとAnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12%20%F0%9F%93%97%20Step%202.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="91%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="92%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="93%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="94%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (58)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a><ul>
+<li><a class="reference internal" href="#id1">🟦 AnythingLLM 入門：ローカル環境でドキュメントとチャットする</a><ul>
+<li><a class="reference internal" href="#id2">🟩 AnythingLLM とは</a><ul>
+<li><a class="reference internal" href="#docker">🟨 デスクトップ版と Docker 版</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id3">🟩 AnythingLLM の主な機能</a><ul>
+<li><a class="reference internal" href="#id4">🟨 ドキュメントの取り込み</a></li>
+<li><a class="reference internal" href="#id5">🟨 ベクトルデータベース</a></li>
+<li><a class="reference internal" href="#llm">🟨 複数の LLM への対応</a></li>
+<li><a class="reference internal" href="#ai">🟨 AI エージェント</a></li>
+<li><a class="reference internal" href="#api">🟨 API</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id6">🟩 AnythingLLM の仕組み（アーキテクチャ概要）</a><ul>
+<li><a class="reference internal" href="#rag">🟨 RAG パイプライン</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#docker-anythingllm">🟩 Docker で AnythingLLM をインストールする</a><ul>
+<li><a class="reference internal" href="#ollama">🟨 ステップ1：Ollama をインストールしてモデルを取得する</a></li>
+<li><a class="reference internal" href="#docker-compose">🟨 ステップ2：Docker Compose ファイルを作成する</a></li>
+<li><a class="reference internal" href="#id7">🟨 ステップ3：起動と設定</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">🟩 LLM プロバイダーへの接続</a><ul>
+<li><a class="reference internal" href="#openai">🟨 OpenAI</a></li>
+<li><a class="reference internal" href="#anthropic">🟨 Anthropic</a></li>
+<li><a class="reference internal" href="#id9">🟨 Ollama の設定</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id10">🟩 AnythingLLM でドキュメントとチャットする</a><ul>
+<li><a class="reference internal" href="#id11">🟨 検索品質のチューニング</a><ul>
+<li><a class="reference internal" href="#id12">🟧 類似度のしきい値</a></li>
+<li><a class="reference internal" href="#id13">🟧 最大コンテキストスニペット数</a></li>
+<li><a class="reference internal" href="#id14">🟧 検索の優先設定</a></li>
+<li><a class="reference internal" href="#id15">🟧 ドキュメントのピン留め</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#anythingllm-open-webui">🟩 AnythingLLM と Open WebUI の比較</a></li>
+<li><a class="reference internal" href="#anythingllm-chatgpt">🟩 AnythingLLM と ChatGPT の比較</a></li>
+<li><a class="reference internal" href="#id16">🟩 AnythingLLM のユースケース</a><ul>
+<li><a class="reference internal" href="#id17">🟨 社内ナレッジベース</a></li>
+<li><a class="reference internal" href="#id18">🟨 研究のワークフロー</a></li>
+<li><a class="reference internal" href="#id19">🟨 プライベートなエンタープライズ導入</a></li>
+<li><a class="reference internal" href="#id20">🟨 開発者によるテスト</a></li>
+<li><a class="reference internal" href="#id21">🟨 顧客向けチャットウィジェット</a></li>
+<li><a class="reference internal" href="#id22">🟨 会議の文字起こし</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id23">🟩 制限事項</a></li>
+<li><a class="reference internal" href="#id24">🟩 AnythingLLM のセキュリティとプライバシー</a></li>
+<li><a class="reference internal" href="#id25">🟩 まとめ</a></li>
+<li><a class="reference internal" href="#faq">🟩 FAQ</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="anythingllm">
+<h1>📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース<a class="headerlink" href="#anythingllm" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/07公開 2026/12/07更新</p>
+<ul class="simple">
+<li><p>元記事：<a class="reference external" href="https://www.datacamp.com/blog/anythingllm">https://www.datacamp.com/blog/anythingllm</a></p></li>
+<li><p>翻訳者: Claude Opus 5.5</p></li>
+<li><p>翻訳日: 2026/12/2</p></li>
+</ul>
+<p><mark>Docker と Ollama を使って AnythingLLM をインストール</mark> する方法、非公開ドキュメントとチャットするための RAG パイプラインの構築方法、そして AnythingLLM・ChatGPT・Open WebUI のどれを選ぶべきかを解説します。</p>
+<section id="id1">
+<h2>🟦 AnythingLLM 入門：ローカル環境でドキュメントとチャットする<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>セルフホスト型AIの分野では、「クラウドAPIに送らずに、手元の非公開ドキュメントとチャットするにはどうすればよいか」という質問がよく出ます。</p>
+<p>その答えとしてよく挙がるのが AnythingLLM です。 <mark>ドキュメントのアップロード、埋め込み（エンベディング）、検索、チャットまでを一つの画面で扱え、さまざまなLLMプロバイダーに接続できます</mark> 。クラウドサービスに頼らずに、プライベートなAIワークフローを組めます。</p>
+<p>このガイドでは、AnythingLLM の概要とアーキテクチャを説明し、Docker と Ollama を使ったインストール手順と、実際に動く RAG（検索拡張生成）パイプラインを紹介します。あわせて Open WebUI や ChatGPT とも比較します。</p>
+<section id="id2">
+<h3>🟩 AnythingLLM とは<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>AnythingLLM は、Mintplex Labs が MIT ライセンスで公開しているオープンソースのアプリケーションです。GitHub のコミュニティが活発でリリースも頻繁にあり、セルフホスト型AIの分野で広く使われています。</p>
+<p>役割は、 <mark>手持ちのドキュメントを、大規模言語モデル（LLM）が会話中に参照できるコンテキストに変える</mark> ことです。ファイルをアップロードするとシステムが処理・保存し、LLM がそのデータをもとに質問に答えられるようになります。プロジェクトの成長は速く、Discord コミュニティも活発で、毎月のアップデートで新しい LLM プロバイダーや機能が追加されています。</p>
+<p>最初に押さえておきたい点が2つあります。1つ目は、AnythingLLM 自体はモデルではないことです。Ollama のようなローカルのものから OpenAI や Anthropic のようなクラウドのものまで、 <mark>外部の LLM プロバイダーにつなぐ「橋渡し役」</mark> です。</p>
+<p>2つ目は、すべてが「ワークスペース」単位で整理されることです。プロジェクトごとに部屋を分けるイメージで、各ワークスペースは独自のドキュメントと会話を持ちます。明示的に共有設定をしない限り、ワークスペース同士は分離されています。</p>
+<p><img alt="Pasted image 20261207073801" class="zoomable" src="../_images/Pasted_image_20261207073801.png" style="width: 820px;" /><br />
+チャットパネルとドキュメントサイドバーを表示した AnythingLLM のワークスペース画面</p>
+<section id="docker">
+<h4>🟨 デスクトップ版と Docker 版<a class="headerlink" href="#docker" title="Link to this heading">¶</a></h4>
+<p>デスクトップアプリ（macOS / Windows / Linux）は、1人のユーザーがすべてをローカルで動かすためのものです。LLM エンジン、CPU ベースの埋め込みモデル、LanceDB が同梱されています。ワンクリックでインストールでき、設定は不要です。</p>
+<p>Docker 版はチームやサーバー向けです。Admin / Manager / Default の3つのロールによるアクセス制御に加え、Webサイトに埋め込めるチャットウィジェットやホワイトラベル（独自ブランド化）機能があります。チームでの利用や公開用チャットウィジェットが必要なら、Docker 版一択です。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>機能</p></th>
+<th class="head"><p>デスクトップ版</p></th>
+<th class="head"><p>Docker 版</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>マルチユーザー対応</p></td>
+<td><p>なし</p></td>
+<td><p>あり（Admin / Manager / Default ロール）</p></td>
+</tr>
+<tr class="row-odd"><td><p>内蔵 LLM エンジン</p></td>
+<td><p>あり</p></td>
+<td><p>なし（外部プロバイダーに接続）</p></td>
+</tr>
+<tr class="row-even"><td><p>埋め込み用チャットウィジェット</p></td>
+<td><p>なし</p></td>
+<td><p>あり</p></td>
+</tr>
+<tr class="row-odd"><td><p>ホワイトラベル</p></td>
+<td><p>なし</p></td>
+<td><p>あり</p></td>
+</tr>
+<tr class="row-even"><td><p>セットアップの手間</p></td>
+<td><p>ワンクリックでインストール</p></td>
+<td><p>Docker の知識が必要</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id3">
+<h3>🟩 AnythingLLM の主な機能<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>AnythingLLM の概要と、デスクトップ版・Docker 版の選び方がわかったところで、ドキュメントを扱う AI ワークフローで役立つ機能を見ていきます。</p>
+<section id="id4">
+<h4>🟨 ドキュメントの取り込み<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h4>
+<p>PDF、DOCX、TXT、Markdown、CSV、XLSX、PPTX、HTML、50種類以上のソースコードファイル、音声ファイル（Whisper で文字起こし）に対応しています。内蔵のスクレイパーを使えば、GitHub リポジトリ、YouTube の字幕、Confluence のページ、Webサイトから直接内容を取り込むこともできます。</p>
+</section>
+<section id="id5">
+<h4>🟨 ベクトルデータベース<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h4>
+<p><mark>LanceDB が内蔵</mark> されており、設定は不要です。エンタープライズ向けの機能が必要なら、Chroma、Milvus、Pinecone、Qdrant、Weaviate、Zilliz、AstraDB、PGVector に切り替えられます。</p>
+</section>
+<section id="llm">
+<h4>🟨 複数の LLM への対応<a class="headerlink" href="#llm" title="Link to this heading">¶</a></h4>
+<p>Ollama、LM Studio、OpenAI、Anthropic、Azure OpenAI、Google Gemini、AWS Bedrock、Groq、DeepSeek など、幅広いプロバイダーに対応しています。モデルはワークスペースごとに選べるので、機密性の高い内容はローカルの Ollama モデルで扱い、別のワークスペースでは OpenAI 経由の GPT-4o を使う、といった使い分けができます。</p>
+</section>
+<section id="ai">
+<h4>🟨 AI エージェント<a class="headerlink" href="#ai" title="Link to this heading">¶</a></h4>
+<p>チャットで <code class="docutils literal notranslate"><span class="pre">&#64;agent</span></code> と入力すると、ノーコードのエージェントビルダーが起動します。ドキュメント検索、要約、Webスクレイピングのスキルが組み込まれています。「Agent Flows」では、API 呼び出し、LLM への指示、ファイル操作をビジュアルなキャンバス上でつなげられます。外部ツールとの接続には Model Context Protocol（MCP）も使えます。</p>
+</section>
+<section id="api">
+<h4>🟨 API<a class="headerlink" href="#api" title="Link to this heading">¶</a></h4>
+<p>開発者向け API は <code class="docutils literal notranslate"><span class="pre">/api/docs</span></code>（Swagger ドキュメント）にあります。ワークスペースの管理、ドキュメントの埋め込み、チャットメッセージの送信をプログラムから行えます。</p>
+</section>
+</section>
+<section id="id6">
+<h3>🟩 AnythingLLM の仕組み（アーキテクチャ概要）<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>アプリケーションは3つの部分で構成されています。フロントエンド（React / ViteJS）は、ユーザーが見て操作する画面です。サーバー（Express バックエンド）は、LLM とのやり取り、ベクトルデータベースの処理、API リクエストをすべて担当し、設定の保存には SQLite を使います。コレクターは独立したサービスで、アップロードされたドキュメントを解析・処理します。PDF をアップロードすると、コレクターがテキストを抽出し、サーバーがそれをチャンクに分割して埋め込み、保存します。</p>
+<section id="rag">
+<h4>🟨 RAG パイプライン<a class="headerlink" href="#rag" title="Link to this heading">¶</a></h4>
+<p>パイプラインは2つのフェーズで動きます。</p>
+<p><strong>取り込み：</strong> ドキュメントはコレクターに送られ、テキストが抽出されます。サーバーはそのテキストをチャンク（最大1,000文字、文脈を保つため少し重複させる）に分割します。各チャンクは埋め込みモデルでベクトルに変換され、ベクトルデータベースに保存されます。<code class="docutils literal notranslate"><span class="pre">vector-cache/</span></code> フォルダがあるため、多くの場合、無駄な再埋め込みを減らせます。</p>
+<p><strong>問い合わせ：</strong> 質問は同じ埋め込みモデルでベクトルに変換されます。システムは最も類似したチャンク（通常4〜6個）を検索し、類似度スコアで絞り込んだうえで、該当するテキストを質問とチャット履歴とともに LLM のプロンプトに加えます。LLM はこれらすべて（システム指示、検索されたコンテキスト、質問、過去のメッセージ）を読んで回答を生成します。</p>
+<p><img alt="Pasted image 20261207073610" class="zoomable" src="../_images/Pasted_image_20261207073610.png" /><br />
+ドキュメントのアップロードから LLM の応答までを示す AnythingLLM の RAG パイプラインのフローチャート</p>
+</section>
+</section>
+<section id="docker-anythingllm">
+<h3>🟩 Docker で AnythingLLM をインストールする<a class="headerlink" href="#docker-anythingllm" title="Link to this heading">¶</a></h3>
+<p>FAQ でも触れますが、AnythingLLM 自体は軽量で、RAM 約2GB、2コア CPU、ストレージ約5GB で動きます。ローカル LLM を同時に動かす場合はもっと必要です（7B モデルなら通常 RAM / VRAM 8GB 以上）。このチュートリアルでは、限られたハードウェアでも動く 3B モデルを使います。始める前に Docker をインストールして起動しておいてください。Windows の場合は WSL も必要です。</p>
+<section id="ollama">
+<h4>🟨 ステップ1：Ollama をインストールしてモデルを取得する<a class="headerlink" href="#ollama" title="Link to this heading">¶</a></h4>
+<p>ollama.com/download から Ollama をダウンロードし、チャット用モデルと埋め込み用モデルを取得します。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ollama</span> <span class="n">pull</span> <span class="n">llama3</span><span class="mf">.2</span><span class="p">:</span><span class="mi">3</span><span class="n">b</span>
+<span class="n">ollama</span> <span class="n">pull</span> <span class="n">nomic</span><span class="o">-</span><span class="n">embed</span><span class="o">-</span><span class="n">text</span>
+<span class="n">ollama</span> <span class="n">serve</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">llama3.2:3b</span></code> を使うのは、VRAM が少ないマシン（6GB の RTX 3050 など）でもよく動くからです。ハードウェアに余裕があれば、品質を上げるために <code class="docutils literal notranslate"><span class="pre">llama3.2:8b</span></code> や <code class="docutils literal notranslate"><span class="pre">deepseek-r1:7b</span></code> を試してください。他のモデルについては、ローカルで LLM を動かすガイドを参照してください。</p>
+</section>
+<section id="docker-compose">
+<h4>🟨 ステップ2：Docker Compose ファイルを作成する<a class="headerlink" href="#docker-compose" title="Link to this heading">¶</a></h4>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mkdir</span> <span class="n">anythingllm</span><span class="o">-</span><span class="n">setup</span> <span class="o">&amp;&amp;</span> <span class="n">cd</span> <span class="n">anythingllm</span><span class="o">-</span><span class="n">setup</span>
+<span class="n">touch</span> <span class="o">.</span><span class="n">env</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">docker-compose.yml</span></code> を作成します。</p>
+<div class="highlight-yaml notranslate"><div class="highlight"><pre><span></span><span class="nt">services</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">anythingllm</span><span class="p">:</span>
+<span class="w">    </span><span class="nt">image</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">mintplexlabs/anythingllm:latest</span>
+<span class="w">    </span><span class="nt">container_name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anythingllm</span>
+<span class="w">    </span><span class="nt">ports</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"3001:3001"</span>
+<span class="w">    </span><span class="nt">cap_add</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">SYS_ADMIN</span>
+<span class="w">    </span><span class="nt">volumes</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">anythingllm_storage:/app/server/storage</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">./.env:/app/server/.env</span>
+<span class="w">    </span><span class="nt">environment</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">STORAGE_DIR=/app/server/storage</span>
+<span class="w">    </span><span class="nt">extra_hosts</span><span class="p">:</span>
+<span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="s">"host.docker.internal:host-gateway"</span>
+<span class="w">    </span><span class="nt">restart</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">unless-stopped</span>
+
+<span class="nt">volumes</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">anythingllm_storage</span><span class="p">:</span>
+</pre></div>
+</div>
+<p>この設定について、いくつか補足します。<code class="docutils literal notranslate"><span class="pre">cap_add:</span> <span class="pre">SYS_ADMIN</span></code> は、内蔵の PuppeteerJS Webスクレイパーに必要です。スクレイパーはサンドボックス化された Chromium ブラウザを使うためです。</p>
+<p><code class="docutils literal notranslate"><span class="pre">extra_hosts</span></code> の行は、Docker のネットワークで最もよくある問題を解決します。この行があることで、コンテナからホストマシン上で動いている Ollama に接続できます。Docker コンテナは独自のネットワーク名前空間を持つため、これがないとコンテナ内から <code class="docutils literal notranslate"><span class="pre">localhost:11434</span></code> への接続はすべて失敗します。</p>
+<p>バインドマウントではなく名前付き Docker ボリューム（<code class="docutils literal notranslate"><span class="pre">anythingllm_storage</span></code>）を使っているのは、クロスプラットフォームでの互換性を高めるためです。特に Windows や macOS では、バインドマウントの権限が問題になることがあります。</p>
+</section>
+<section id="id7">
+<h4>🟨 ステップ3：起動と設定<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
+<p>コンテナの初期化を30秒ほど待ってから <a class="reference external" href="http://localhost:3001">http://localhost:3001</a> を開くと、初回セットアップウィザードが表示されます。ただし、その前に次のコマンドを実行してください。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="o">-</span><span class="n">d</span>
+</pre></div>
+</div>
+<p><img alt="Pasted image 20261207073925" src="../_images/Pasted_image_20261207073925.png" /><br />
+Docker インストール後の AnythingLLM 初回セットアップウィザード</p>
+<p>セットアップウィザードでは、LLM と埋め込みの両方のプロバイダーに Ollama を選び、ベース URL を <code class="docutils literal notranslate"><span class="pre">http://host.docker.internal:11434</span></code> に設定します。チャットモデルには <code class="docutils literal notranslate"><span class="pre">llama3.2:3b</span></code>、埋め込みモデルには <code class="docutils literal notranslate"><span class="pre">nomic-embed-text</span></code> を選びます。ベクトルデータベースはデフォルトの LanceDB のままにします。</p>
+<blockquote>
+<div><p>（動画：Ollama を LLM プロバイダーとして設定する様子）</p>
+</div></blockquote>
+<p>デスクトップ版を使う場合は、anythingllm.com からアプリをダウンロードします。すべてが同梱されているので、設定なしですぐに使えます。個人利用には最適ですが、前述のとおり、Docker 版にあるマルチユーザー機能やエンタープライズ機能はありません。</p>
+</section>
+</section>
+<section id="id8">
+<h3>🟩 LLM プロバイダーへの接続<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>Ollama 以外にも、設定画面からクラウドのプロバイダーに接続できます（FAQ 1 でも触れているとおり、ハードウェアが非力な場合に便利です）。</p>
+<section id="openai">
+<h4>🟨 OpenAI<a class="headerlink" href="#openai" title="Link to this heading">¶</a></h4>
+<p>LLM プロバイダーとして OpenAI を選び、platform.openai.com で取得した API キーを入力して、モデル（GPT-4o、GPT-4o-mini など）を選びます。アカウントで課金設定をしていないと動きません（しかもエラーメッセージがわかりにくいです）。</p>
+</section>
+<section id="anthropic">
+<h4>🟨 Anthropic<a class="headerlink" href="#anthropic" title="Link to this heading">¶</a></h4>
+<p>console.anthropic.com で取得したキーを入力します。チャットにはすべての Claude モデルが使えますが、Anthropic には埋め込みモデルがないため、Ollama の <code class="docutils literal notranslate"><span class="pre">nomic-embed-text</span></code> のような別の埋め込みモデルが必要です。</p>
+</section>
+<section id="id9">
+<h4>🟨 Ollama の設定<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h4>
+<p>上記のインストール手順で Ollama を設定済みなら、そのままで問題ありません。それ以外の構成では、Windows / macOS なら <code class="docutils literal notranslate"><span class="pre">http://host.docker.internal:11434</span></code>、Linux なら <code class="docutils literal notranslate"><span class="pre">http://172.17.0.1:11434</span></code> を使います。Ollama に接続できない場合は、起動前に <code class="docutils literal notranslate"><span class="pre">OLLAMA_HOST=0.0.0.0:11434</span></code> を設定してください。</p>
+</section>
+</section>
+<section id="id10">
+<h3>🟩 AnythingLLM でドキュメントとチャットする<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<p>サイドバーの「New Workspace」をクリックして名前を付けます。ファイルは、サイドバーのアップロードボタンかドラッグ＆ドロップでアップロードします。</p>
+<p>AnythingLLM には2つのドキュメントモードがあります。「添付」（チャットにドラッグ）では、全文が会話に入りますが、そのチャットスレッドでしか使えません。モデルは全文を参照できますが、トークン容量の制限を受けます。「埋め込み」（標準的な RAG の方式）では、ドキュメントをチャンクに分割してベクトルに変換し、ワークスペースに保存します。一度埋め込めば、そのワークスペース内のすべてのチャットで使えます。ほとんどの場合は埋め込みのほうが適しています。「Move to Workspace」をクリックすると埋め込み処理が始まります。</p>
+<blockquote>
+<div><p>（動画：ワークスペースへのドキュメントのアップロードと埋め込み）</p>
+</div></blockquote>
+<section id="id11">
+<h4>🟨 検索品質のチューニング<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h4>
+<p>質問を入力すると、システムが関連するチャンクを自動で探して LLM に送ります。回答の質がよくない場合は、次の主な設定を調整します。</p>
+<section id="id12">
+<h5>🟧 類似度のしきい値<a class="headerlink" href="#id12" title="Link to this heading">¶</a></h5>
+<p>FAQ 5 でも触れていますが、うまくいかない場合はまず「No Restriction（制限なし）」から始め、ノイズを取り除くために少しずつ上げていきます。</p>
+</section>
+<section id="id13">
+<h5>🟧 最大コンテキストスニペット数<a class="headerlink" href="#id13" title="Link to this heading">¶</a></h5>
+<p>デフォルトは4〜6チャンクです。Claude のようにコンテキストウィンドウが大きいモデルでは、10〜12に増やしてください。</p>
+</section>
+<section id="id14">
+<h5>🟧 検索の優先設定<a class="headerlink" href="#id14" title="Link to this heading">¶</a></h5>
+<p>LanceDB で「Accuracy Optimized」を選ぶとリランキングが有効になります。結果は改善しますが、モデルやハードウェアによってはレイテンシが増えることがあります。</p>
+</section>
+<section id="id15">
+<h5>🟧 ドキュメントのピン留め<a class="headerlink" href="#id15" title="Link to this heading">¶</a></h5>
+<p>重要なドキュメントをピン留めすると、チャンク分割が完全にスキップされます。全文がすべての問い合わせに追加されます（トークン上限に収まる場合）。</p>
+<blockquote>
+<div><p>（動画：RAG のコンテキストを使ったドキュメントチャットの応答）</p>
+</div></blockquote>
+</section>
+</section>
+</section>
+<section id="anythingllm-open-webui">
+<h3>🟩 AnythingLLM と Open WebUI の比較<a class="headerlink" href="#anythingllm-open-webui" title="Link to this heading">¶</a></h3>
+<p>どちらも優れたツールですが、想定しているユーザーが異なります。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>AnythingLLM</p></th>
+<th class="head"><p>Open WebUI</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>主な対象</p></td>
+<td><p>ビジネスユーザー、小規模チーム</p></td>
+<td><p>開発者、技術系ユーザー</p></td>
+</tr>
+<tr class="row-odd"><td><p>デスクトップアプリ</p></td>
+<td><p>あり（macOS / Windows / Linux）</p></td>
+<td><p>なし（Web のみ）</p></td>
+</tr>
+<tr class="row-even"><td><p>セットアップの手間</p></td>
+<td><p>デスクトップ：ワンクリック、Docker：簡単</p></td>
+<td><p>Docker またはサーバーの構築が必要</p></td>
+</tr>
+<tr class="row-odd"><td><p>RAG の実装</p></td>
+<td><p>内蔵、複数のベクトル DB 対応、リランキング</p></td>
+<td><p>充実した RAG、プラグインによる拡張</p></td>
+</tr>
+<tr class="row-even"><td><p>マルチユーザー</p></td>
+<td><p>Docker のみ、3つの RBAC ロール</p></td>
+<td><p>コラボレーション機能は限定的</p></td>
+</tr>
+<tr class="row-odd"><td><p>プラグインのエコシステム</p></td>
+<td><p>成長中、Node.js でカスタムスキル</p></td>
+<td><p>より成熟していて豊富</p></td>
+</tr>
+<tr class="row-even"><td><p>ライセンス</p></td>
+<td><p>MIT</p></td>
+<td><p>v0.6.6 以降はブランド保護付きの修正 BSD-3-Clause</p></td>
+</tr>
+</tbody>
+</table>
+<p>AnythingLLM は、ワークスペース管理や埋め込みウィジェットを重視するチームに向いています。一方、Open WebUI は、より大きなプラグインエコシステムと開発者向けの拡張性を求めるユーザーに向いています。両方を使い分けているチームもあります。細かく制御したい開発者には Open WebUI、手軽にドキュメントのワークスペースを使いたいビジネスユーザーには AnythingLLM、という形です。</p>
+</section>
+<section id="anythingllm-chatgpt">
+<h3>🟩 AnythingLLM と ChatGPT の比較<a class="headerlink" href="#anythingllm-chatgpt" title="Link to this heading">¶</a></h3>
+<p>この比較は、どちらが「優れているか」ではなく、何を優先するかの問題です。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>AnythingLLM</p></th>
+<th class="head"><p>ChatGPT</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>データのプライバシー</p></td>
+<td><p>ローカルモデルならデータを完全に自分で管理</p></td>
+<td><p>データは OpenAI のサーバーに送られる</p></td>
+</tr>
+<tr class="row-odd"><td><p>コスト</p></td>
+<td><p>セルフホストは無料、クラウド版は月額50ドルから</p></td>
+<td><p>無料プランあり、Plus 月額20ドル、Pro 月額200ドル</p></td>
+</tr>
+<tr class="row-even"><td><p>カスタマイズ性</p></td>
+<td><p>任意の LLM、埋め込みモデル、ベクトル DB、エージェント</p></td>
+<td><p>OpenAI のモデルに限られる</p></td>
+</tr>
+<tr class="row-odd"><td><p>オフライン利用</p></td>
+<td><p>可能（ローカルモデル使用時）</p></td>
+<td><p>不可</p></td>
+</tr>
+<tr class="row-even"><td><p>セットアップの手間</p></td>
+<td><p>インストールが必要</p></td>
+<td><p>不要、ブラウザで使える</p></td>
+</tr>
+<tr class="row-odd"><td><p>ドキュメントチャット</p></td>
+<td><p>RAG を細かく制御（しきい値、チャンク分割、リランキング）</p></td>
+<td><p>ファイルアップロードに利用制限あり</p></td>
+</tr>
+</tbody>
+</table>
+<p>ChatGPT は完全にホストされた使い勝手と、デフォルトのモデル品質の高さが強みです。AnythingLLM は、プライバシー、柔軟性、RAG 設定の細かな制御が強みです。なお、OpenAI API 経由で GPT-4o を AnythingLLM に接続することもできます。そうすれば、ChatGPT 並みのモデルを AnythingLLM のワークスペースと RAG 機能で使えます。</p>
+</section>
+<section id="id16">
+<h3>🟩 AnythingLLM のユースケース<a class="headerlink" href="#id16" title="Link to this heading">¶</a></h3>
+<p>AnythingLLM が特に力を発揮する場面は次のとおりです。</p>
+<section id="id17">
+<h4>🟨 社内ナレッジベース<a class="headerlink" href="#id17" title="Link to this heading">¶</a></h4>
+<p>社員がフォルダを探し回る代わりに、社内文書について質問できます。規程、手順書、ドキュメントをアップロードしておけば、自然言語で検索できるようになります。</p>
+</section>
+<section id="id18">
+<h4>🟨 研究のワークフロー<a class="headerlink" href="#id18" title="Link to this heading">¶</a></h4>
+<p>研究者は何百本もの論文を瞬時に横断検索できます。研究ライブラリを埋め込んでおけば、手作業のキーワード検索なしで関連する知見を見つけられます。</p>
+</section>
+<section id="id19">
+<h4>🟨 プライベートなエンタープライズ導入<a class="headerlink" href="#id19" title="Link to this heading">¶</a></h4>
+<p>医療、金融、法務のチームが、すべてのデータを自社サーバーに置いたまま AI を使えます。データをオンプレミスに置く必要がある規制業種でよく使われています。</p>
+</section>
+<section id="id20">
+<h4>🟨 開発者によるテスト<a class="headerlink" href="#id20" title="Link to this heading">¶</a></h4>
+<p>ワークスペースごとにモデルを切り替えることで、同じドキュメントに対してさまざまな LLM（Ollama、OpenAI、Claude）を試せます。インフラの変更は不要です。</p>
+</section>
+<section id="id21">
+<h4>🟨 顧客向けチャットウィジェット<a class="headerlink" href="#id21" title="Link to this heading">¶</a></h4>
+<p>Docker 版を使えば、Webサイトにチャット画面を埋め込めます。公開用には、ドメインの許可リストやセッションごとの制限を設定できます。</p>
+</section>
+<section id="id22">
+<h4>🟨 会議の文字起こし<a class="headerlink" href="#id22" title="Link to this heading">¶</a></h4>
+<p>Meeting Assistant 機能は、クラウドのメモ取りツールのように動作しますが、ローカルで動きます。快適に使うには約16GB の RAM が必要です。</p>
+</section>
+</section>
+<section id="id23">
+<h3>🟩 制限事項<a class="headerlink" href="#id23" title="Link to this heading">¶</a></h3>
+<p>前述のとおり、デスクトップ版と Docker 版では機能が異なり、初心者が混乱しがちです。</p>
+<p>類似度検索は数学的な計算に基づいており、意味を本当に理解しているわけではないため、RAG の品質にはチューニングが必要です（主な設定は先ほど説明しました）。</p>
+<p>プラグインの仕組みは Open WebUI より小規模で、カスタムのエージェントスキルを作るには Node.js の知識が必要です。</p>
+<p>最後に、ファインチューニング機能は内蔵されていません。カスタマイズできるのは、システムプロンプト、温度（temperature）、トークン上限だけです。</p>
+</section>
+<section id="id24">
+<h3>🟩 AnythingLLM のセキュリティとプライバシー<a class="headerlink" href="#id24" title="Link to this heading">¶</a></h3>
+<p>ローカルで運用すれば、すべてのデータは自分のデバイスに残ります（詳しくは後述の FAQ の3番目を参照）。クラウドのプロバイダーを使う場合、推論時に送られるのはプロンプトと検索されたコンテキストだけです。ベクトルや埋め込みはサーバーに残ります。どのワークスペースでクラウドモデルを使い、どこでローカルモデルを使うかは慎重に決めてください。</p>
+<p>Docker 版には <code class="docutils literal notranslate"><span class="pre">SIMPLE_SSO_ENABLED</span></code> による Simple SSO があり、一時的なアクセストークンを発行します。API キーには細かな権限設定がなく、フルアクセスになるため、管理者パスワードと同様に扱い、定期的に変更してください。AnythingLLM をインターネットに公開する場合は、前段に SSL 付きの Nginx リバースプロキシを置いてください（アプリ自体は HTTPS を処理しません）。テレメトリーは <code class="docutils literal notranslate"><span class="pre">.env</span></code> ファイルに <code class="docutils literal notranslate"><span class="pre">DISABLE_TELEMETRY=true</span></code> を書けば無効にできます。</p>
+</section>
+<section id="id25">
+<h3>🟩 まとめ<a class="headerlink" href="#id25" title="Link to this heading">¶</a></h3>
+<p>AnythingLLM は、セルフホスト型 AI の分野にある現実の課題を解決してくれます。ドキュメントとチャットする画面を提供し、ほぼあらゆる LLM プロバイダーに接続でき、データを自分の管理下に置けます。前述のとおり、個人利用ならデスクトップ版、チームでの運用なら Docker 版を選んでください。</p>
+<p>どんなツールにもトレードオフはあります。RAG の品質は設定次第で変わりますし、デスクトップ版と Docker 版の機能差は初心者を混乱させることがあります。</p>
+<p>次のステップとして、AI Fundamentals トラックや、Docker と n8n でローカル AI を構築するチュートリアルもご覧ください。</p>
+<p><strong>著者：Khalid Abdelaty</strong><br />
+データエンジニア兼コミュニティビルダー。データパイプライン、クラウド、AI ツールにまたがる仕事をしながら、DataCamp や新進の開発者向けに実践的で役立つチュートリアルを書いている。</p>
+</section>
+<section id="faq">
+<h3>🟩 FAQ<a class="headerlink" href="#faq" title="Link to this heading">¶</a></h3>
+<p><strong>古いノートPC（GPU なし）でも動かせますか？</strong><br />
+はい！ AnythingLLM 自体は軽量で、RAM 約2GB、2コア CPU、ストレージ約5GB で動きます。重いのは、Ollama で LLM をローカル実行する部分です。ハードウェアが非力な場合は、代わりに OpenAI や Groq などのクラウドプロバイダーに接続してください。ワークスペースや RAG の機能は同じように使え、推論だけがクラウドで行われます。つまり、AnythingLLM がワークフローを管理し、モデルをローカルとクラウドのどちらで動かすかは自分で選べる、ということです。</p>
+<p><strong>後からベクトルデータベースを変更するとどうなりますか？</strong><br />
+（回答は原文に含まれていません）</p>
+<p><strong>LLM に OpenAI を使った場合、データは本当にプライベートですか？</strong><br />
+（回答は原文に含まれていません）</p>
+<p><strong>1つの AnythingLLM をチームで共有できますか？</strong><br />
+（回答は原文に含まれていません）</p>
+<p><strong>回答時にドキュメントが無視されることがあるのはなぜですか？</strong><br />
+（回答は原文に含まれていません）</p>
+<hr class="docutils" />
+<p><strong>訳注</strong></p>
+<ul class="simple">
+<li><p>ステップ3では、ブラウザで開く話が先に書かれていますが、実際の手順は <code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span> <span class="pre">up</span> <span class="pre">-d</span></code> を実行してから約30秒待ち、<a class="reference external" href="http://localhost:3001">http://localhost:3001</a> を開く、の順になります。</p></li>
+<li><p>Llama 3.2 のテキストモデルは 1B と 3B だけなので、<code class="docutils literal notranslate"><span class="pre">llama3.2:8b</span></code> というタグは存在しないはずです。8B クラスを使うなら <code class="docutils literal notranslate"><span class="pre">llama3.1:8b</span></code> が該当します。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="94%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html"><span class="label">‹ 前へ</span><span class="title">📙 参考4. MCPサーバ開発の段取り</span></a>
+      <a class="next" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html"><span class="label">次へ ›</span><span class="title">🟪 動画生成AI</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
