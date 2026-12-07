@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 参考8. MoEモデルについて詳しく &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
+    <script src="../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/98%20%F0%9F%93%99%20%E5%8F%82%E8%80%838.%20%20MoE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%A9%B3%E3%81%97%E3%81%8F.html" />
+    <link rel="icon" href="../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="🟪 動画生成AI" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html" />
+    <link rel="prev" title="📙 参考7. ローカルLLM用オープンモデル一覧 2026年12月版" href="97%20%F0%9F%93%99%20%E5%8F%82%E8%80%837.%20%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E7%94%A8%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E4%B8%80%E8%A6%A7%202026%E5%B9%B412%E6%9C%88%E7%89%88.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../index.html"><img class="logo" src="../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../index.html">ホーム</a>
+    <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📙 参考8. MoEモデルについて詳しく</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 ローカルLLM構築 (13)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20Ollama%2BMCP%2BRAG%E3%81%A7%E6%A7%8B%E6%88%90%E3%81%99%E3%82%8B.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20Mac%20mini%20M4%E3%81%AELLM%E3%82%92%E4%BD%BF%E3%81%86.html">📙 概要2. macOS 27のLLMを使う</a></li>
+<li class="toctree-l2"><a class="reference internal" href="03%20%F0%9F%93%99%20%E6%A6%82%E8%A6%813.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92Qdrant%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B.html">📙 概要3. ローカルファイルをQdrantに登録する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11%20%F0%9F%93%97%20Step%201.%20Ollama%E3%81%A8AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. OllamaとAnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12%20%F0%9F%93%97%20Step%202.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="91%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="92%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="93%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="94%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="95%20%F0%9F%93%99%20%E5%8F%82%E8%80%835.%20%20AnythingLLM%20%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="96%20%F0%9F%93%99%20%E5%8F%82%E8%80%836.%20%20%E5%BF%85%E8%A6%81GPU%E6%95%B0%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E6%96%B9.html">📙 参考6.  必要GPU数の見積もり方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="97%20%F0%9F%93%99%20%E5%8F%82%E8%80%837.%20%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E7%94%A8%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E4%B8%80%E8%A6%A7%202026%E5%B9%B412%E6%9C%88%E7%89%88.html">📙 参考7.  ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 参考8.  MoEモデルについて詳しく</a></li>
+<li class="toctree-l2"><a class="reference internal" href="#to-be-continued"><mark>🔴TO BE CONTINUED</mark></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (58)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 参考8.  MoEモデルについて詳しく</a><ul>
+<li><a class="reference internal" href="#q1-moe">🟩 Q1. MoEモデルについて詳しく</a><ul>
+<li><a class="reference internal" href="#id1">🟨 1. 基本の考え方</a></li>
+<li><a class="reference internal" href="#id2">🟨 2. ルーティングの数式</a></li>
+<li><a class="reference internal" href="#id3">🟨 3. 主な設計バリエーション</a></li>
+<li><a class="reference internal" href="#id4">🟨 4. 学習時の課題</a></li>
+<li><a class="reference internal" href="#id5">🟨 5. 推論時の性質（重要）</a></li>
+<li><a class="reference internal" href="#id6">🟨 6. ローカルで動かす場合の実務的なポイント</a></li>
+<li><a class="reference internal" href="#id7">🟨 7. 代表的なモデル（2026年前半時点の私の知識）</a></li>
+<li><a class="reference internal" href="#id8">🟨 8. 密モデルとの比較まとめ</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q2-transformer">🟩 Q2: transformerとは？層構成なの？エキスパートの存在するところが「層」なの？</a><ul>
+<li><a class="reference internal" href="#transformer">🟨 Transformerとは</a></li>
+<li><a class="reference internal" href="#id9">🟨 「層」とは</a></li>
+<li><a class="reference internal" href="#id10">🟨 エキスパートはどこにあるか</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#to-be-continued"><mark>🔴TO BE CONTINUED</mark></a></li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="moe">
+<h1>📙 参考8.  MoEモデルについて詳しく<a class="headerlink" href="#moe" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/07公開 2026/12/07更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/7</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+<li><p>Q1の回答が難解なので、Q2以降で掘り下げています。</p></li>
+</ul>
+<section id="q1-moe">
+<h2>🟩 Q1. MoEモデルについて詳しく<a class="headerlink" href="#q1-moe" title="Link to this heading">¶</a></h2>
+<section id="id1">
+<h3>🟨 1. 基本の考え方<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p><img alt="Pasted image 20261207203356" class="zoomable" src="../_images/Pasted_image_20261207203356.png" style="width: 829px;" /></p>
+<p>Transformerの各層は「Attention」と「FFN（全結合の2層MLP）」の2つでできていて、パラメータの大半（3分の2ほど）はFFNにあります。</p>
+<p>MoE（Mixture of Experts）は、このFFNを次の2つに置き換えます。</p>
+<ul class="simple">
+<li><p>エキスパート：小さなFFNをN個（8個、128個、256個など）並べたもの</p></li>
+<li><p>ルーター（ゲート）：トークンごとに、どのエキスパートを使うかを決める小さな線形層</p></li>
+</ul>
+<p>トークンごとにルーターがエキスパートを上位k個（top-k）だけ選び、そのk個だけを計算します。選ばれなかったエキスパートは、そのトークンについては計算しません。</p>
+<p>その結果、パラメータの総数（＝知識の容量）は大きいのに、1トークンあたりの計算量は小さいモデルとほぼ同じになります。これがMoEの一番の特徴です。</p>
+<p>例えば「8個のエキスパートから2個選ぶ」構成なら、FFN部分のパラメータは8倍に増えますが、1トークンで計算するのはそのうちの2個分です。</p>
+<p>前回の回答の図は、8個のエキスパートから2個（E2とE6）が選ばれ、ゲートの重みで足し合わされて出力になる流れを示しています。ルーティングは「層ごと・トークンごと」に行われます。同じ文の中でも、トークンや層が変われば選ばれるエキスパートは変わります。</p>
+</section>
+<section id="id2">
+<h3>🟨 2. ルーティングの数式<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>入力をh、ルーターの重みをW_rとすると、計算は次の4ステップです。</p>
+<ol class="arabic simple">
+<li><p>各エキスパートのスコアを s = softmax(W_r · h) で求めます（DeepSeek-V3のようにsigmoidを使うモデルもあります）。</p></li>
+<li><p>スコアの上位k個を選びます。</p></li>
+<li><p>選んだk個のスコアを正規化して、重みg_iにします。</p></li>
+<li><p>出力は y = Σ g_i · E_i(h) です。ここでE_iは通常SwiGLUのFFNです。</p></li>
+</ol>
+<p>top-kのkは、Mixtralなら2、DeepSeek-V3なら8、Qwen3-MoEなら8です。最近は小さなエキスパートを多数用意して、その中から多く選ぶ「細粒度（fine-grained）」構成が主流です。</p>
+</section>
+<section id="id3">
+<h3>🟨 3. 主な設計バリエーション<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Shared expert（共有エキスパート）：ルーティングとは別に、全トークンが必ず通るエキスパートを1つか2つ置く方式です（DeepSeekMoEなど）。共通の知識をここに集めることで、ルーティングされるエキスパートが専門化しやすくなります。</p></li>
+<li><p>細粒度エキスパート：例えば大きなエキスパート8個から2個選ぶ代わりに、小さなエキスパート256個から8個選びます。組み合わせの数が大きく増えるので、表現力が上がります。</p></li>
+<li><p>Switch Transformer（top-1）：エキスパートを1個だけ選ぶ最小構成です。通信量と計算量が最も少なく済みます。</p></li>
+<li><p>全層MoEか一部の層だけか：全FFN層をMoEにするモデルもあれば、1層おきのモデルや、先頭の数層は密なFFNのまま残すモデル（DeepSeek-V3など）もあります。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>🟨 4. 学習時の課題<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>ロードバランス（負荷の偏り）が最大の課題です。放っておくと、特定のエキスパートにトークンが集中してしまいます（ルーティング崩壊）。対策には次のようなものがあります。</p>
+<ul class="simple">
+<li><p>補助損失（auxiliary loss）：各エキスパートの「割り当て率 × 平均ゲート確率」を損失に加えて、偏りにペナルティを課します（Switch Transformer以来の定番）。</p></li>
+<li><p>補助損失なしのバランス調整：DeepSeek-V3の方式です。エキスパートごとのバイアス項を、top-kの選択のときだけ使います。混雑しているエキスパートはバイアスを下げ、空いているエキスパートは上げることで調整します。補助損失が本来の言語モデリング性能を損なう問題を避けられます。</p></li>
+<li><p>Capacity factor：1つのエキスパートが処理できるトークン数に上限を設け、あふれたトークンは捨てるか残差接続だけを通します。</p></li>
+<li><p>Router z-loss：ルーターのlogitが大きくなりすぎるのを抑え、学習を安定させます。</p></li>
+</ul>
+<p>もう1つの課題は分散学習の通信です。エキスパートを複数のGPUに分けて置く「Expert Parallelism」では、トークンを担当GPUへ送り、結果を戻すためにall-to-all通信が層ごとに2回発生します。ここがボトルネックになりやすく、DeepSeekはこの通信と計算を重ね合わせる工夫に多くの労力をかけています。NVLinkやInfiniBand/RDMAの帯域が効いてくるのはこの部分です。</p>
+</section>
+<section id="id5">
+<h3>🟨 5. 推論時の性質（重要）<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>指標</p></th>
+<th class="head"><p>何で決まるか</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>メモリ（VRAMやRAM）の必要量</p></td>
+<td><p>総パラメータ数。全エキスパートを常にメモリに載せておく必要がある</p></td>
+</tr>
+<tr class="row-odd"><td><p>1トークンあたりのFLOPs</p></td>
+<td><p>アクティブなパラメータ数だけ</p></td>
+</tr>
+<tr class="row-even"><td><p>バッチ1でのトークン生成速度</p></td>
+<td><p>主に「アクティブなパラメータ × 量子化ビット数」を読み出すメモリ帯域</p></td>
+</tr>
+</tbody>
+</table>
+<p>例えばDeepSeek-V3は総パラメータが671Bで、アクティブなのは約37Bです。必要なメモリは671B級なのに、生成速度は37B級の密モデルに近くなります。つまりMoEは「メモリは食うが速い」モデルです。</p>
+<p>注意点が2つあります。</p>
+<ul class="simple">
+<li><p>バッチを大きくするとトークンが多くのエキスパートに散らばるため、結局ほぼ全エキスパートの重みを読むことになり、密モデルほど効率よくスケールしません。</p></li>
+<li><p>「エキスパートごとに専門分野がある」と思われがちですが、実際の専門化は「数学担当」のような人間にわかる分担ではなく、トークンの種類や構文レベルの浅い偏りであることが多いと報告されています。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>🟨 6. ローカルで動かす場合の実務的なポイント<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>MoEは「CPUとGPUで分担する」構成と相性が良いです。</p>
+<ul class="simple">
+<li><p>llama.cppでは、Attention・共有エキスパート・KVキャッシュをGPUに置き、ルーティングされるエキスパートの重みだけをCPUのRAMに置く分担ができます（<code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span> <span class="pre">N</span></code> や <code class="docutils literal notranslate"><span class="pre">-ot</span> <span class="pre">&quot;.ffn_.*_exps.=CPU&quot;</span></code>）。1トークンで読むエキスパートの重みはごく一部なので、VRAMが小さくても大型のMoEがかなり実用的な速度で動きます。</p></li>
+<li><p>そのため、メインメモリの容量と帯域（チャネル数）が効きます。例えば24GB級のGPUに128GB以上のDDR5を組み合わせると、100B級のMoEがかなり現実的になります。</p></li>
+<li><p>量子化は、エキスパート部分を低ビット（Q4やQ3）にしても精度が落ちにくい傾向があります。逆にAttentionや共有エキスパートは高めのビット数で残す混合量子化が効果的です。</p></li>
+</ul>
+</section>
+<section id="id7">
+<h3>🟨 7. 代表的なモデル（2026年前半時点の私の知識）<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>モデル</p></th>
+<th class="head"><p>総パラメータ / アクティブ</p></th>
+<th class="head"><p>構成</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mixtral 8x7B</p></td>
+<td><p>47B / 13B</p></td>
+<td><p>8エキスパートからtop-2</p></td>
+</tr>
+<tr class="row-odd"><td><p>DeepSeek-V3 / R1</p></td>
+<td><p>671B / 37B</p></td>
+<td><p>256のルーティング＋1の共有、top-8、MLA</p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen3-235B-A22B</p></td>
+<td><p>235B / 22B</p></td>
+<td><p>128エキスパートからtop-8</p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen3-30B-A3B</p></td>
+<td><p>30B / 3B</p></td>
+<td><p>ローカル向けで人気</p></td>
+</tr>
+<tr class="row-even"><td><p>gpt-oss-120b / 20b</p></td>
+<td><p>117B / 5.1B、21B / 3.6B</p></td>
+<td><p>MXFP4量子化で配布</p></td>
+</tr>
+<tr class="row-odd"><td><p>Llama 4 Scout / Maverick</p></td>
+<td><p>109B / 17B、400B / 17B</p></td>
+<td><p>共有エキスパートあり</p></td>
+</tr>
+</tbody>
+</table>
+<p>モデル名の「A22B」や「A3B」は、アクティブなパラメータ数を表しています。この分野は動きが速いので、最新モデルの一覧が必要なら調べてお伝えします。</p>
+</section>
+<section id="id8">
+<h3>🟨 8. 密モデルとの比較まとめ<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>長所：同じ学習計算量なら、密モデルより性能が高くなります。推論も速いです。</p></li>
+<li><p>短所：メモリの消費が大きく、学習が不安定になりやすく、分散学習では通信がボトルネックになります。ファインチューニング（特にLoRAをルーターに当てるかどうか）も扱いが少し難しいです。</p></li>
+</ul>
+<p>もっと深掘りしたい部分（ルーティングの実装をC++で書く例、llama.cppでのオフロード設定の詰め方、Expert Parallelismの通信パターンなど）があれば言ってください。</p>
+</section>
+</section>
+<section id="q2-transformer">
+<h2>🟩 Q2: transformerとは？層構成なの？エキスパートの存在するところが「層」なの？<a class="headerlink" href="#q2-transformer" title="Link to this heading">¶</a></h2>
+<p><img alt="Pasted image 20261207204920" class="zoomable" src="../_images/Pasted_image_20261207204920.png" style="width: 652px;" /></p>
+<p>質問に順番に答えます。結論から言うと、Transformerは層構成になっています。ただし、エキスパートが置かれているのは「層そのもの」ではなく、各層の中にある<mark>🟢FFN</mark>という部品です。</p>
+<section id="transformer">
+<h3>🟨 Transformerとは<a class="headerlink" href="#transformer" title="Link to this heading">¶</a></h3>
+<p>2017年の論文「Attention Is All You Need」で提案された <mark>ニューラルネットワークの構造</mark> です。今のLLM（GPT、Claude、Llama、DeepSeekなど）はほぼすべてこれをベースにしています。</p>
+<p>LLMがしていることは、「ここまでの文章（トークン列）から、次のトークンを予測する」ことだけです。これを1トークンずつ繰り返して文章を生成します。トークンは単語や単語の一部くらいの単位です。</p>
+<p>処理の流れは図のとおりです。</p>
+<ol class="arabic simple">
+<li><p>埋め込み：各トークンを数千次元のベクトルに変換します（DeepSeek-V3なら7168次元）。</p></li>
+<li><p>ブロックの繰り返し：同じ構造のブロックを何十回も通します（Llama 3 70Bなら80層、DeepSeek-V3なら61層）。ブロックを1つ通るたびに、各トークンのベクトルが少しずつ書き換えられ、文脈を反映した表現になっていきます。</p></li>
+<li><p>出力層：最後のトークンのベクトルから、語彙（10万語前後）それぞれが次に来る確率を計算します。</p></li>
+</ol>
+</section>
+<section id="id9">
+<h3>🟨 「層」とは<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<p>一般にTransformerで「層（layer）」と言うと、図の点線の枠、つまりブロック1個を指します。「80層のモデル」なら、このブロックが80個積み重なっているということです。各ブロックの構造は同じですが、重み（パラメータ）はブロックごとに別々です。</p>
+<p>1つのブロックの中身は2つの部品です。</p>
+<ul class="simple">
+<li><p>Self-Attention：トークン同士で情報をやりとりする部分です。例えば「彼」というトークンが、前に出てきた「田中さん」を参照する、といった処理を担います。</p></li>
+<li><p>FFN（Feed-Forward Network）：トークン1個ずつを独立に変換する部分です。2層の全結合ネットワークで、隣のトークンは見ません。知識の多くはここに蓄えられていると考えられていて、パラメータの大半（約3分の2）もここにあります。</p></li>
+</ul>
+<p>実際には、各部品の前に正規化（LayerNormやRMSNorm）が入ります。また、部品の出力は入力に足し込まれます（残差接続：x ← x + Attention(x)、x ← x + FFN(x)）。</p>
+</section>
+<section id="id10">
+<h3>🟨 エキスパートはどこにあるか<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<p>エキスパートは、各ブロックの中のFFNのところにあります。密なモデルでは、各ブロックにFFNが1個あり、すべてのトークンがそれを通ります。MoEモデルでは、そのFFNを「ルーター＋FFNのセット（エキスパート群）」に置き換えます。Attention部分はそのままです。</p>
+<p>ですから、「MoE層」という言葉は「FFNがMoEに置き換わったブロック」または「MoEに置き換わったFFN部分」を指します。エキスパートのセットは層ごとに別々です。</p>
+<ul class="simple">
+<li><p>DeepSeek-V3の場合：61層のうち、先頭3層は普通のFFNで、残り58層がMoEです。各MoE層に256個のエキスパートがあるので、全体では約1万5千個のエキスパートがあります。</p></li>
+<li><p>層1の「エキスパート5番」と層2の「エキスパート5番」は無関係です。</p></li>
+</ul>
+<p>1トークンを処理するときは、層ごとにルーターがその層のエキスパートから数個を選びます。前回の図は、このうち1つの層の中で起きていることを拡大したものです。</p>
+<p><mark>🔴Attentionの仕組みがどうなっているのか（Q/K/Vなど）も知りたければ、次に説明します。</mark></p>
+</section>
+</section>
+</section>
+<section class="tex2jax_ignore mathjax_ignore" id="to-be-continued">
+<h1><mark>🔴TO BE CONTINUED</mark><a class="headerlink" href="#to-be-continued" title="Link to this heading">¶</a></h1>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="97%20%F0%9F%93%99%20%E5%8F%82%E8%80%837.%20%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E7%94%A8%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E4%B8%80%E8%A6%A7%202026%E5%B9%B412%E6%9C%88%E7%89%88.html"><span class="label">‹ 前へ</span><span class="title">📙 参考7.  ローカルLLM用オープンモデル一覧 2026年12月版</span></a>
+      <a class="next" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html"><span class="label">次へ ›</span><span class="title">🟪 動画生成AI</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
