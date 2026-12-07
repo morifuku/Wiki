@@ -83,7 +83,10 @@
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
 <li><a class="reference internal" href="#">🟪 ローカルLLM構築</a><ul>
-<li><a class="reference internal" href="#goal-ai">🟩 Goal: ローカル環境にあるファイルやメールの情報をローカルAIで処理する</a></li>
+<li><a class="reference internal" href="#goal-ai">🟩 Goal: ローカル環境にあるファイルやメールの情報をローカルAIで処理する</a><ul>
+<li><a class="reference internal" href="#id1">🟨 使用予定のオープンモデル</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#contents">🟩 Contents:</a></li>
 </ul>
 </li>
@@ -104,6 +107,28 @@
 <li><p>② RAGをMCPサーバーにする（エージェント型RAG）</p></li>
 </ul>
 <p>紫がLLMの側、緑が検索の側です。MCPサーバーからOllamaへ向かう横の矢印は、②の構成でMCPサーバーが検索語を埋め込みベクトルに変えるときの呼び出しです。①の構成では、ホストアプリからOllamaへ向かう「埋め込み」の矢印がこの役割を担います。</p>
+<section id="id1">
+<h3>🟨 使用予定のオープンモデル<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>使用するGPU（RTX 3060）は12GBと小さいが、CPUのRAM（128GB）にオフロードして、以下のモデルを使用予定。<strong>MoEモデル（全体は巨大でも、1トークンあたりに動くパラメータが少ないモデル）をCPUメモリ側に置く</strong> 構成とする。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>モデル</p></th>
+<th class="head"><p>載り方</p></th>
+<th class="head"><p>コメント</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong><mark>gpt-oss-120b</mark></strong></p></td>
+<td><p>約65GB。エキスパート部分をRAMに、Attention部分をGPUに置く</p></td>
+<td><p><mark>品質と速度のバランスが最良</mark> で、実績も多いです。 <mark>日本語も実用レベル</mark> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong><mark>Qwen4-35B-A3B</mark></strong></p></td>
+<td><p>約37GB。余裕で載る</p></td>
+<td><p>最新世代、100万トークンの長文脈、画像入力対応。 <mark>長い書類をまるごと要約にかけたい場合</mark> に向きます。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
 </section>
 <section id="contents">
 <h2>🟩 Contents:<a class="headerlink" href="#contents" title="Link to this heading">¶</a></h2>
