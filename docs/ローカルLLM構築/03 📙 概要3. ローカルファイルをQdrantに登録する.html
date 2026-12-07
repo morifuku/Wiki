@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 概要3. ローカルファイルをQdrantに登録する &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
+    <script src="../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/03%20%F0%9F%93%99%20%E6%A6%82%E8%A6%813.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92Qdrant%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B.html" />
+    <link rel="icon" href="../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="📗 Step 1. OllamaとAnythingLLMの設定" href="11%20%F0%9F%93%97%20Step%201.%20Ollama%E3%81%A8AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html" />
+    <link rel="prev" title="📙 概要2. macOS 27のLLMを使う" href="02%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20Mac%20mini%20M4%E3%81%AELLM%E3%82%92%E4%BD%BF%E3%81%86.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../index.html"><img class="logo" src="../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../index.html">ホーム</a>
+    <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📙 概要3. ローカルファイルをQdrantに登録する</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 ローカルLLM構築 (11)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="01%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20Ollama%2BMCP%2BRAG%E3%81%A7%E6%A7%8B%E6%88%90%E3%81%99%E3%82%8B.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="02%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20Mac%20mini%20M4%E3%81%AELLM%E3%82%92%E4%BD%BF%E3%81%86.html">📙 概要2. macOS 27のLLMを使う</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 概要3. ローカルファイルをQdrantに登録する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11%20%F0%9F%93%97%20Step%201.%20Ollama%E3%81%A8AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. OllamaとAnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="12%20%F0%9F%93%97%20Step%202.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="91%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="92%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="93%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="94%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="95%20%F0%9F%93%99%20%E5%8F%82%E8%80%835.%20%20AnythingLLM%20%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="96%20%F0%9F%93%99%20%E5%8F%82%E8%80%836.%20%20%E5%BF%85%E8%A6%81GPU%E6%95%B0%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E6%96%B9.html">📙 参考6.  必要GPU数の見積もり方</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (58)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 概要3. ローカルファイルをQdrantに登録する</a><ul>
+<li><a class="reference internal" href="#q-pptx-docx-pdfqdrant">🟩 Q: pptx/docx/pdfなど多数のローカル文書をQdrantに登録していく手順</a><ul>
+<li><a class="reference internal" href="#id1">🟨 全体の流れ</a></li>
+<li><a class="reference internal" href="#id2">🟨 ① 前処理</a></li>
+<li><a class="reference internal" href="#docling">🟨 ② テキスト化：Docling推奨</a></li>
+<li><a class="reference internal" href="#id3">🟨 ③ 要約</a></li>
+<li><a class="reference internal" href="#id4">🟨 ④ チャンク分割</a></li>
+<li><a class="reference internal" href="#id5">🟨 ⑤ 埋め込み</a></li>
+<li><a class="reference internal" href="#id6">🟨 ⑥ Qdrantのコレクション設計と登録</a></li>
+<li><a class="reference internal" href="#id7">🟨 検索（確認用）</a></li>
+<li><a class="reference internal" href="#id8">🟨 運用のコツ</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="qdrant">
+<h1>📙 概要3. ローカルファイルをQdrantに登録する<a class="headerlink" href="#qdrant" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/07公開 2026/12/07更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/7</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-pptx-docx-pdfqdrant">
+<h2>🟩 Q: pptx/docx/pdfなど多数のローカル文書をQdrantに登録していく手順<a class="headerlink" href="#q-pptx-docx-pdfqdrant" title="Link to this heading">¶</a></h2>
+<p>書類ごとに「テキスト化 → 要約 → チャンク分割 → 埋め込み → Qdrantに登録」と流すのが基本です。順に説明します。テキスト化と日本語処理のライブラリがPythonにしか揃っていないので、投入スクリプトはPythonにしています。検索側や後段はC/C++からREST/gRPCで叩けます。</p>
+<section id="id1">
+<h3>🟨 全体の流れ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>ローカル文書 (pdf/docx/pptx/xlsx/…)
+   │ ① 前処理：旧形式の変換・重複チェック（ハッシュ）
+   ▼
+ ② テキスト化 → Markdown（見出し・表・ページ番号を保持）
+   ▼
+ ③ 要約（Ollama のLLM）……書類1件につき1本
+   ▼
+ ④ チャンク分割（見出し単位・500〜800字程度）
+   ▼
+ ⑤ 埋め込み（Ollama: bge-m3 → dense）＋ 日本語BM25（sparse）
+   ▼
+ ⑥ Qdrant に upsert（チャンク点＋要約点、payloadにメタ情報）
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>🟨 ① 前処理<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>旧形式（.doc / .ppt / .xls）</strong> は、LibreOfficeで一括変換しておきます。<br />
+<code class="docutils literal notranslate"><span class="pre">soffice</span> <span class="pre">--headless</span> <span class="pre">--convert-to</span> <span class="pre">docx</span> <span class="pre">--outdir</span> <span class="pre">out/</span> <span class="pre">*.doc</span></code></p></li>
+<li><p><strong>差分登録用に、ファイルごとのSHA-256を記録します。</strong> 再実行時にハッシュが同じならスキップし、変わっていれば旧データを <code class="docutils literal notranslate"><span class="pre">path</span></code> で削除してから入れ直します。数千ファイルを何度も流すなら、これは必須です。</p></li>
+</ul>
+</section>
+<section id="docling">
+<h3>🟨 ② テキスト化：Docling推奨<a class="headerlink" href="#docling" title="Link to this heading">¶</a></h3>
+<p><a class="reference external" href="https://github.com/docling-project/docling">Docling</a> は、PDF・DOCX・PPTX・XLSX・HTMLを構造付きのMarkdownに変換します。表、見出し、ページ番号、スライド番号が残るのでRAG向きです。Apple Silicon上でも動きます。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">docling.document_converter</span><span class="w"> </span><span class="kn">import</span> <span class="n">DocumentConverter</span>
+<span class="n">conv</span> <span class="o">=</span> <span class="n">DocumentConverter</span><span class="p">()</span>
+<span class="n">res</span> <span class="o">=</span> <span class="n">conv</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"資料.pptx"</span><span class="p">)</span>
+<span class="n">md</span> <span class="o">=</span> <span class="n">res</span><span class="o">.</span><span class="n">document</span><span class="o">.</span><span class="n">export_to_markdown</span><span class="p">()</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><strong>スキャンPDF（画像だけのPDF）</strong> はOCRが必要です。MacならDoclingのOCRエンジンに <code class="docutils literal notranslate"><span class="pre">ocrmac</span></code>（Apple Vision）を指定すると、日本語の精度が良好です。</p></li>
+<li><p>軽さを優先するなら、Microsoftの <strong>MarkItDown</strong> という選択肢もあります。ただし表やレイアウトの再現はDoclingのほうが上です。</p></li>
+<li><p><strong>変換したMarkdownはファイルとして保存しておくことを強く勧めます。</strong> 埋め込みモデルやチャンク方式を変えたとき、変換からやり直さずに済みます。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>🟨 ③ 要約<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>Ollama上のLLMで、書類1件ごとに要約を作ります。用途は2つあります。</p>
+<ol class="arabic simple">
+<li><p><strong>要約そのものを1つの点としてQdrantに入れる。</strong> 「〇〇について書いてある資料はどれ？」のような書類単位の検索に効きます。</p></li>
+<li><p><strong>各チャンクの先頭に「書類名＋要約の1行」を付けて埋め込む。</strong> チャンク単体では文脈が分からない問題を和らげます。</p></li>
+</ol>
+<p>長い書類はコンテキストに収まらないので、<strong>map-reduce方式</strong>で処理します。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>セクション/数ページごとに部分要約（map）
+   → 部分要約を束ねて全体要約（reduce）
+</pre></div>
+</div>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+<span class="n">OLLAMA</span> <span class="o">=</span> <span class="s2">"http://&lt;ollamaサーバ&gt;:11434"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">summarize</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s2">"qwen3:14b"</span><span class="p">):</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"次の文書を日本語で要約してください。"</span>
+              <span class="s2">"①文書の目的 ②主要な内容（箇条書き5点以内）③固有名詞・型番・日付 を含めること。</span><span class="se">\n\n</span><span class="s2">"</span> <span class="o">+</span> <span class="n">text</span><span class="p">)</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">OLLAMA</span><span class="si">}</span><span class="s2">/api/generate"</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span>
+        <span class="s2">"model"</span><span class="p">:</span> <span class="n">model</span><span class="p">,</span> <span class="s2">"prompt"</span><span class="p">:</span> <span class="n">prompt</span><span class="p">,</span> <span class="s2">"stream"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="s2">"think"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span>                    <span class="c1"># 思考型モデルなら思考を切って高速化</span>
+        <span class="s2">"options"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"num_ctx"</span><span class="p">:</span> <span class="mi">16384</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">:</span> <span class="mf">0.2</span><span class="p">}})</span>
+    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"response"</span><span class="p">]</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Ollamaの <code class="docutils literal notranslate"><span class="pre">num_ctx</span></code> は既定値が小さいので、明示的に指定しないと長文の後半が黙って切り捨てられます。ここは要注意です。</p></li>
+<li><p>書類の数が多いと、要約が全体で一番時間のかかる工程になります。そこで「まず全件をテキスト化して埋め込みまで登録し、要約は後から夜間バッチで足す」という2段構えにしておくと運用が楽です。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>🟨 ④ チャンク分割<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>見出し（Markdownの <code class="docutils literal notranslate"><span class="pre">#</span></code>）で区切り、長すぎる節だけさらに分割</strong>します。日本語なら1チャンク500〜800字、前後の重なり（オーバーラップ）は1割程度が目安です。</p></li>
+<li><p>PPTXは「スライド1枚＝1チャンク」が自然です。表は途中で切らないようにします。</p></li>
+<li><p>Doclingには <code class="docutils literal notranslate"><span class="pre">HybridChunker</span></code> という構造を考慮した分割器も付いているので、それを使うのも手です。</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>🟨 ⑤ 埋め込み<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p><strong>一点訂正です。</strong> 前回「bge-m3はsparseも出せる」と書きましたが、それはモデル本来の機能の話です。<strong>Ollama経由で返ってくるのはdenseベクトルだけ</strong>です。そのため、sparse側は日本語の形態素解析を使ったBM25で別に作るのが現実的です。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">embed</span><span class="p">(</span><span class="n">texts</span><span class="p">):</span>  <span class="c1"># dense: bge-m3（1024次元）</span>
+    <span class="n">r</span> <span class="o">=</span> <span class="n">requests</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">OLLAMA</span><span class="si">}</span><span class="s2">/api/embed"</span><span class="p">,</span> <span class="n">json</span><span class="o">=</span><span class="p">{</span><span class="s2">"model"</span><span class="p">:</span> <span class="s2">"bge-m3"</span><span class="p">,</span> <span class="s2">"input"</span><span class="p">:</span> <span class="n">texts</span><span class="p">})</span>
+    <span class="k">return</span> <span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s2">"embeddings"</span><span class="p">]</span>
+
+<span class="c1"># sparse: SudachiPyで形態素に分け、語をハッシュ化して出現回数を値にする</span>
+<span class="c1"># （IDFの計算はQdrant側に任せる）</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">sudachipy</span><span class="w"> </span><span class="kn">import</span> <span class="n">dictionary</span><span class="p">,</span> <span class="n">tokenizer</span>
+<span class="n">tok</span> <span class="o">=</span> <span class="n">dictionary</span><span class="o">.</span><span class="n">Dictionary</span><span class="p">()</span><span class="o">.</span><span class="n">create</span><span class="p">()</span>
+<span class="n">MODE</span> <span class="o">=</span> <span class="n">tokenizer</span><span class="o">.</span><span class="n">Tokenizer</span><span class="o">.</span><span class="n">SplitMode</span><span class="o">.</span><span class="n">C</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zlib</span><span class="o">,</span><span class="w"> </span><span class="nn">collections</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">sparse</span><span class="p">(</span><span class="n">text</span><span class="p">):</span>
+    <span class="n">words</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">normalized_form</span><span class="p">()</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">tok</span><span class="o">.</span><span class="n">tokenize</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">MODE</span><span class="p">)</span>
+             <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">part_of_speech</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"名詞"</span><span class="p">,</span> <span class="s2">"動詞"</span><span class="p">,</span> <span class="s2">"形容詞"</span><span class="p">)]</span>
+    <span class="n">tf</span> <span class="o">=</span> <span class="n">collections</span><span class="o">.</span><span class="n">Counter</span><span class="p">(</span><span class="n">zlib</span><span class="o">.</span><span class="n">crc32</span><span class="p">(</span><span class="n">w</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span> <span class="k">for</span> <span class="n">w</span> <span class="ow">in</span> <span class="n">words</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="n">tf</span><span class="o">.</span><span class="n">keys</span><span class="p">()),</span> <span class="p">[</span><span class="nb">float</span><span class="p">(</span><span class="n">v</span><span class="p">)</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">tf</span><span class="o">.</span><span class="n">values</span><span class="p">()]</span>
+</pre></div>
+</div>
+<p>日本語の文書では、型番や社名、PLCのデバイス名のような固有語をdenseベクトルだけだと取りこぼしがちです。sparseを併用すると、こうした語で確実に当たるようになります。</p>
+</section>
+<section id="id6">
+<h3>🟨 ⑥ Qdrantのコレクション設計と登録<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">qdrant_client</span><span class="w"> </span><span class="kn">import</span> <span class="n">QdrantClient</span><span class="p">,</span> <span class="n">models</span> <span class="k">as</span> <span class="n">m</span>
+<span class="n">qc</span> <span class="o">=</span> <span class="n">QdrantClient</span><span class="p">(</span><span class="n">url</span><span class="o">=</span><span class="s2">"http://&lt;qdrantサーバ&gt;:6333"</span><span class="p">)</span>
+
+<span class="n">qc</span><span class="o">.</span><span class="n">create_collection</span><span class="p">(</span><span class="s2">"docs"</span><span class="p">,</span>
+    <span class="n">vectors_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"dense"</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">VectorParams</span><span class="p">(</span><span class="n">size</span><span class="o">=</span><span class="mi">1024</span><span class="p">,</span> <span class="n">distance</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">Distance</span><span class="o">.</span><span class="n">COSINE</span><span class="p">)},</span>
+    <span class="n">sparse_vectors_config</span><span class="o">=</span><span class="p">{</span><span class="s2">"sparse"</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">SparseVectorParams</span><span class="p">(</span><span class="n">modifier</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">Modifier</span><span class="o">.</span><span class="n">IDF</span><span class="p">)})</span>
+<span class="k">for</span> <span class="n">f</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"path"</span><span class="p">,</span> <span class="s2">"kind"</span><span class="p">,</span> <span class="s2">"file_type"</span><span class="p">):</span>
+    <span class="n">qc</span><span class="o">.</span><span class="n">create_payload_index</span><span class="p">(</span><span class="s2">"docs"</span><span class="p">,</span> <span class="n">f</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">PayloadSchemaType</span><span class="o">.</span><span class="n">KEYWORD</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><strong>payload（各点に付けるメタ情報）の例：</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>キー</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">path</span></code> / <code class="docutils literal notranslate"><span class="pre">title</span></code> / <code class="docutils literal notranslate"><span class="pre">file_type</span></code></p></td>
+<td><p>元ファイルの情報</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">kind</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">chunk</span></code> または <code class="docutils literal notranslate"><span class="pre">summary</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">page</span></code> / <code class="docutils literal notranslate"><span class="pre">slide</span></code> / <code class="docutils literal notranslate"><span class="pre">heading</span></code></p></td>
+<td><p>出典の位置（回答に根拠として示すため）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">text</span></code></p></td>
+<td><p>チャンクの本文（埋め込みに使ったもの）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sha256</span></code> / <code class="docutils literal notranslate"><span class="pre">mtime</span></code></p></td>
+<td><p>差分更新用</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>IDは <code class="docutils literal notranslate"><span class="pre">uuid5(path</span> <span class="pre">+</span> <span class="pre">チャンク番号)</span></code> のように決定的に作ります。</strong> こうしておくと、同じ書類を再登録しても点が重複しません。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">uuid</span>
+<span class="n">pts</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">PointStruct</span><span class="p">(</span>
+        <span class="nb">id</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">uuid5</span><span class="p">(</span><span class="n">uuid</span><span class="o">.</span><span class="n">NAMESPACE_URL</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">#</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">"</span><span class="p">)),</span>
+        <span class="n">vector</span><span class="o">=</span><span class="p">{</span><span class="s2">"dense"</span><span class="p">:</span> <span class="n">d</span><span class="p">,</span> <span class="s2">"sparse"</span><span class="p">:</span> <span class="n">m</span><span class="o">.</span><span class="n">SparseVector</span><span class="p">(</span><span class="n">indices</span><span class="o">=</span><span class="n">si</span><span class="p">,</span> <span class="n">values</span><span class="o">=</span><span class="n">sv</span><span class="p">)},</span>
+        <span class="n">payload</span><span class="o">=</span><span class="p">{</span><span class="o">...</span><span class="p">})</span>
+       <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="p">(</span><span class="n">si</span><span class="p">,</span> <span class="n">sv</span><span class="p">))</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">dense_vecs</span><span class="p">,</span> <span class="n">sparse_vecs</span><span class="p">))]</span>
+<span class="n">qc</span><span class="o">.</span><span class="n">upsert</span><span class="p">(</span><span class="s2">"docs"</span><span class="p">,</span> <span class="n">pts</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>書類が更新されたときは、まず <code class="docutils literal notranslate"><span class="pre">path</span></code> で古い点を消してから入れ直します。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">qc</span><span class="o">.</span><span class="n">delete</span><span class="p">(</span><span class="s2">"docs"</span><span class="p">,</span> <span class="n">points_selector</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">FilterSelector</span><span class="p">(</span><span class="nb">filter</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">Filter</span><span class="p">(</span>
+    <span class="n">must</span><span class="o">=</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">FieldCondition</span><span class="p">(</span><span class="n">key</span><span class="o">=</span><span class="s2">"path"</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">MatchValue</span><span class="p">(</span><span class="n">value</span><span class="o">=</span><span class="n">path</span><span class="p">))])))</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>🟨 検索（確認用）<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>denseとsparseをそれぞれ候補検索し、RRFで統合します。</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">res</span> <span class="o">=</span> <span class="n">qc</span><span class="o">.</span><span class="n">query_points</span><span class="p">(</span><span class="s2">"docs"</span><span class="p">,</span>
+    <span class="n">prefetch</span><span class="o">=</span><span class="p">[</span><span class="n">m</span><span class="o">.</span><span class="n">Prefetch</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">embed</span><span class="p">([</span><span class="n">q</span><span class="p">])[</span><span class="mi">0</span><span class="p">],</span> <span class="n">using</span><span class="o">=</span><span class="s2">"dense"</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">30</span><span class="p">),</span>
+              <span class="n">m</span><span class="o">.</span><span class="n">Prefetch</span><span class="p">(</span><span class="n">query</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">SparseVector</span><span class="p">(</span><span class="o">*</span><span class="n">sparse</span><span class="p">(</span><span class="n">q</span><span class="p">)),</span> <span class="n">using</span><span class="o">=</span><span class="s2">"sparse"</span><span class="p">,</span> <span class="n">limit</span><span class="o">=</span><span class="mi">30</span><span class="p">)],</span>
+    <span class="n">query</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">FusionQuery</span><span class="p">(</span><span class="n">fusion</span><span class="o">=</span><span class="n">m</span><span class="o">.</span><span class="n">Fusion</span><span class="o">.</span><span class="n">RRF</span><span class="p">),</span> <span class="n">limit</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>まず <code class="docutils literal notranslate"><span class="pre">kind=summary</span></code> だけを対象に検索して関係する書類を絞り、その書類のチャンクを深掘りする、という2段検索にすると書類数が多くても精度が落ちにくいです。</p>
+</section>
+<section id="id8">
+<h3>🟨 運用のコツ<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>小さく始める：</strong> まず20〜30件で一通り流し、検索結果を見ながらチャンクの長さと要約プロンプトを調整します。全件投入はその後です。</p></li>
+<li><p><strong>各段の成果物をファイルで残す：</strong> 変換したMarkdown、要約、チャンクのJSONLを保存しておけば、モデルを変えても該当する段だけやり直せます。</p></li>
+<li><p><strong>失敗ログ：</strong> 暗号化PDFや破損ファイルは必ず混ざるので、例外で止めずにスキップしてログに残します。</p></li>
+</ul>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="02%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20Mac%20mini%20M4%E3%81%AELLM%E3%82%92%E4%BD%BF%E3%81%86.html"><span class="label">‹ 前へ</span><span class="title">📙 概要2. macOS 27のLLMを使う</span></a>
+      <a class="next" href="11%20%F0%9F%93%97%20Step%201.%20Ollama%E3%81%A8AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html"><span class="label">次へ ›</span><span class="title">📗 Step 1. OllamaとAnythingLLMの設定</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
