@@ -90,6 +90,13 @@
 <li><a class="reference internal" href="#id2">🟨 使い方の提案</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#q-cpu-128gb">🟩 Q: 処理は遅くても良いから、CPUメモリ(128GB)にオフロードして品質のよいモデルを使うと?</a><ul>
+<li><a class="reference internal" href="#moe">🟨 なぜMoEが向くのか</a></li>
+<li><a class="reference internal" href="#gb-ram-12gb-gpu">🟨 128GB RAM＋12GB GPUでのお勧め</a></li>
+<li><a class="reference internal" href="#id3">🟨 実際の動かし方</a></li>
+<li><a class="reference internal" href="#id4">🟨 注意点</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -213,6 +220,98 @@
 <li><p>書類要約では長い入力を扱うので、<strong>コンテキストを32K程度取るとKVキャッシュだけで数GB増えます。</strong> 機種選びは「モデルサイズ＋4〜8GB」で見積もってください。</p></li>
 </ul>
 <p>数値はまとめサイトの12月時点の値で、量子化の方式によって数GB変わります。導入前に <code class="docutils literal notranslate"><span class="pre">ollama</span> <span class="pre">show</span> <span class="pre">&lt;model&gt;</span></code> か各モデルカードで確認してください。</p>
+</section>
+</section>
+<section id="q-cpu-128gb">
+<h2>🟩 Q: 処理は遅くても良いから、CPUメモリ(128GB)にオフロードして品質のよいモデルを使うと?<a class="headerlink" href="#q-cpu-128gb" title="Link to this heading">¶</a></h2>
+<p>結論から言うと、128GBのメインメモリと12GBのGPUがあるなら、<strong>MoEモデル（全体は巨大でも、1トークンあたりに動くパラメータが少ないモデル）をCPUメモリ側に置く</strong>のが一番効率的です。dense（全パラメータが毎回動く）の大型モデルを同じようにCPUに置くより、ずっと速く高品質です。</p>
+<section id="moe">
+<h3>🟨 なぜMoEが向くのか<a class="headerlink" href="#moe" title="Link to this heading">¶</a></h3>
+<p>CPU側の生成速度は、ほぼ <strong>メモリ帯域 ÷ 1トークンごとに読み出す重みの量</strong> で決まります。デスクトップのDDR5デュアルチャネル（約80GB/s）を前提に概算すると、次のようになります。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>モデル</p></th>
+<th class="head"><p>1トークンで読む量（4bit）</p></th>
+<th class="head"><p>生成速度の目安</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>gpt-oss-120b（アクティブ5.1B）</p></td>
+<td><p>約3GB</p></td>
+<td><p><strong>10〜20 tok/s</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>Qwen4-35B-A3B（アクティブ3B）</p></td>
+<td><p>約2GB</p></td>
+<td><p><strong>15〜25 tok/s</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen3.8-27B（dense、Q8）</p></td>
+<td><p>約29GB</p></td>
+<td><p>2〜3 tok/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>70B級dense（Q4）</p></td>
+<td><p>約40GB</p></td>
+<td><p>1〜2 tok/s</p></td>
+</tr>
+</tbody>
+</table>
+<p>つまり、総パラメータ100B超のMoEのほうが、27Bのdenseモデルより速く動きます。</p>
+</section>
+<section id="gb-ram-12gb-gpu">
+<h3>🟨 128GB RAM＋12GB GPUでのお勧め<a class="headerlink" href="#gb-ram-12gb-gpu" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>順位</p></th>
+<th class="head"><p>モデル</p></th>
+<th class="head"><p>載り方</p></th>
+<th class="head"><p>コメント</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>◎</p></td>
+<td><p><strong><mark>gpt-oss-120b</mark></strong></p></td>
+<td><p>約65GB。エキスパート部分をRAMに、Attention部分をGPUに置く</p></td>
+<td><p><mark>品質と速度のバランスが最良</mark> で、実績も多いです。 <mark>日本語も実用レベル</mark> です。</p></td>
+</tr>
+<tr class="row-odd"><td><p>◎</p></td>
+<td><p><strong><mark>Qwen4-35B-A3B</mark></strong></p></td>
+<td><p>約37GB。余裕で載る</p></td>
+<td><p>最新世代、100万トークンの長文脈、画像入力対応。 <mark>長い書類をまるごと要約にかけたい場合</mark> に向きます。</p></td>
+</tr>
+<tr class="row-even"><td><p>○</p></td>
+<td><p>Qwen3.8-27B（Q8）／Gemma 4 31B（Q8）</p></td>
+<td><p>約30GB</p></td>
+<td><p>denseなので遅いですが、Q8なので量子化による劣化がほぼありません。夜間バッチ専用なら選択肢になります。</p></td>
+</tr>
+<tr class="row-odd"><td><p>△</p></td>
+<td><p>Qwen3.8-Flash-Next（125B、アクティブ6B）</p></td>
+<td><p>4bitで約94〜120GB</p></td>
+<td><p>128GBではOSやKVキャッシュの分が足りず、ギリギリかはみ出します。3bit量子化なら試す価値があります。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h3>🟨 実際の動かし方<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p><strong>Ollamaは層（レイヤー）単位でしかGPUとCPUに振り分けないので、MoEモデルの性能を活かしきれません。</strong> 大型モデルは <strong>llama.cpp の <code class="docutils literal notranslate"><span class="pre">llama-server</span></code></strong> で動かすのがお勧めです。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>llama-server<span class="w"> </span>-m<span class="w"> </span>gpt-oss-120b-Q4_K_M.gguf<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-ngl<span class="w"> </span><span class="m">99</span><span class="w"> </span>--n-cpu-moe<span class="w"> </span><span class="m">36</span><span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>-c<span class="w"> </span><span class="m">32768</span><span class="w"> </span>--host<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8080</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-ngl</span> <span class="pre">99</span></code>：まず全層をGPUに載せる指定をします。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span> <span class="pre">N</span></code>：そのうちN層分のエキスパート（FFN）をCPUメモリ側へ移します。Attention層とKVキャッシュはGPUに残るので、長いプロンプトの読み込み（prefill）も速くなります。VRAM使用量を見ながら、Nを溢れないぎりぎりまで減らしていきます。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">llama-server</span></code> はOpenAI互換のAPIを提供します。そのため、要約用の大型モデルは <code class="docutils literal notranslate"><span class="pre">llama-server</span></code>（ポート8080）、埋め込みの bge-m3 はOllama（ポート11434）と分けて並べて運用できます。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>🟨 注意点<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>書類要約で効いてくるのは、生成速度よりもprefill（入力の読み込み）速度です。</strong> 10K〜30Kトークンの書類を読ませると、MoE＋GPU併用でも1件あたり数十秒〜数分かかります。全件処理は夜間バッチで回す前提にしてください。</p></li>
+<li><p>帯域がボトルネックなので、<strong>メモリがデュアルチャネルで定格速度（XMP/EXPO有効）で動いているか</strong>は必ず確認してください。設定次第で速度が2倍近く変わります。</p></li>
+<li><p>4bit量子化は、Unslothの「UD」系や <code class="docutils literal notranslate"><span class="pre">Q4_K_M</span></code> 以上を選んでください。それより低いビット数にすると、日本語の品質が目に見えて落ちます。</p></li>
+</ul>
+<p>まずは <strong>gpt-oss-120b と Qwen4-35B-A3B を同じ書類で要約させて比較する</strong>のが早いです。比較用のスクリプトが必要なら作ります。</p>
 </section>
 </section>
 </section>
