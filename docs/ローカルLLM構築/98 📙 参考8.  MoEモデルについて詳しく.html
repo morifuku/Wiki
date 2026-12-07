@@ -71,7 +71,6 @@
 <li class="toctree-l2"><a class="reference internal" href="96%20%F0%9F%93%99%20%E5%8F%82%E8%80%836.%20%20%E5%BF%85%E8%A6%81GPU%E6%95%B0%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E6%96%B9.html">📙 参考6.  必要GPU数の見積もり方</a></li>
 <li class="toctree-l2"><a class="reference internal" href="97%20%F0%9F%93%99%20%E5%8F%82%E8%80%837.%20%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E7%94%A8%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E4%B8%80%E8%A6%A7%202026%E5%B9%B412%E6%9C%88%E7%89%88.html">📙 参考7.  ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
 <li class="toctree-l2 current"><a class="current reference internal" href="#">📙 参考8.  MoEモデルについて詳しく</a></li>
-<li class="toctree-l2"><a class="reference internal" href="#to-be-continued"><mark>🔴TO BE CONTINUED</mark></a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
@@ -103,9 +102,9 @@
 <li><a class="reference internal" href="#id10">🟨 エキスパートはどこにあるか</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#to-be-continued"><mark>TO BE CONTINUED</mark></a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#to-be-continued"><mark>🔴TO BE CONTINUED</mark></a></li>
 </ul>
 
 </nav>
@@ -256,7 +255,7 @@
 <section id="q2-transformer">
 <h2>🟩 Q2: transformerとは？層構成なの？エキスパートの存在するところが「層」なの？<a class="headerlink" href="#q2-transformer" title="Link to this heading">¶</a></h2>
 <p><img alt="Pasted image 20261207204920" class="zoomable" src="../_images/Pasted_image_20261207204920.png" style="width: 652px;" /></p>
-<p>質問に順番に答えます。結論から言うと、Transformerは層構成になっています。ただし、エキスパートが置かれているのは「層そのもの」ではなく、各層の中にある<mark>🟢FFN</mark>という部品です。</p>
+<p>質問に順番に答えます。結論から言うと、Transformerは層構成になっています。ただし、エキスパートが置かれているのは「層そのもの」ではなく、各層の中にある<mark>FFN</mark>という部品です。</p>
 <section id="transformer">
 <h3>🟨 Transformerとは<a class="headerlink" href="#transformer" title="Link to this heading">¶</a></h3>
 <p>2017年の論文「Attention Is All You Need」で提案された <mark>ニューラルネットワークの構造</mark> です。今のLLM（GPT、Claude、Llama、DeepSeekなど）はほぼすべてこれをベースにしています。</p>
@@ -287,12 +286,12 @@
 <li><p>層1の「エキスパート5番」と層2の「エキスパート5番」は無関係です。</p></li>
 </ul>
 <p>1トークンを処理するときは、層ごとにルーターがその層のエキスパートから数個を選びます。前回の図は、このうち1つの層の中で起きていることを拡大したものです。</p>
-<p><mark>🔴Attentionの仕組みがどうなっているのか（Q/K/Vなど）も知りたければ、次に説明します。</mark></p>
+<p><mark>Attentionの仕組みがどうなっているのか（Q/K/Vなど）も知りたければ、次に説明します。</mark></p>
 </section>
 </section>
+<section id="to-be-continued">
+<h2><mark>TO BE CONTINUED</mark><a class="headerlink" href="#to-be-continued" title="Link to this heading">¶</a></h2>
 </section>
-<section class="tex2jax_ignore mathjax_ignore" id="to-be-continued">
-<h1><mark>🔴TO BE CONTINUED</mark><a class="headerlink" href="#to-be-continued" title="Link to this heading">¶</a></h1>
 </section>
 
 
