@@ -86,8 +86,8 @@
 <li><a class="reference internal" href="#">📙 参考6.  必要GPU数の見積もり方</a><ul>
 <li><a class="reference internal" href="#q-gpu">🟩 Q: 何台のGPUが必要かを見積もるとき、トラヒック理論のアーラン式を使うのだろうか？</a><ul>
 <li><a class="reference internal" href="#id1">🟨 基本の対応関係</a></li>
-<li><a class="reference internal" href="#erlang-berlang-c">🟨 Erlang BとErlang Cのどちらを使うか</a></li>
-<li><a class="reference internal" href="#gpu1">🟨 例：1ジョブがGPUを1台占有する場合（画像生成など）</a></li>
+<li><a class="reference internal" href="#bc">🟨 アーランB式とアーランC式のどちらを使うか</a></li>
+<li><a class="reference internal" href="#gpu1c">🟨 計算例：1ジョブがGPUを1台占有する場合をアーランC式で算出</a></li>
 <li><a class="reference internal" href="#id2">🟨 電話と違う点</a></li>
 <li><a class="reference internal" href="#id3">🟨 まとめ</a></li>
 </ul>
@@ -140,17 +140,17 @@
 </tbody>
 </table>
 </section>
-<section id="erlang-berlang-c">
-<h3>🟨 Erlang BとErlang Cのどちらを使うか<a class="headerlink" href="#erlang-berlang-c" title="Link to this heading">¶</a></h3>
+<section id="bc">
+<h3>🟨 アーランB式とアーランC式のどちらを使うか<a class="headerlink" href="#bc" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p><strong>Erlang B（即時式・呼損系）</strong>：GPUが全部ふさがっていたらリクエストを断る（429を返すなど）設計なら、こちらを使います。</p></li>
-<li><p><strong>Erlang C（待時式、M/M/c）</strong>：ComfyUI※のキューのように順番待ちさせる設計なら、こちらを使います。GPUではこちらが普通で、「待つ確率」と「平均待ち時間」を指標にします。</p></li>
+<li><p><strong>アーランB式（即時式・呼損系）</strong>：GPUが全部ふさがっていたらリクエストを断る（429を返すなど）設計なら、こちらを使います。</p></li>
+<li><p><strong>アーランC式（待時式、M/M/c）</strong>：ComfyUI※のキューのように順番待ちさせる設計なら、こちらを使います。GPUではこちらが普通で、「待つ確率」と「平均待ち時間」を指標にします。</p></li>
 </ul>
 <p>※ ComfyUI: 画像生成、動画生成アプリ</p>
 </section>
-<section id="gpu1">
-<h3>🟨 例：1ジョブがGPUを1台占有する場合（画像生成など）<a class="headerlink" href="#gpu1" title="Link to this heading">¶</a></h3>
-<p>1時間に600ジョブ、平均20秒とすると、A = 600 × 20 / 3600 ≈ 3.33 Erl です。Erlang Cで計算するとこうなります。</p>
+<section id="gpu1c">
+<h3>🟨 計算例：1ジョブがGPUを1台占有する場合をアーランC式で算出<a class="headerlink" href="#gpu1c" title="Link to this heading">¶</a></h3>
+<p>1時間に600ジョブ、平均20秒とすると、A = 600 × 20 / 3600 ≈ 3.33 Erl です。アーランC式で計算するとこうなります。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>GPU台数</p></th>
@@ -194,7 +194,7 @@ W = P_W \cdot \frac{h}{c-A}
 vLLMなどは複数のリクエストを1台のGPUでまとめて処理します（continuous batching）。また、同時に処理するリクエストが増えると、1件あたりの処理時間も伸びます。このため、LLM推論は次のように二段階で見積もるのが一般的です。</p>
 <ul class="simple">
 <li><p><strong>スループット</strong>：必要な tokens/s ÷ 1GPUあたりの tokens/s で、最低限の台数を出す</p></li>
-<li><p><strong>同時処理数</strong>：KVキャッシュ（VRAM）の量で、1台が同時に抱えられるリクエスト数が決まります。これを「1台あたりの回線数」とみなし、Erlang B（断る設計）かErlang C（待たせる設計）を当てはめます</p></li>
+<li><p><strong>同時処理数</strong>：KVキャッシュ（VRAM）の量で、1台が同時に抱えられるリクエスト数が決まります。これを「1台あたりの回線数」とみなし、アーランB式（断る設計）かアーランC式（待たせる設計）を当てはめます</p></li>
 </ul>
 </li>
 <li><p><strong>VRAMという別の制約がある</strong><br />
@@ -203,7 +203,7 @@ vLLMなどは複数のリクエストを1台のGPUでまとめて処理します
 </section>
 <section id="id3">
 <h3>🟨 まとめ<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>1ジョブが1台を占有するComfyUIのような使い方なら、Erlang Cがかなりよく当てはまります。LLMのようにバッチ処理する場合は、まずスループットで台数を出し、そのうえで同時処理スロットにErlangを使う二段構えにするとよいです。</p>
+<p>1ジョブが1台を占有するComfyUIのような使い方なら、アーランC式がかなりよく当てはまります。LLMのようにバッチ処理する場合は、まずスループットで台数を出し、そのうえで同時処理スロットにアーランを使う二段構えにするとよいです。</p>
 <p>実際の到着率と処理時間を計測すれば、そのまま計算できます。C/C++で計算ツールを作ることもできます。</p>
 </section>
 </section>
