@@ -103,12 +103,14 @@
 <h1>🟪 ローカルLLM構築<a class="headerlink" href="#llm" title="Link to this heading">¶</a></h1>
 <section id="goal-ai">
 <h2>🟩 Goal: ローカル環境にあるファイルやメールの情報をローカルAIで処理する<a class="headerlink" href="#goal-ai" title="Link to this heading">¶</a></h2>
-<p><img alt="Pasted image 20261127092736" class="zoomable" src="../_images/Pasted_image_20261127092736.png" style="width: 790px;" /></p>
+<p>スタートラインとしては以下のような構成にしようと思う。やりたいのは、大量のドキュメントとメールの整理。写真の整理もしたい。<br />
+<img alt="Pasted image 20261127092736" class="zoomable" src="../_images/Pasted_image_20261127092736.png" style="width: 790px;" /><br />
+<strong>RAGをどこに置くか</strong></p>
 <ul class="simple">
 <li><p>① RAGをホストアプリに組み込む（従来型RAG）</p></li>
 <li><p>② RAGをMCPサーバーにする（エージェント型RAG）</p></li>
 </ul>
-<p>紫がLLMの側、緑が検索の側です。MCPサーバーからOllamaへ向かう横の矢印は、②の構成でMCPサーバーが検索語を埋め込みベクトルに変えるときの呼び出しです。①の構成では、ホストアプリからOllamaへ向かう「埋め込み」の矢印がこの役割を担います。</p>
+<p>紫がLLMの側、緑が検索の側。MCPサーバーからOllamaへ向かう横の矢印は、②の構成でMCPサーバーが検索語を埋め込みベクトルに変えるときの呼び出し。①の構成では、ホストアプリからOllamaへ向かう「埋め込み」の矢印がこの役割を担う。</p>
 <section id="id1">
 <h3>🟨 使用予定のオープンモデル<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
 <p>使用するGPU（RTX 3060）は12GBと小さいが、CPUのRAM（128GB）にオフロードして、以下のモデルを使用予定。<strong>MoEモデル（全体は巨大でも、1トークンあたりに動くパラメータが少ないモデル）をCPUメモリ側に置く</strong> 構成とする。</p>
