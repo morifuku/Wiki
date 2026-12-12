@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>📗 Step 3. Qdrantの設定 &#8212; Llama in Bliss</title>
+    <title>📗 Step 3. Qdrantの設定とドキュメント登録 &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
@@ -15,7 +15,7 @@
     <script src="../_static/translations.js?v=4755f45a"></script>
     <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
     <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
-    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/12%20%F0%9F%93%97%20Step%203.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html" />
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/12%20%F0%9F%93%97%20Step%203.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A%E3%81%A8%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html" />
     <link rel="icon" href="../_static/llama.ico"/>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
@@ -40,7 +40,7 @@
   <nav class="breadcrumbs" aria-label="現在位置">
     <a href="../index.html">ホーム</a>
     <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
-    <span class="sep">»</span><span class="current">📗 Step 3. Qdrantの設定</span>
+    <span class="sep">»</span><span class="current">📗 Step 3. Qdrantの設定とドキュメント登録</span>
   </nav>
 </header>
 <div class="page">
@@ -63,7 +63,7 @@
 <li class="toctree-l2"><a class="reference internal" href="03%20%F0%9F%93%99%20%E6%A6%82%E8%A6%813.%20Mac%20mini%20M4%E3%81%AELLM%E3%82%92%E4%BD%BF%E3%81%86.html">📙 概要3. macOS 27のLLMを使う</a></li>
 <li class="toctree-l2"><a class="reference internal" href="11%20%F0%9F%93%97%20Step%201.%20%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E7%B3%BBLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. オープン系LLMの設定</a></li>
 <li class="toctree-l2"><a class="reference internal" href="11%20%F0%9F%93%97%20Step%202.%20AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. AnythingLLMの設定</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 Step 3. Qdrantの設定</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 Step 3. Qdrantの設定とドキュメント登録</a></li>
 <li class="toctree-l2"><a class="reference internal" href="91%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="92%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
 <li class="toctree-l2"><a class="reference internal" href="93%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
@@ -85,13 +85,14 @@
 <nav class="pagetoc" aria-labelledby="pagetoc-label">
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
-<li><a class="reference internal" href="#">📗 Step 3. Qdrantの設定</a><ul>
+<li><a class="reference internal" href="#">📗 Step 3. Qdrantの設定とドキュメント登録</a><ul>
 <li><a class="reference internal" href="#docker-compose">🟩 docker composeでお手軽に構築</a><ul>
 <li><a class="reference internal" href="#docker-compose-yml">🟨 docker-compose.ymlを作って</a></li>
 <li><a class="reference internal" href="#bash">🟨 bashを流す</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#anythingllm">🟩 AnythingLLMに登録</a></li>
+<li><a class="reference internal" href="#qdrantdb">🟩 全ドキュメントの要約をQdrantでDB化する</a></li>
 </ul>
 </li>
 </ul>
@@ -102,8 +103,8 @@
   <main class="body" role="main">
     
   <section class="tex2jax_ignore mathjax_ignore" id="step-3-qdrant">
-<h1>📗 Step 3. Qdrantの設定<a class="headerlink" href="#step-3-qdrant" title="Link to this heading">¶</a></h1>
-<p class="page-dates">2026/11/27公開 2026/12/07更新</p>
+<h1>📗 Step 3. Qdrantの設定とドキュメント登録<a class="headerlink" href="#step-3-qdrant" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/27公開 2026/12/12更新</p>
 <section id="docker-compose">
 <h2>🟩 docker composeでお手軽に構築<a class="headerlink" href="#docker-compose" title="Link to this heading">¶</a></h2>
 <section id="docker-compose-yml">
@@ -139,6 +140,17 @@
 </section>
 <section id="anythingllm">
 <h2>🟩 AnythingLLMに登録<a class="headerlink" href="#anythingllm" title="Link to this heading">¶</a></h2>
+<p>AnythingLLMでQdrantの動作確認できるようにする。</p>
+</section>
+<section id="qdrantdb">
+<h2>🟩 全ドキュメントの要約をQdrantでDB化する<a class="headerlink" href="#qdrantdb" title="Link to this heading">¶</a></h2>
+<p>全ドキュメントについて、</p>
+<ul class="simple">
+<li><p>ドキュメントのテキスト化（パワポ資料やPDF資料）</p></li>
+<li><p>LLMに読ませて要約を出力する</p></li>
+<li><p>要約をQdrantに登録</p></li>
+</ul>
+<p>写真をテキスト化するツール <strong>Image-to-Text (I2T)</strong> あるかな。「テーブルに料理が乗っていて、人物が2人座っている」とか。</p>
 </section>
 </section>
 
