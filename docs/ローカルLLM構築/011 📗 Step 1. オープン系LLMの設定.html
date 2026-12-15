@@ -100,11 +100,11 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#id6">🟩 3. 動作確認</a></li>
-<li><a class="reference internal" href="#gpu">🟩 4. 1 チューニングしてみる（チューニングなし、GPUなし）</a></li>
-<li><a class="reference internal" href="#id7">🟩 4. 2 チューニングしてみる（チューニングなし、GPUあり）</a></li>
-<li><a class="reference internal" href="#id8">🟩  4. 3 チューニングしてみる（チューニングあり、GPUあり）</a></li>
+<li><a class="reference internal" href="#gpu">🟩 4. 1 チューニングしてみる（パラメータ変更なし、GPUなし）</a></li>
+<li><a class="reference internal" href="#id7">🟩 4. 2 チューニングしてみる（パラメータ変更なし、GPUあり）</a></li>
+<li><a class="reference internal" href="#id8">🟩  4. 3 チューニングしてみる（パラメータ変更あり、GPUあり）</a></li>
 <li><a class="reference internal" href="#id9">🟩 4.4 チューニング結果</a><ul>
-<li><a class="reference internal" href="#id10">🟨 チューニング内容</a><ul>
+<li><a class="reference internal" href="#id10">🟨 パラメータ変更内容</a><ul>
 <li><a class="reference internal" href="#n-cpu-moe">🟧 1. <code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span></code> を下げる（生成速度が上がる）</a></li>
 <li><a class="reference internal" href="#b-2048-ub-2048">🟧 2. <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">2048</span> <span class="pre">-ub</span> <span class="pre">2048</span></code> を足す（長いプロンプトの読み込みが速くなる）</a></li>
 </ul>
@@ -340,7 +340,7 @@ Ollamaではなくllama-serverを使う</p>
 <p><strong>1年6ヶ月前の情報だ。最新情報は質問しないとか、使い方に注意が必要そうだ。</strong></p>
 </section>
 <section id="gpu">
-<h2>🟩 4. 1 チューニングしてみる（チューニングなし、GPUなし）<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h2>
+<h2>🟩 4. 1 チューニングしてみる（パラメータ変更なし、GPUなし）<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>root@pc19:~# ./llama-b13056/llama-server \
   -m /root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf \
   -ngl 99 --n-cpu-moe 36 \
@@ -393,7 +393,7 @@ Ollamaではなくllama-serverを使う</p>
 </div>
 </section>
 <section id="id7">
-<h2>🟩 4. 2 チューニングしてみる（チューニングなし、GPUあり）<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<h2>🟩 4. 2 チューニングしてみる（パラメータ変更なし、GPUあり）<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>root@pc19:~# export LD_LIBRARY_PATH=$HOME/cudart-llama-b13056-bin-ubuntu-cuda-12.8-x64:$LD_LIBRARY_PATH
 root@pc19:~# ./llama-b13056/llama-server   -m /root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf   -ngl 99 --n-cpu-moe 36   --load-mode none   -c 32768 --host 0.0.0.0 --port 8080
 0.00.294.934 I srv  llama_server: initializing ...
@@ -438,7 +438,7 @@ root@pc19:~# ./llama-b13056/llama-server   -m /root/gpt-oss-120b-Q4_K_M-00001-of
 </div>
 </section>
 <section id="id8">
-<h2>🟩  4. 3 チューニングしてみる（チューニングあり、GPUあり）<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<h2>🟩  4. 3 チューニングしてみる（パラメータ変更あり、GPUあり）<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>root@pc19:~# export LD_LIBRARY_PATH=$HOME/cudart-llama-b13056-bin-ubuntu-cuda-12.8-x64:$LD_LIBRARY_PATH
 ./llama-b13056/llama-server \
   -m /root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf \
@@ -494,9 +494,9 @@ root@pc19:~# ./llama-b13056/llama-server   -m /root/gpt-oss-120b-Q4_K_M-00001-of
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>チューニングなし、GPUなし</p></th>
-<th class="head"><p>チューニングなし、GPUあり</p></th>
-<th class="head"><p>チューニングあり、GPUあり</p></th>
+<th class="head"><p>パラメータ変更なし、GPUなし</p></th>
+<th class="head"><p>パラメータ変更なし、GPUあり</p></th>
+<th class="head"><p>パラメータ変更あり、GPUあり</p></th>
 </tr>
 </thead>
 <tbody>
@@ -510,7 +510,7 @@ root@pc19:~# ./llama-b13056/llama-server   -m /root/gpt-oss-120b-Q4_K_M-00001-of
 <td><p>68 t/s</p></td>
 <td><p><strong>約100 t/s</strong></p></td>
 </tr>
-<tr class="row-even"><td><p>VRAMの使用量は今 <strong>10.1GB / 12GB</strong> です。</p></td>
+<tr class="row-even"><td><p>VRAMの使用量は今 <strong>10.1GB / 12GB</strong> です。<mark>GPUなしでも結構パフォーマンスだしているのが気になる</mark></p></td>
 <td><p></p></td>
 <td><p></p></td>
 <td><p></p></td>
@@ -518,7 +518,7 @@ root@pc19:~# ./llama-b13056/llama-server   -m /root/gpt-oss-120b-Q4_K_M-00001-of
 </tbody>
 </table>
 <section id="id10">
-<h3>🟨 チューニング内容<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<h3>🟨 パラメータ変更内容<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
 <section id="n-cpu-moe">
 <h4>🟧 1. <code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span></code> を下げる（生成速度が上がる）<a class="headerlink" href="#n-cpu-moe" title="Link to this heading">¶</a></h4>
 <p>今は36層すべてのエキスパートがCPU側にあります。エキスパートは1層あたり約1.6GBなので、空いている9GBに4〜5層分を移せます。</p>
