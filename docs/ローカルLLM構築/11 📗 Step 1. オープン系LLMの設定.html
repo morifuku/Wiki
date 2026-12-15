@@ -99,6 +99,18 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#id6">🟩 3. 動作確認</a></li>
+<li><a class="reference internal" href="#gpu">🟩 4. 1 チューニングしてみる（チューニングなし、GPUなし）</a></li>
+<li><a class="reference internal" href="#id7">🟩 4. 2 チューニングしてみる（チューニングなし、GPUあり）</a></li>
+<li><a class="reference internal" href="#id8">🟩  4. 3 チューニングしてみる（チューニングあり、GPUあり）</a></li>
+<li><a class="reference internal" href="#id9">🟩 4.4 チューニング結果</a><ul>
+<li><a class="reference internal" href="#id10">🟨 チューニング内容</a><ul>
+<li><a class="reference internal" href="#n-cpu-moe">🟧 1. <code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span></code> を下げる（生成速度が上がる）</a></li>
+<li><a class="reference internal" href="#b-2048-ub-2048">🟧 2. <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">2048</span> <span class="pre">-ub</span> <span class="pre">2048</span></code> を足す（長いプロンプトの読み込みが速くなる）</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id11">🟨 まだ詰められるところ</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -110,7 +122,7 @@
     
   <section class="tex2jax_ignore mathjax_ignore" id="step-1-llm">
 <h1>📗 Step 1. オープン系LLMの設定<a class="headerlink" href="#step-1-llm" title="Link to this heading">¶</a></h1>
-<p class="page-dates">2026/12/08公開 2026/12/12更新</p>
+<p class="page-dates">2026/12/08公開 2026/12/15更新</p>
 <section id="id1">
 <h2>🟩 1. 概要<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>非力GPUで大量のドキュメントの <strong>要約作成</strong> や <strong>ベクターDBへの登録</strong> を行わなくてはならないので、常時GPUを回す運用となる予定。流暢な日本語なくてもよいので、オープン系LLMで間に合わせる。<br />
@@ -323,6 +335,213 @@ Ollamaではなくllama-serverを使う</p>
 <p><img alt="Pasted image 20261208120246" src="../_images/Pasted_image_20261208120246.png" /><br />
 <img alt="Pasted image 20261208120157" src="../_images/Pasted_image_20261208120157.png" /></p>
 <p><strong>1年6ヶ月前の情報だ。最新情報は質問しないとか、使い方に注意が必要そうだ。</strong></p>
+</section>
+<section id="gpu">
+<h2>🟩 4. 1 チューニングしてみる（チューニングなし、GPUなし）<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>root@pc19:~# ./llama-b13056/llama-server \
+  -m /root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf \
+  -ngl 99 --n-cpu-moe 36 \
+  --load-mode none \
+  -c 32768 --host 0.0.0.0 --port 8080
+0.00.049.134 I srv  llama_server: initializing ...
+0.00.049.143 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.054.461 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.056.993 I srv    load_model: loading model '/root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf'
+0.00.594.802 W load: setting token '&lt;|channel|&gt;' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.00.595.230 W load: setting token '&lt;|message|&gt;' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.00.595.301 W load: setting token '&lt;|constrain|&gt;' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.00.597.258 W load: setting token '&lt;|start|&gt;' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.00.597.838 W load: special_eog_ids contains both '&lt;|return|&gt;' and '&lt;|call|&gt;', or '&lt;|calls|&gt;' and '&lt;|flush|&gt;' tokens, removing '&lt;|end|&gt;' token from EOG list
+1.25.878.452 I cmn          init: llama threadpool init, n_threads = 8
+1.26.356.369 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+1.26.362.620 I srv  server_run_i: model loaded
+1.26.362.781 I srv  server_on_li: listening on http://0.0.0.0:8080
+1.30.208.726 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+1.30.209.649 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+1.40.083.229 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    442, progress = 0.98, t =   9.87 s / 44.77 tokens per second
+1.40.442.033 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    448, progress = 0.99, t =  10.23 s / 43.78 tokens per second
+1.51.660.477 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =   9.04 t/s, tg_3s =   9.13 t/s
+1.54.753.851 I slot print_timing: id  0 | task 0 | n_gen =    128, tg =   9.04 t/s, tg_3s =   9.05 t/s
+1.57.105.302 I slot print_timing: id  0 | task 0 | prompt eval time =   10499.66 ms /   452 tokens (   23.23 ms per token,    43.05 tokens per second)
+1.57.105.305 I slot print_timing: id  0 | task 0 |        eval time =   16395.96 ms /   149 tokens (  110.78 ms per token,     9.03 tokens per second)
+1.57.105.306 I slot print_timing: id  0 | task 0 |       total time =   26895.62 ms /   601 tokens
+1.57.105.309 I slot print_timing: id  0 | task 0 |    graphs reused =        147
+1.57.105.310 I slot print_timing: id  0 | task 0 |   graph reallocs =          0    /     0        (same size) / (changed size)
+1.57.105.375 I slot      release: id  0 | task 0 | stop processing: n_tokens = 600, truncated = 0
+2.06.263.231 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.831 (&gt; 0.100 thold), f_keep = 0.755
+2.06.264.162 I slot launch_slot_: id  0 | task 152 | processing task, is_child = 0
+2.19.902.925 I slot print_timing: id  0 | task 152 | n_gen =    100, tg =   9.03 t/s, tg_3s =   9.12 t/s
+2.22.917.463 I slot print_timing: id  0 | task 152 | n_gen =    127, tg =   9.01 t/s, tg_3s =   8.96 t/s
+2.25.942.976 I slot print_timing: id  0 | task 152 | n_gen =    154, tg =   9.00 t/s, tg_3s =   8.92 t/s
+2.28.964.224 I slot print_timing: id  0 | task 152 | n_gen =    181, tg =   8.99 t/s, tg_3s =   8.94 t/s
+2.32.018.006 I slot print_timing: id  0 | task 152 | n_gen =    208, tg =   8.97 t/s, tg_3s =   8.84 t/s
+2.35.071.991 I slot print_timing: id  0 | task 152 | n_gen =    235, tg =   8.95 t/s, tg_3s =   8.84 t/s
+2.38.115.373 I slot print_timing: id  0 | task 152 | n_gen =    262, tg =   8.94 t/s, tg_3s =   8.87 t/s
+2.41.172.147 I slot print_timing: id  0 | task 152 | n_gen =    289, tg =   8.93 t/s, tg_3s =   8.83 t/s
+2.44.231.475 I slot print_timing: id  0 | task 152 | n_gen =    316, tg =   8.92 t/s, tg_3s =   8.83 t/s
+2.47.301.429 I slot print_timing: id  0 | task 152 | n_gen =    343, tg =   8.91 t/s, tg_3s =   8.79 t/s
+2.47.768.151 I slot print_timing: id  0 | task 152 | prompt eval time =    2672.16 ms /    92 tokens (   29.05 ms per token,    34.43 tokens per second)
+2.47.768.154 I slot print_timing: id  0 | task 152 |        eval time =   38831.81 ms /   347 tokens (  112.23 ms per token,     8.91 tokens per second)
+2.47.768.155 I slot print_timing: id  0 | task 152 |       total time =   41503.97 ms /   439 tokens
+2.47.768.156 I slot print_timing: id  0 | task 152 |    graphs reused =        491
+2.47.768.156 I slot print_timing: id  0 | task 152 |   graph reallocs =          0    /     0        (same size) / (changed size)
+2.47.768.210 I slot      release: id  0 | task 152 | stop processing: n_tokens = 891, truncated = 0
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h2>🟩 4. 2 チューニングしてみる（チューニングなし、GPUあり）<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>root@pc19:~# export LD_LIBRARY_PATH=$HOME/cudart-llama-b13056-bin-ubuntu-cuda-12.8-x64:$LD_LIBRARY_PATH
+root@pc19:~# ./llama-b13056/llama-server   -m /root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf   -ngl 99 --n-cpu-moe 36   --load-mode none   -c 32768 --host 0.0.0.0 --port 8080
+0.00.294.934 I srv  llama_server: initializing ...
+0.00.294.944 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.296.183 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.298.064 I srv    load_model: loading model '/root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf'
+0.00.927.786 W load: setting token '&lt;|channel|&gt;' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.00.928.117 W load: setting token '&lt;|message|&gt;' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.00.928.186 W load: setting token '&lt;|constrain|&gt;' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.00.930.324 W load: setting token '&lt;|start|&gt;' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.00.930.908 W load: special_eog_ids contains both '&lt;|return|&gt;' and '&lt;|call|&gt;', or '&lt;|calls|&gt;' and '&lt;|flush|&gt;' tokens, removing '&lt;|end|&gt;' token from EOG list
+0.19.691.911 I cmn          init: llama threadpool init, n_threads = 8
+0.20.021.762 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.20.025.351 I srv  server_run_i: model loaded
+0.20.025.584 I srv  server_on_li: listening on http://0.0.0.0:8080
+0.36.217.478 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.36.218.388 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.39.445.730 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    156, progress = 0.23, t =   3.23 s / 48.34 tokens per second
+0.42.600.021 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    442, progress = 0.66, t =   6.38 s / 69.26 tokens per second
+0.45.575.183 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    662, progress = 0.99, t =   9.36 s / 70.75 tokens per second
+0.45.840.915 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    668, progress = 0.99, t =   9.62 s / 69.42 tokens per second
+0.52.905.735 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  14.44 t/s, tg_3s =  14.59 t/s
+0.55.286.451 I slot print_timing: id  0 | task 0 | prompt eval time =    9832.62 ms /   672 tokens (   14.63 ms per token,    68.34 tokens per second)
+0.55.286.454 I slot print_timing: id  0 | task 0 |        eval time =    9235.41 ms /   134 tokens (   69.44 ms per token,    14.40 tokens per second)
+0.55.286.454 I slot print_timing: id  0 | task 0 |       total time =   19068.03 ms /   806 tokens
+0.55.286.458 I slot print_timing: id  0 | task 0 |    graphs reused =        132
+0.55.286.458 I slot print_timing: id  0 | task 0 |   graph reallocs =          4    /     0        (same size) / (changed size)
+0.55.286.516 I slot      release: id  0 | task 0 | stop processing: n_tokens = 805, truncated = 0
+1.04.370.768 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.871 (&gt; 0.100 thold), f_keep = 0.836
+1.04.371.709 I slot launch_slot_: id  0 | task 139 | processing task, is_child = 0
+1.14.324.674 I slot print_timing: id  0 | task 139 | n_gen =    100, tg =  13.72 t/s, tg_3s =  13.86 t/s
+1.17.338.328 I slot print_timing: id  0 | task 139 | n_gen =    141, tg =  13.69 t/s, tg_3s =  13.60 t/s
+1.20.346.831 I slot print_timing: id  0 | task 139 | n_gen =    181, tg =  13.60 t/s, tg_3s =  13.30 t/s
+1.21.177.226 I slot print_timing: id  0 | task 139 | prompt eval time =    2737.26 ms /   100 tokens (   27.37 ms per token,    36.53 tokens per second)
+1.21.177.230 I slot print_timing: id  0 | task 139 |        eval time =   14068.23 ms /   189 tokens (   74.83 ms per token,    13.36 tokens per second)
+1.21.177.231 I slot print_timing: id  0 | task 139 |       total time =   16805.49 ms /   289 tokens
+1.21.177.232 I slot print_timing: id  0 | task 139 |    graphs reused =        319
+1.21.177.233 I slot print_timing: id  0 | task 139 |   graph reallocs =          4    /     0        (same size) / (changed size)
+1.21.177.312 I slot      release: id  0 | task 139 | stop processing: n_tokens = 961, truncated = 0
+^C4.03.601.388 I srv    operator(): operator(): cleaning up before exit...
+</pre></div>
+</div>
+</section>
+<section id="id8">
+<h2>🟩  4. 3 チューニングしてみる（チューニングあり、GPUあり）<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>root@pc19:~# export LD_LIBRARY_PATH=$HOME/cudart-llama-b13056-bin-ubuntu-cuda-12.8-x64:$LD_LIBRARY_PATH
+./llama-b13056/llama-server \
+  -m /root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf \
+  -ngl 99 --n-cpu-moe 32 \
+  -b 2048 -ub 2048 \
+  --load-mode none \
+  -c 32768 --host 0.0.0.0 --port 8080
+0.00.060.215 I srv  llama_server: initializing ...
+0.00.060.224 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)
+0.00.061.496 W srv  server_setup: security: no API key is set and CORS allows all origins (see https://github.com/ggml-org/llama.cpp/pull/25655)
+0.00.063.454 I srv    load_model: loading model '/root/gpt-oss-120b-Q4_K_M-00001-of-00002.gguf'
+0.00.655.951 W load: setting token '&lt;|channel|&gt;' (200005) attribute to USER_DEFINED (16), old attributes: 8
+0.00.656.315 W load: setting token '&lt;|message|&gt;' (200008) attribute to USER_DEFINED (16), old attributes: 8
+0.00.656.416 W load: setting token '&lt;|constrain|&gt;' (200003) attribute to USER_DEFINED (16), old attributes: 8
+0.00.658.523 W load: setting token '&lt;|start|&gt;' (200006) attribute to USER_DEFINED (16), old attributes: 8
+0.00.659.158 W load: special_eog_ids contains both '&lt;|return|&gt;' and '&lt;|call|&gt;', or '&lt;|calls|&gt;' and '&lt;|flush|&gt;' tokens, removing '&lt;|end|&gt;' token from EOG list
+0.18.252.269 I cmn          init: llama threadpool init, n_threads = 8
+0.18.509.601 I srv    load_model: initializing, n_slots = 4, n_ctx_slot = 32768, kv_unified = 'true'
+0.18.512.586 I srv  server_run_i: model loaded
+0.18.512.841 I srv  server_on_li: listening on http://0.0.0.0:8080
+0.43.782.110 I slot       select: id  0 | task -1 | selected slot by LRU, n_tokens = 0, t_last = -1
+0.43.783.035 I slot launch_slot_: id  0 | task 0 | processing task, is_child = 0
+0.47.370.941 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    442, progress = 0.50, t =   3.59 s / 123.19 tokens per second
+0.49.314.619 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    530, progress = 0.60, t =   5.53 s / 95.81 tokens per second
+0.52.355.502 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    875, progress = 0.99, t =   8.57 s / 102.07 tokens per second
+0.52.613.378 I slot print_timing: id  0 | task 0 | prompt processing, n_tokens =    881, progress = 1.00, t =   8.83 s / 99.77 tokens per second
+0.59.078.209 I slot print_timing: id  0 | task 0 | n_gen =    100, tg =  15.76 t/s, tg_3s =  15.92 t/s
+0.59.971.547 I slot print_timing: id  0 | task 0 | prompt eval time =    9012.75 ms /   885 tokens (   10.18 ms per token,    98.19 tokens per second)
+0.59.971.550 I slot print_timing: id  0 | task 0 |        eval time =    7175.73 ms /   114 tokens (   63.50 ms per token,    15.75 tokens per second)
+0.59.971.550 I slot print_timing: id  0 | task 0 |       total time =   16188.49 ms /   999 tokens
+0.59.971.554 I slot print_timing: id  0 | task 0 |    graphs reused =        113
+0.59.971.554 I slot print_timing: id  0 | task 0 |   graph reallocs =          3    /     0        (same size) / (changed size)
+0.59.971.616 I slot      release: id  0 | task 0 | stop processing: n_tokens = 998, truncated = 0
+1.13.526.718 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.906 (&gt; 0.100 thold), f_keep = 0.888
+1.13.527.598 I slot launch_slot_: id  0 | task 119 | processing task, is_child = 0
+1.22.276.452 I slot print_timing: id  0 | task 119 | n_gen =    100, tg =  15.68 t/s, tg_3s =  15.84 t/s
+1.25.339.658 I slot print_timing: id  0 | task 119 | n_gen =    148, tg =  15.68 t/s, tg_3s =  15.67 t/s
+1.28.346.065 I slot print_timing: id  0 | task 119 | n_gen =    195, tg =  15.67 t/s, tg_3s =  15.63 t/s
+1.31.396.590 I slot print_timing: id  0 | task 119 | n_gen =    242, tg =  15.62 t/s, tg_3s =  15.41 t/s
+1.34.415.012 I slot print_timing: id  0 | task 119 | n_gen =    288, tg =  15.55 t/s, tg_3s =  15.24 t/s
+1.37.436.308 I slot print_timing: id  0 | task 119 | n_gen =    334, tg =  15.51 t/s, tg_3s =  15.23 t/s
+1.38.949.162 I slot print_timing: id  0 | task 119 | prompt eval time =    2436.62 ms /    92 tokens (   26.48 ms per token,    37.76 tokens per second)
+1.38.949.165 I slot print_timing: id  0 | task 119 |        eval time =   22984.92 ms /   357 tokens (   64.56 ms per token,    15.49 tokens per second)
+1.38.949.166 I slot print_timing: id  0 | task 119 |       total time =   25421.54 ms /   449 tokens
+1.38.949.167 I slot print_timing: id  0 | task 119 |    graphs reused =        466
+1.38.949.168 I slot print_timing: id  0 | task 119 |   graph reallocs =          5    /     0        (same size) / (changed size)
+1.38.949.229 I slot      release: id  0 | task 119 | stop processing: n_tokens = 1334, truncated = 0
+</pre></div>
+</div>
+</section>
+<section id="id9">
+<h2>🟩 4.4 チューニング結果<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>チューニングなし、GPUなし</p></th>
+<th class="head"><p>チューニングなし、GPUあり</p></th>
+<th class="head"><p>チューニングあり、GPUあり</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>生成</p></td>
+<td><p>9.0 t/s</p></td>
+<td><p>14.4 t/s</p></td>
+<td><p><strong>15.6 t/s</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>prefill</p></td>
+<td><p>43 t/s</p></td>
+<td><p>68 t/s</p></td>
+<td><p><strong>約100 t/s</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>VRAMの使用量は今 <strong>10.1GB / 12GB</strong> です。</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id10">
+<h3>🟨 チューニング内容<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<section id="n-cpu-moe">
+<h4>🟧 1. <code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span></code> を下げる（生成速度が上がる）<a class="headerlink" href="#n-cpu-moe" title="Link to this heading">¶</a></h4>
+<p>今は36層すべてのエキスパートがCPU側にあります。エキスパートは1層あたり約1.6GBなので、空いている9GBに4〜5層分を移せます。</p>
+<ul class="simple">
+<li><p>まずは <code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span> <span class="pre">32</span></code> で試します（約 +6.5GB で、合計は10GB前後になる見込み）。</p></li>
+<li><p>余裕があれば 31 にします。起動時にOOMになるか、<code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> で11.5GBを超えたら1つ戻してください。</p></li>
+</ul>
+<p>CPUが受け持つ量が1割ほど減るので、生成は 14 → 15〜16 t/s くらいになる見込みです。劇的には変わりません。</p>
+</section>
+<section id="b-2048-ub-2048">
+<h4>🟧 2. <code class="docutils literal notranslate"><span class="pre">-b</span> <span class="pre">2048</span> <span class="pre">-ub</span> <span class="pre">2048</span></code> を足す（長いプロンプトの読み込みが速くなる）<a class="headerlink" href="#b-2048-ub-2048" title="Link to this heading">¶</a></h4>
+<p>prefill が 68 t/s と遅いのは、CPU側にあるエキスパートの重みを、512トークンを処理するたびにPCIe経由でGPUへ送り直しているためです。一度に処理するトークン数（ubatch）を増やせば、送る回数が減ります。</p>
+<ul class="simple">
+<li><p>効果が出るのは、数千トークンの文書を要約するような長いプロンプトのときです。今回の600トークン程度ではほとんど変わりません。</p></li>
+<li><p>ubatchを増やすとGPU側の計算用バッファも1〜2GB増えます。そのため、1と組み合わせるときは <code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span> <span class="pre">32</span></code> くらいで止めておくのが無難です。</p></li>
+</ul>
+</section>
+</section>
+<section id="id11">
+<h3>🟨 まだ詰められるところ<a class="headerlink" href="#id11" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">--n-cpu-moe</span> <span class="pre">31</span></code></strong>：空きは約2.1GBで、1層分（約1.6GB）ならぎりぎり入ります。入っても伸びは +3% 程度（約16 t/s）なので、ここで止めても十分です。試してOOMになったり不安定になったりしたら、32に戻してください。</p></li>
+<li><p><strong>これ以上の大きな改善は見込めません</strong>：残りのエキスパート32層分（約50GB）はCPU側で処理するため、生成速度はメモリ帯域で頭打ちになります。i9-9900 はデュアルチャネルDDR4です。</p></li>
+<li><p>prefill の 100 t/s は、プロンプトが数千トークンになるとさらに上がります。2回目のリクエストで 37 t/s になっているのは、新しく読んだのが92トークンだけだったためで、問題ではありません。</p></li>
+</ul>
+</section>
 </section>
 </section>
 
