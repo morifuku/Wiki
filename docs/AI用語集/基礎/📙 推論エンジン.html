@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 推論エンジン &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/AI%E7%94%A8%E8%AA%9E%E9%9B%86/%E5%9F%BA%E7%A4%8E/%F0%9F%93%99%20%E6%8E%A8%E8%AB%96%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%B3.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="🟦 画像生成" href="../%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90/index.html" />
+    <link rel="prev" title="📙 Attension" href="%F0%9F%93%99%20Attension.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="index.html">🟦 基礎</a>
+    <span class="sep">»</span><span class="current">📙 推論エンジン</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 AI用語集 (5)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 基礎 (2)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Attension.html">📙 Attension</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 推論エンジン</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90/index.html">🟦 画像生成 (3)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 推論エンジン</a><ul>
+<li><a class="reference internal" href="#id2">🟩 推論エンジン</a><ul>
+<li><a class="reference internal" href="#vllm">🟨 vLLM：大人数を同時にさばくサーバー用エンジン</a></li>
+<li><a class="reference internal" href="#onnx">🟨 ONNX：モデルの共通フォーマットとそのランタイム</a></li>
+<li><a class="reference internal" href="#id3">🟨 主な推論エンジンの比較</a></li>
+<li><a class="reference internal" href="#id4">🟨 選び方</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#gpu">🟩 マルチGPUのサポート</a><ul>
+<li><a class="reference internal" href="#id5">🟨 先に用語の整理</a></li>
+<li><a class="reference internal" href="#id6">🟨 4つのエンジンの対応状況</a><ul>
+<li><a class="reference internal" href="#id7">🟧 vLLM：いちばん手軽で全部そろっている</a></li>
+<li><a class="reference internal" href="#tensorrt-llm-sglang">🟧 TensorRT-LLM / SGLang：大規模構成での最高性能</a></li>
+<li><a class="reference internal" href="#llama-cpp">🟧 llama.cpp：最近テンソル並列が入った</a></li>
+<li><a class="reference internal" href="#onnx-runtime-genai-1gpu">🟧 ONNX Runtime GenAI：基本は1GPU</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">🟨 構成別の選び方</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 推論エンジン<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/15公開 2026/12/15更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/15</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="id2">
+<h2>🟩 推論エンジン<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>vLLMとONNX（ONNX Runtime）は、どちらも「推論エンジン」と呼ばれますが、目指しているものが違います。</p>
+<ul class="simple">
+<li><p><strong>vLLM</strong>：GPUサーバーで大勢のリクエストを同時にさばく、スループット最優先のサーバー用エンジン。</p></li>
+<li><p><strong>ONNX Runtime</strong>：どのハードでも同じモデルを動かせることを優先した、組み込み・端末向けの実行ランタイム。</p></li>
+</ul>
+<section id="vllm">
+<h3>🟨 vLLM：大人数を同時にさばくサーバー用エンジン<a class="headerlink" href="#vllm" title="Link to this heading">¶</a></h3>
+<p>NVIDIAの説明では、<mark>vLLMは大規模言語モデル用の高性能な配信エンジン</mark>で、最先端のスループットを出すことを狙っています。OSSですが開発はとても活発で、2026年7月のv0.26では1回のリリースに411コミット、212人の貢献者が参加しています。</p>
+<p><strong>速さの理由（OSの考え方とよく似ています）</strong></p>
+<ul class="simple">
+<li><p><strong>PagedAttention</strong>：生成中の「KVキャッシュ」（過去のトークンの中間結果）を、固定サイズのブロックに分けてページ単位で管理します。OSの仮想メモリと同じ発想です。昔の実装はリクエストごとに連続した領域を最大長ぶん確保していたので、断片化や無駄が大きく、それを解消しました。</p></li>
+<li><p><strong>Continuous batching</strong>：リクエストをまとめて処理するとき、1件が終わるたびに空いた枠へ次のリクエストを差し込みます。バッチ全体が終わるのを待たないので、GPUが遊ぶ時間が減ります。</p></li>
+<li><p><strong>Prefix caching</strong>：同じシステムプロンプトやRAGの共通部分のKVキャッシュを使い回します。</p></li>
+<li><p><strong>その他</strong>：テンソル並列やパイプライン並列（複数GPUへの分割）、量子化（FP8、INT4、AWQ、GPTQなど）、投機的デコーディングにも対応しています。</p></li>
+</ul>
+<p><strong>使い方</strong></p>
+<p>OpenAI互換のAPIサーバーがそのまま立ち上がるので、既存のクライアントは接続先のURLを変えるだけで使えます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>vllm<span class="w"> </span>serve<span class="w"> </span>Qwen/Qwen3-32B<span class="w"> </span>--tensor-parallel-size<span class="w"> </span><span class="m">2</span>
+<span class="c1"># → http://host:8000/v1/chat/completions</span>
+</pre></div>
+</div>
+<p><strong>向き・不向き</strong></p>
+<ul class="simple">
+<li><p><mark>中身はPythonとCUDAカーネルで、Linux＋NVIDIA GPUが主戦場</mark>です（AMDのROCm、TPU、CPU版もあります）。v0.26の時点でPython 3.12とglibc 2.35以上、つまりUbuntu 22.04以降が必要です。</p></li>
+<li><p>アプリに組み込むライブラリではなく、独立した推論サーバーとして使うものです。</p></li>
+</ul>
+</section>
+<section id="onnx">
+<h3>🟨 ONNX：モデルの共通フォーマットとそのランタイム<a class="headerlink" href="#onnx" title="Link to this heading">¶</a></h3>
+<p>ONNXという言葉には、3つの層が混ざっています。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>層</p></th>
+<th class="head"><p>中身</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>ONNX（フォーマット）</strong></p></td>
+<td><p>計算グラフをprotobufで記述したモデルの交換形式。PyTorchなどから書き出して使う</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ONNX Runtime（ORT）</strong></p></td>
+<td><p>ONNXモデルを実行するC++製のランタイム。C/C++、C#、Pythonなどから呼べる</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ONNX Runtime GenAI</strong></p></td>
+<td><p>ORTの上で、LLMの「1トークンずつ生成するループ」を引き受けるライブラリ</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Execution Provider（EP）でハードを切り替える</strong></p>
+<p>ORTは、同じAPIのまま裏側のハードを差し替えられるのが最大の特徴です。</p>
+<ul class="simple">
+<li><p>NVIDIA：CUDA、TensorRT、TensorRT-RTX</p></li>
+<li><p>AMD：MIGraphX、VitisAI</p></li>
+<li><p>Intel：OpenVINO</p></li>
+<li><p>Qualcomm：QNN（Snapdragon搭載PCのNPUなど）</p></li>
+<li><p>Windows全般：DirectML（現在はレガシー扱い）</p></li>
+</ul>
+<p><strong>ONNX Runtime GenAIの役割</strong></p>
+<ul class="simple">
+<li><p>READMEによると、前後処理、ORTでの推論、logitsの処理、探索とサンプリング、KVキャッシュの管理、ツール呼び出し用の文法指定まで、生成のループ全体を担当します。</p></li>
+<li><p>前々回からお話ししているFoundry Localも、このONNX Runtime GenAIの上で動いています。Windows MLやVS CodeのAI Toolkitも同様です。</p></li>
+</ul>
+<p><strong>注意点</strong></p>
+<ul class="simple">
+<li><p><strong>EPごとに作り直しが要る</strong>：GenAI用のモデルは書き出したときのEPに結びつくのが普通で、CUDA用に作ったモデルをDirectMLでそのまま動かすことは基本的にできません。「どこでも動く」はフォーマットの話で、最適化済みのモデルファイルはEPごとに用意する必要があります。</p></li>
+<li><p><strong>まだ若い</strong>：Windows ML向けのGenAIライブラリは0.xのプレビュー版で、今後変わる可能性があります。</p></li>
+<li><p><strong>得意分野が違う</strong>：大人数の同時処理（continuous batchingなど）はvLLMほど得意ではありません。得意なのは1台の端末で1人が使う推論です。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>🟨 主な推論エンジンの比較<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>vLLM</p></th>
+<th class="head"><p>ONNX Runtime GenAI</p></th>
+<th class="head"><p>llama.cpp</p></th>
+<th class="head"><p>TensorRT-LLM / SGLang</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>主な用途</p></td>
+<td><p>GPUサーバーで多数のユーザー</p></td>
+<td><p>アプリへの組み込み、端末、NPU</p></td>
+<td><p>CPU、Mac、手軽なローカル実行</p></td>
+<td><p>NVIDIAでの最大性能、高度な配信</p></td>
+</tr>
+<tr class="row-odd"><td><p>実装と組み込み方</p></td>
+<td><p>Python＋CUDA、独立サーバー</p></td>
+<td><p>C++製、C/C++ APIでライブラリとして組み込み</p></td>
+<td><p>C/C++、単体またはライブラリ</p></td>
+<td><p>C++/Python、サーバー</p></td>
+</tr>
+<tr class="row-even"><td><p>モデル形式</p></td>
+<td><p>Hugging Faceの形式そのまま</p></td>
+<td><p>ONNX（変換が必要）</p></td>
+<td><p>GGUF</p></td>
+<td><p>専用エンジンへビルド（TRT-LLM）</p></td>
+</tr>
+<tr class="row-odd"><td><p>同時に多数をさばく力</p></td>
+<td><p>◎</p></td>
+<td><p>△</p></td>
+<td><p>○</p></td>
+<td><p>◎</p></td>
+</tr>
+<tr class="row-even"><td><p>対応ハードの幅</p></td>
+<td><p>○</p></td>
+<td><p>◎</p></td>
+<td><p>◎</p></td>
+<td><p>△（NVIDIA中心）</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>🟨 選び方<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>社内LLMサーバーを立てて、RAGやチャットを多人数で使う</strong>（Ubuntu＋NVIDIA GPU）→ vLLMを選ぶのが標準的です。前回お話しした「標準技術で組めば基盤を乗り換えやすい」という観点でも、OpenAI互換のAPIなので安全です。</p></li>
+<li><p><strong>C/C++のアプリやWindowsの装置用PCに推論を組み込む</strong>、あるいはNPUやIntel、AMDのGPUで動かす → ONNX Runtimeが向いています。C APIがきちんとしているので、FA系のネイティブアプリに組み込むのはこちらのほうが自然です。</p></li>
+<li><p><strong>まず手元で手軽に試す</strong> → llama.cpp（またはそれを使っているOllama）が一番楽です。</p></li>
+</ul>
+</section>
+</section>
+<section id="gpu">
+<h2>🟩 マルチGPUのサポート<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h2>
+<p>4つのうち、本格的なマルチGPU対応をしているのは3つです。<mark>vLLM、TensorRT-LLM/SGLang、llama.cppは対応</mark>していますが、ONNX Runtime GenAIは基本的に「1プロセスで1GPU」です。</p>
+<section id="id5">
+<h3>🟨 先に用語の整理<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方式</p></th>
+<th class="head"><p>分け方</p></th>
+<th class="head"><p>特徴</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>TP（テンソル並列）</strong></p></td>
+<td><p>各層の重み行列を複数のGPUで分担</p></td>
+<td><p>1トークンあたりの遅延が下がる。毎層でGPU間通信があるので、NVLinkのような速い接続が欲しい</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>PP（パイプライン並列）</strong></p></td>
+<td><p>層を前半・後半などに区切って別々のGPUへ</p></td>
+<td><p>通信が少なく、PCIe接続でも動く。ただし1つのリクエストを速くする効果は小さい</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>DP（データ並列）</strong></p></td>
+<td><p>モデルを丸ごと複数コピーする</p></td>
+<td><p>同時に処理できる数が増える。各GPUにモデル全体が載る必要がある</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>EP（エキスパート並列）</strong></p></td>
+<td><p>MoEモデルのエキスパートをGPUごとに分配</p></td>
+<td><p>DeepSeekやQwen-MoEのような大型MoEモデル向け</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id6">
+<h3>🟨 4つのエンジンの対応状況<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>TP</p></th>
+<th class="head"><p>PP</p></th>
+<th class="head"><p>DP</p></th>
+<th class="head"><p>EP</p></th>
+<th class="head"><p>複数ノード</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>vLLM</strong></p></td>
+<td><p>◎</p></td>
+<td><p>◎</p></td>
+<td><p>◎</p></td>
+<td><p>◎</p></td>
+<td><p>◎（Rayまたは標準機能）</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>TensorRT-LLM</strong></p></td>
+<td><p>◎</p></td>
+<td><p>◎</p></td>
+<td><p>◎</p></td>
+<td><p>◎（Wide-EPあり）</p></td>
+<td><p>◎（MPI）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>SGLang</strong></p></td>
+<td><p>◎</p></td>
+<td><p>○</p></td>
+<td><p>◎</p></td>
+<td><p>◎</p></td>
+<td><p>◎</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>llama.cpp</strong></p></td>
+<td><p>○（新しい<code class="docutils literal notranslate"><span class="pre">tensor</span></code>モード）</p></td>
+<td><p>◎（<code class="docutils literal notranslate"><span class="pre">layer</span></code>が標準）</p></td>
+<td><p>プロセスを複数起動して対応</p></td>
+<td><p>—</p></td>
+<td><p>△（RPCで可能）</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>ONNX Runtime GenAI</strong></p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+<td><p>プロセスを複数起動して対応</p></td>
+<td><p>✕</p></td>
+<td><p>✕</p></td>
+</tr>
+</tbody>
+</table>
+<section id="id7">
+<h4>🟧 vLLM：いちばん手軽で全部そろっている<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>単一ノードの場合：ドキュメントでは、1枚のGPUには載らないが1台のマシンには収まるモデルならテンソル並列を使い、4枚のマシンなら<code class="docutils literal notranslate"><span class="pre">tensor_parallel_size=4</span></code>にするよう案内しています。</p></li>
+<li><p>複数ノードの場合：基本はTPのサイズを1ノードあたりのGPU枚数に、PPのサイズをノード数に合わせる設定です。たとえば8枚のノード2台ならTP=8、PP=2になります。</p></li>
+<li><p>NVLinkがない場合：L40SのようにNVLinkを持たないGPUでは、TPよりPPのほうがスループットが出て通信の負担も小さいとされています。</p></li>
+<li><p>GPUの枚数が中途半端な場合：GPU数でモデルをきれいに割り切れなくても、層単位で分けるPPなら不均等な分割ができるようになっています。</p></li>
+<li><p>MoEモデルの場合：アテンション部分はデータ並列、MoE層はエキスパート並列またはテンソル並列、という組み合わせで大規模に展開できます。</p></li>
+<li><p>複数ノードで動かす仕組み：初期のバージョンでは複数ノードにRayが必須でした。最近のバージョンでは<code class="docutils literal notranslate"><span class="pre">--nnodes</span></code>や<code class="docutils literal notranslate"><span class="pre">--node-rank</span></code>といったオプションで、標準機能だけでもノードを束ねられます。</p></li>
+</ul>
+</section>
+<section id="tensorrt-llm-sglang">
+<h4>🟧 TensorRT-LLM / SGLang：大規模構成での最高性能<a class="headerlink" href="#tensorrt-llm-sglang" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p><strong>TensorRT-LLM</strong>：TPとPPに加えて、データ並列、エキスパート並列、コンテキスト並列、負荷分散付きの大規模エキスパート並列（Wide-EP）まで備えています。ただしTPを使うには、NVLinkやNVSwitchのような速い接続でつながった同一ノード内のGPUが必要です。複数GPU間の通信には標準でMPIを使います。</p></li>
+<li><p><strong>SGLang</strong>：プレフィル（入力の処理）とデコード（出力の生成）を別々のサーバーに分ける「PD分離」と、大規模なエキスパート並列に対応しています。H100を96枚使ってDeepSeekを動かした事例も公開されています。</p></li>
+<li><p>どちらもデータセンターでの大規模な配信向けで、数枚のGPUの構成では機能を持て余します。</p></li>
+</ul>
+</section>
+<section id="llama-cpp">
+<h4>🟧 llama.cpp：最近テンソル並列が入った<a class="headerlink" href="#llama-cpp" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>公式の<code class="docutils literal notranslate"><span class="pre">docs/multi-gpu.md</span></code>によると、<code class="docutils literal notranslate"><span class="pre">--split-mode</span></code>の選択肢は<code class="docutils literal notranslate"><span class="pre">none</span></code>、<code class="docutils literal notranslate"><span class="pre">layer</span></code>、<code class="docutils literal notranslate"><span class="pre">tensor</span></code>の3つです。</p>
+<ul>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">layer</span></code>（既定値）</strong>：いわゆるPPで、層ごとにGPUへ割り振ります。GPU間のデータ転送は最小限で済むが、性能を伸ばすには多くのトークンが必要という性質です。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">tensor</span></code></strong>：新しいTP実装で、各層を複数GPUで分担し、層ごとに何度もGPU間で集計をします。ただしすべてのモデル構造に実装されているわけではない点に注意が必要です。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">row</span></code></strong>：昔のTP実装で、非推奨扱いになっており、<code class="docutils literal notranslate"><span class="pre">tensor</span></code>が使える場面ではそちらが上回るとされています。</p></li>
+</ul>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--tensor-split</span> <span class="pre">3,1</span></code>のように比率を指定すると、VRAMの容量が違うGPUを混在させられます。家庭用やワークステーションの寄せ集め構成に強いのはこのためです。</p></li>
+<li><p>ドキュメントでは、性能が期待できるのはCUDAバックエンドで複数のNVIDIA GPUを使う場合で、それ以外は保証しないと書かれています。</p></li>
+</ul>
+</section>
+<section id="onnx-runtime-genai-1gpu">
+<h4>🟧 ONNX Runtime GenAI：基本は1GPU<a class="headerlink" href="#onnx-runtime-genai-1gpu" title="Link to this heading">¶</a></h4>
+<ul class="simple">
+<li><p>私が見た範囲の公式ドキュメントやサンプルでは、GPUの指定は<code class="docutils literal notranslate"><span class="pre">device_id</span></code>で1枚を選ぶ方式だけです。1つのモデルを複数GPUに分割する仕組みは案内されていません。</p></li>
+<li><p>複数GPUを使うには、GPUごとに別のプロセスを立てて、前段で負荷分散するのが現実的です。つまり手作りのDPです。</p></li>
+<li><p>前回お話ししたとおり、ORT GenAIの設計目標は「端末で1人が使う推論」なので、ここが一番の弱点です。</p></li>
+</ul>
+</section>
+</section>
+<section id="id8">
+<h3>🟨 構成別の選び方<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>NVLinkでつながったサーバー用GPU（H100、H200、B200など）を複数枚</strong> → vLLMでTPを使います。超大規模ならTensorRT-LLMかSGLangです。</p></li>
+<li><p><strong>PCIe接続のGPUを複数枚（RTX 4090/5090、L40S、RTX PRO 6000など）</strong> → vLLMならPPかDP、llama.cppなら<code class="docutils literal notranslate"><span class="pre">layer</span></code>が無難です。TPはPCIeの帯域がボトルネックになりやすいので、実測してから決めるのが安全です。</p></li>
+<li><p><strong>容量の違うGPUの寄せ集め</strong> → llama.cppの<code class="docutils literal notranslate"><span class="pre">--tensor-split</span></code>がいちばん柔軟です。</p></li>
+<li><p><strong>NPUや端末のGPU1枚</strong> → ONNX Runtime GenAIの出番です。</p></li>
+</ul>
+<p>基本的な考え方は、モデルが1枚に載らないなら分割（TPかPP）、載るなら複製（DP）でスループットを稼ぐ、です。1枚に収まるモデルを無理に分割すると、通信の分だけ遅くなることがあります。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="%F0%9F%93%99%20Attension.html"><span class="label">‹ 前へ</span><span class="title">📙 Attension</span></a>
+      <a class="next" href="../%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90/index.html"><span class="label">次へ ›</span><span class="title">🟦 画像生成</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
