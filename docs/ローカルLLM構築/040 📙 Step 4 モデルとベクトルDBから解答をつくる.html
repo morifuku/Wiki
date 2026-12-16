@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>📙 Step 5. モデルとベクトルDBから、「解答」をつくる &#8212; Llama in Bliss</title>
+    <title>📙 Step 4 モデルとベクトルDBから解答をつくる &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
@@ -15,12 +15,12 @@
     <script src="../_static/translations.js?v=4755f45a"></script>
     <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
     <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
-    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/014%20%F0%9F%93%99%20Step%205.%20%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A8%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%8B%E3%82%89%E3%80%81%E3%80%8C%E8%A7%A3%E7%AD%94%E3%80%8D%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B.html" />
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/040%20%F0%9F%93%99%20Step%204%20%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A8%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%8B%E3%82%89%E8%A7%A3%E7%AD%94%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B.html" />
     <link rel="icon" href="../_static/llama.ico"/>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
     <link rel="next" title="📙 参考1. macOS 27のLLM" href="101%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html" />
-    <link rel="prev" title="📗 Step 4. Qdrantへのドキュメント登録" href="013%20%F0%9F%93%97%20Step%204.%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html" />
+    <link rel="prev" title="📗 Step 3.1 Qdrantへのドキュメント登録" href="031%20%F0%9F%93%97%20Step%203.1%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
 <script defer src="../_static/pagetoc.js"></script>
@@ -40,7 +40,7 @@
   <nav class="breadcrumbs" aria-label="現在位置">
     <a href="../index.html">ホーム</a>
     <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
-    <span class="sep">»</span><span class="current">📙 Step 5. モデルとベクトルDBから、「解答」をつくる</span>
+    <span class="sep">»</span><span class="current">📙 Step 4 モデルとベクトルDBから解答をつくる</span>
   </nav>
 </header>
 <div class="page">
@@ -57,24 +57,25 @@
 <script>document.getElementById('searchbox').style.display = "block"</script>
 <nav class="globaltoc" aria-label="サイトナビゲーション">
 <ul class="current">
-<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 ローカルLLM構築 (17)</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 ローカルLLM構築 (18)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="001%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20Ollama%2BMCP%2BRAG%E3%81%A7%E6%A7%8B%E6%88%90%E3%81%99%E3%82%8B.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
 <li class="toctree-l2"><a class="reference internal" href="002%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92Qdrant%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B.html">📙 概要2. ローカルファイルをQdrantに登録する</a></li>
-<li class="toctree-l2"><a class="reference internal" href="011%20%F0%9F%93%97%20Step%201.%20%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E7%B3%BBLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. オープン系LLMの設定</a></li>
-<li class="toctree-l2"><a class="reference internal" href="011%20%F0%9F%93%97%20Step%202.%20AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. AnythingLLMの設定</a></li>
-<li class="toctree-l2"><a class="reference internal" href="012%20%F0%9F%93%97%20Step%203.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 3. Qdrantの設定</a></li>
-<li class="toctree-l2"><a class="reference internal" href="013%20%F0%9F%93%97%20Step%204.%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html">📗 Step 4. Qdrantへのドキュメント登録</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 Step 5. モデルとベクトルDBから、「解答」をつくる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="010%20%F0%9F%93%97%20Step%201.%20%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E7%B3%BBLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. オープン系LLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="011%20%F0%9F%93%97%20Step%201.1%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8B%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E8%A6%81%E7%B4%84.html">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="012%20%F0%9F%93%97%20Step%201.2%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8BPDF%E8%A6%81%E7%B4%84.html">📗 Step 1.2 gpt-oss-120bによるPDF要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="020%20%F0%9F%93%97%20Step%202.%20AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. AnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="030%20%F0%9F%93%97%20Step%203.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 3. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="031%20%F0%9F%93%97%20Step%203.1%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html">📗 Step 3.1 Qdrantへのドキュメント登録</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 Step 4 モデルとベクトルDBから解答をつくる</a></li>
 <li class="toctree-l2"><a class="reference internal" href="101%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="102%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
 <li class="toctree-l2"><a class="reference internal" href="103%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
 <li class="toctree-l2"><a class="reference internal" href="104%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html">📙 参考4. MCPサーバ開発の段取り</a></li>
-<li class="toctree-l2"><a class="reference internal" href="105%20%F0%9F%93%99%20%E5%8F%82%E8%80%835.%20%20AnythingLLM%20%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
-<li class="toctree-l2"><a class="reference internal" href="106%20%F0%9F%93%99%20%E5%8F%82%E8%80%836.%20%20%E5%BF%85%E8%A6%81GPU%E6%95%B0%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E6%96%B9.html">📙 参考6.  必要GPU数の見積もり方</a></li>
-<li class="toctree-l2"><a class="reference internal" href="107%20%F0%9F%93%99%20%E5%8F%82%E8%80%837.%20%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E7%94%A8%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E4%B8%80%E8%A6%A7%202026%E5%B9%B412%E6%9C%88%E7%89%88.html">📙 参考7.  ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
-<li class="toctree-l2"><a class="reference internal" href="108%20%F0%9F%93%99%20%E5%8F%82%E8%80%838.%20%20MoE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%A9%B3%E3%81%97%E3%81%8F.html">📙 参考8.  MoEモデルについて詳しく</a></li>
-<li class="toctree-l2"><a class="reference internal" href="109%20%F0%9F%93%97%20%E5%8F%82%E8%80%839.%20%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8B%E5%87%A6%E7%90%86%E4%BE%8B%E3%81%A8python%E3%82%B9%E3%82%AF%E3%83%AA%E3%83%97%E3%83%88.html">📗 参考9.  gpt-oss-120bによる処理例とpythonスクリプト</a></li>
-<li class="toctree-l2"><a class="reference internal" href="110%20%F0%9F%93%99%20%E5%8F%82%E8%80%8310.%20%20%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.html">📙 参考10. ベクトルDBの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="105%20%F0%9F%93%99%20%E5%8F%82%E8%80%835.%20AnythingLLM%20%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="106%20%F0%9F%93%99%20%E5%8F%82%E8%80%836.%20%E5%BF%85%E8%A6%81GPU%E6%95%B0%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E6%96%B9.html">📙 参考6. 必要GPU数の見積もり方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="107%20%F0%9F%93%99%20%E5%8F%82%E8%80%837.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E7%94%A8%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E4%B8%80%E8%A6%A7%202026%E5%B9%B412%E6%9C%88%E7%89%88.html">📙 参考7. ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
+<li class="toctree-l2"><a class="reference internal" href="108%20%F0%9F%93%99%20%E5%8F%82%E8%80%838.%20MoE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%A9%B3%E3%81%97%E3%81%8F.html">📙 参考8. MoEモデルについて詳しく</a></li>
+<li class="toctree-l2"><a class="reference internal" href="110%20%F0%9F%93%99%20%E5%8F%82%E8%80%8310.%20%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.html">📙 参考10. ベクトルDBの使い方</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
@@ -89,7 +90,7 @@
 <nav class="pagetoc" aria-labelledby="pagetoc-label">
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
-<li><a class="reference internal" href="#">📙 Step 5. モデルとベクトルDBから、「解答」をつくる</a><ul>
+<li><a class="reference internal" href="#">📙 Step 4 モデルとベクトルDBから解答をつくる</a><ul>
 <li><a class="reference internal" href="#q-db">🟩 Q: モデルとベクトルDBから、「解答」をつくるアプリのベストプラクティスは？</a><ul>
 <li><a class="reference internal" href="#id1">🟨 1. 取り込み（ここで精度の上限が決まる）</a></li>
 <li><a class="reference internal" href="#id2">🟨 2. 検索（正しい短冊を拾う）</a></li>
@@ -106,8 +107,8 @@
   <div class="content">
   <main class="body" role="main">
     
-  <section class="tex2jax_ignore mathjax_ignore" id="step-5-db">
-<h1>📙 Step 5. モデルとベクトルDBから、「解答」をつくる<a class="headerlink" href="#step-5-db" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="step-4-db">
+<h1>📙 Step 4 モデルとベクトルDBから解答をつくる<a class="headerlink" href="#step-4-db" title="Link to this heading">¶</a></h1>
 <p class="page-dates">2026/12/16公開 2026/12/16更新</p>
 <ul class="simple">
 <li><p>質問者: Shigeru Morifuku</p></li>
@@ -117,7 +118,7 @@
 </ul>
 <section id="q-db">
 <h2>🟩 Q: モデルとベクトルDBから、「解答」をつくるアプリのベストプラクティスは？<a class="headerlink" href="#q-db" title="Link to this heading">¶</a></h2>
-<p>➡ <a class="reference internal" href="110%20%F0%9F%93%99%20%E5%8F%82%E8%80%8310.%20%20%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.html"><span class="std std-doc">参考10. ベクトルDBの使い方</span></a></p>
+<p>➡ <a class="reference internal" href="110%20%F0%9F%93%99%20%E5%8F%82%E8%80%8310.%20%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.html"><span class="std std-doc">参考10. ベクトルDBの使い方</span></a></p>
 <p>大事なのは、<strong>検索の質と回答の質を分けて作り、分けて測る</strong>ことです。回答がおかしいとき、原因の大半は「ベクトルDBから正しい短冊を拾えていない」ほうにあります。工程ごとに要点を挙げます。</p>
 <section id="id1">
 <h3>🟨 1. 取り込み（ここで精度の上限が決まる）<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
@@ -181,7 +182,7 @@
 
   </main>
     <nav class="prev-next" aria-label="前後のページ">
-      <a class="prev" href="013%20%F0%9F%93%97%20Step%204.%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html"><span class="label">‹ 前へ</span><span class="title">📗 Step 4. Qdrantへのドキュメント登録</span></a>
+      <a class="prev" href="031%20%F0%9F%93%97%20Step%203.1%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html"><span class="label">‹ 前へ</span><span class="title">📗 Step 3.1 Qdrantへのドキュメント登録</span></a>
       <a class="next" href="101%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html"><span class="label">次へ ›</span><span class="title">📙 参考1. macOS 27のLLM</span></a>
     </nav>
   </div>
