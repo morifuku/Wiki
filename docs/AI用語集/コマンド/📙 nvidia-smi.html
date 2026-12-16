@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 nvidia-smi &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/AI%E7%94%A8%E8%AA%9E%E9%9B%86/%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89/%F0%9F%93%99%20nvidia-smi.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="🟦 基礎" href="../%E5%9F%BA%E7%A4%8E/index.html" />
+    <link rel="prev" title="コマンド" href="index.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="index.html">コマンド</a>
+    <span class="sep">»</span><span class="current">📙 nvidia-smi</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 AI用語集 (6)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">コマンド (1)</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 nvidia-smi</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../%E5%9F%BA%E7%A4%8E/index.html">🟦 基礎 (2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E7%94%BB%E5%83%8F%E7%94%9F%E6%88%90/index.html">🟦 画像生成 (3)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 nvidia-smi</a><ul>
+<li><a class="reference internal" href="#id1">🟩 nvidia-smi</a><ul>
+<li><a class="reference internal" href="#id2">🟨 基本</a></li>
+<li><a class="reference internal" href="#id3">🟨 監視（継続表示）</a></li>
+<li><a class="reference internal" href="#csv">🟨 必要な項目だけ CSV で出す（スクリプト・ログ向き）</a></li>
+<li><a class="reference internal" href="#id4">🟨 詳細情報</a></li>
+<li><a class="reference internal" href="#root">🟨 設定変更（root が必要）</a></li>
+<li><a class="reference internal" href="#id5">🟨 トラブル時</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="nvidia-smi">
+<h1>📙 nvidia-smi<a class="headerlink" href="#nvidia-smi" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/16公開 2026/12/16更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/16</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="id1">
+<h2>🟩 nvidia-smi<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code> は NVIDIA ドライバに付いてくるコマンドで、GPU の状態確認と一部の設定変更ができます。よく使うものをまとめます。</p>
+<section id="id2">
+<h3>🟨 基本<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvidia-smi
+</pre></div>
+</div>
+<p>GPU 名、ドライバ/CUDA バージョン、温度、消費電力、メモリ使用量、使用率、GPU を使っているプロセスの一覧が表示されます。</p>
+<p>表示の主な項目:</p>
+<ul class="simple">
+<li><p><strong>Fan / Temp / Perf</strong>：ファン回転率、温度、パフォーマンス状態（P0 が最高、P8 などはアイドル）</p></li>
+<li><p><strong>Pwr:Usage/Cap</strong>：今の消費電力と上限</p></li>
+<li><p><strong>Memory-Usage</strong>：VRAM の使用量と総量</p></li>
+<li><p><strong>GPU-Util</strong>：GPU コアの使用率</p></li>
+<li><p><strong>Processes</strong>：GPU を使っているプロセスの PID とメモリ量</p></li>
+</ul>
+<p>※ ここで出る「CUDA Version」はドライバが対応する最大バージョンです。インストール済みの toolkit のバージョンは <code class="docutils literal notranslate"><span class="pre">nvcc</span> <span class="pre">--version</span></code> で確認します。</p>
+</section>
+<section id="id3">
+<h3>🟨 監視（継続表示）<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvidia-smi<span class="w"> </span>-l<span class="w"> </span><span class="m">1</span><span class="w">              </span><span class="c1"># 1秒ごとに再表示（スクロールしていく）</span>
+watch<span class="w"> </span>-n<span class="w"> </span><span class="m">1</span><span class="w"> </span>nvidia-smi<span class="w">        </span><span class="c1"># 画面を書き換えて表示（見やすい）</span>
+nvidia-smi<span class="w"> </span>dmon<span class="w">              </span><span class="c1"># 1行/秒で 電力・温度・使用率・クロック</span>
+nvidia-smi<span class="w"> </span>pmon<span class="w">              </span><span class="c1"># プロセスごとの使用率</span>
+</pre></div>
+</div>
+</section>
+<section id="csv">
+<h3>🟨 必要な項目だけ CSV で出す（スクリプト・ログ向き）<a class="headerlink" href="#csv" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvidia-smi<span class="w"> </span>--query-gpu<span class="o">=</span>timestamp,name,temperature.gpu,utilization.gpu,memory.used,memory.total,power.draw<span class="w"> </span><span class="se">\</span>
+<span class="w">           </span>--format<span class="o">=</span>csv<span class="w"> </span>-l<span class="w"> </span><span class="m">5</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--format=csv,noheader,nounits</span></code> にすると数値だけになり、パースが楽です</p></li>
+<li><p>指定できる項目の一覧：<code class="docutils literal notranslate"><span class="pre">nvidia-smi</span> <span class="pre">--help-query-gpu</span></code></p></li>
+</ul>
+<p>プロセス単位で見たいとき:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvidia-smi<span class="w"> </span>--query-compute-apps<span class="o">=</span>pid,process_name,used_memory<span class="w"> </span>--format<span class="o">=</span>csv
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>🟨 詳細情報<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvidia-smi<span class="w"> </span>-q<span class="w">                 </span><span class="c1"># 全項目の詳細</span>
+nvidia-smi<span class="w"> </span>-q<span class="w"> </span>-d<span class="w"> </span>TEMPERATURE<span class="w">  </span><span class="c1"># 温度だけ</span>
+nvidia-smi<span class="w"> </span>-q<span class="w"> </span>-d<span class="w"> </span>CLOCK<span class="w">        </span><span class="c1"># クロック</span>
+nvidia-smi<span class="w"> </span>-q<span class="w"> </span>-d<span class="w"> </span>POWER<span class="w">        </span><span class="c1"># 電力（上限の範囲も出る）</span>
+nvidia-smi<span class="w"> </span>-L<span class="w">                 </span><span class="c1"># GPU 一覧と UUID</span>
+nvidia-smi<span class="w"> </span>topo<span class="w"> </span>-m<span class="w">            </span><span class="c1"># GPU/NIC 間の接続トポロジ（PCIe/NVLink）</span>
+</pre></div>
+</div>
+<p>複数 GPU のときは <code class="docutils literal notranslate"><span class="pre">-i</span> <span class="pre">0</span></code> のように番号で対象を絞ります。</p>
+</section>
+<section id="root">
+<h3>🟨 設定変更（root が必要）<a class="headerlink" href="#root" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>nvidia-smi<span class="w"> </span>-pm<span class="w"> </span><span class="m">1</span><span class="w">         </span><span class="c1"># 永続モード ON（ヘッドレスのサーバーで初回起動の遅延を防ぐ）</span>
+sudo<span class="w"> </span>nvidia-smi<span class="w"> </span>-pl<span class="w"> </span><span class="m">150</span><span class="w">       </span><span class="c1"># 電力上限を 150W に（-q -d POWER で出る範囲内のみ）</span>
+sudo<span class="w"> </span>nvidia-smi<span class="w"> </span>-lgc<span class="w"> </span><span class="m">300</span>,1500<span class="w"> </span><span class="c1"># GPU クロックを固定範囲に（-rgc で元に戻す）</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">-pl</span></code> などは再起動で元に戻ります。常に適用したい場合は systemd のユニットにします</p></li>
+<li><p>GeForce（RTX 3060 など）では、ECC や compute mode など一部の項目は変更できません</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>🟨 トラブル時<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">NVIDIA-SMI</span> <span class="pre">has</span> <span class="pre">failed</span> <span class="pre">because</span> <span class="pre">it</span> <span class="pre">couldn't</span> <span class="pre">communicate</span> <span class="pre">with</span> <span class="pre">the</span> <span class="pre">NVIDIA</span> <span class="pre">driver</span></code> → ドライバが読み込まれていません。<code class="docutils literal notranslate"><span class="pre">lsmod</span> <span class="pre">|</span> <span class="pre">grep</span> <span class="pre">nvidia</span></code>、Secure Boot の設定、カーネル更新後の DKMS 再ビルドを確認します</p></li>
+<li><p>コンテナ内で使うには NVIDIA Container Toolkit と <code class="docutils literal notranslate"><span class="pre">--gpus</span> <span class="pre">all</span></code> が必要です</p></li>
+</ul>
+<p>ほかにも、Docling や ComfyUI を動かしている間の VRAM 使用量を記録したい、といった具体的な用途があれば、それに合わせた監視スクリプト（C/C++ なら NVML API を直接呼ぶ方法も）を用意できます。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="index.html"><span class="label">‹ 前へ</span><span class="title">コマンド</span></a>
+      <a class="next" href="../%E5%9F%BA%E7%A4%8E/index.html"><span class="label">次へ ›</span><span class="title">🟦 基礎</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
