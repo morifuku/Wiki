@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 参考10. gpt-oss-120bに画像情報を調べてもらう &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
+    <script src="../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/110%20%F0%9F%93%99%20%E5%8F%82%E8%80%8310.%20gpt-oss-120b%E3%81%AB%E7%94%BB%E5%83%8F%E6%83%85%E5%A0%B1%E3%82%92%E8%AA%BF%E3%81%B9%E3%81%A6%E3%82%82%E3%82%89%E3%81%86.html" />
+    <link rel="icon" href="../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="🟪 動画生成AI" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html" />
+    <link rel="prev" title="📙 参考9. ベクトルDBの使い方" href="109%20%F0%9F%93%99%20%E5%8F%82%E8%80%839.%20%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../index.html"><img class="logo" src="../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../index.html">ホーム</a>
+    <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 ローカルLLM構築 (21)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="001%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20Ollama%2BMCP%2BRAG%E3%81%A7%E6%A7%8B%E6%88%90%E3%81%99%E3%82%8B.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="002%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92Qdrant%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B.html">📙 概要2. ローカルファイルをQdrantに登録する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="010%20%F0%9F%93%97%20Step%201.%20%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E7%B3%BBLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. オープン系LLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="011%20%F0%9F%93%97%20Step%201.1%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8B%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E8%A6%81%E7%B4%84.html">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="012%20%F0%9F%93%99%20Step%201.2%20Docling%E5%B0%8E%E5%85%A5.html">📙 Step 1.2 Docling導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="013%20%F0%9F%93%97%20Step%201.3%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8BPDF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E8%A6%81%E7%B4%84.html">📗 Step 1.3 gpt-oss-120bによるPDFファイル要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="020%20%F0%9F%93%97%20Step%202.%20AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. AnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="030%20%F0%9F%93%97%20Step%203.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 3. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="031%20%F0%9F%93%97%20Step%203.1%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html">📗 Step 3.1 Qdrantへのドキュメント登録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="032%20%F0%9F%93%97%20Step%203.2%20%E8%A6%81%E7%B4%84%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E7%94%9F%E6%88%90%E3%81%A8Qdrant%E7%99%BB%E9%8C%B2%E3%81%AE%E3%83%90%E3%83%83%E3%83%81%E5%8C%96.html">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="040%20%F0%9F%93%99%20Step%204%20%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A8%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%8B%E3%82%89%E8%A7%A3%E7%AD%94%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B.html">📙 Step 4 モデルとベクトルDBから解答をつくる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="101%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="102%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="103%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="104%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="105%20%F0%9F%93%99%20%E5%8F%82%E8%80%835.%20AnythingLLM%20%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="106%20%F0%9F%93%99%20%E5%8F%82%E8%80%836.%20%E5%BF%85%E8%A6%81GPU%E6%95%B0%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E6%96%B9.html">📙 参考6. 必要GPU数の見積もり方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="107%20%F0%9F%93%99%20%E5%8F%82%E8%80%837.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E7%94%A8%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E4%B8%80%E8%A6%A7%202026%E5%B9%B412%E6%9C%88%E7%89%88.html">📙 参考7. ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
+<li class="toctree-l2"><a class="reference internal" href="108%20%F0%9F%93%99%20%E5%8F%82%E8%80%838.%20MoE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%A9%B3%E3%81%97%E3%81%8F.html">📙 参考8. MoEモデルについて詳しく</a></li>
+<li class="toctree-l2"><a class="reference internal" href="109%20%F0%9F%93%99%20%E5%8F%82%E8%80%839.%20%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.html">📙 参考9. ベクトルDBの使い方</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI%E7%94%A8%E8%AA%9E%E9%9B%86/index.html">🟪 AI用語集 (6)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</a><ul>
+<li><a class="reference internal" href="#q-gpt-oss-120banythingllm">🟩 Q. gpt-oss-120bをAnythingLLMでチャットできるようにしている。画像情報を渡して調べてもらう手段ありますか？</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="gpt-oss-120b">
+<h1>📙 参考10. gpt-oss-120bに画像情報を調べてもらう<a class="headerlink" href="#gpt-oss-120b" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/17公開 2026/12/17更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/17</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-gpt-oss-120banythingllm">
+<h2>🟩 Q. gpt-oss-120bをAnythingLLMでチャットできるようにしている。画像情報を渡して調べてもらう手段ありますか？<a class="headerlink" href="#q-gpt-oss-120banythingllm" title="Link to this heading">¶</a></h2>
+<p>gpt-oss-120bはテキスト専用モデルなので、そのままでは画像を読めません。OpenAIの公式仕様でも、入力はテキストのみ、出力もテキストのみとなっています。実用的な手段は次の4つです。</p>
+<p><strong>1. 画像用のワークスペースを作り、 <mark>ビジョンモデルを割り当てる</mark> （いちばん手軽）</strong><br />
+AnythingLLMはv1.6.0から、画像対応モデルであれば、テキストと一緒に画像をチャットにアップロードして扱えるようになっています。逆に、選んだモデルがビジョン非対応だと、添付した画像は無視されるか、APIエラーになります。</p>
+<ul class="simple">
+<li><p>AnythingLLMはワークスペースごとにLLMを変えられます。普段のワークスペースはgpt-oss-120bのまま残し、画像用だけOllamaのビジョンモデルにすれば両立できます。</p></li>
+<li><p>候補はqwen3-vl、gemma3などです。RTX 3060（12GB）なら、 <mark>qwen3-vl:8bやgemma3:12b（Q4）がVRAMにほぼ収まるはず</mark> です。</p></li>
+</ul>
+<p><strong>2. 2段構え：ビジョンモデルで説明文にしてから、gpt-oss-120bで考察させる</strong><br />
+画像の「読み取り」は小さいビジョンモデルが担当し、その説明文をgpt-oss-120bのワークスペースに貼って深く考えさせる分担です。推論の質はgpt-oss側で保てます。手作業が面倒なら、構築中の <mark>MCPサーバーに「画像パスを受け取ってOllamaのビジョンモデルに投げ、説明文を返す」ツールを1つ足し、&#64;agentから呼ぶ形でも自動化できます</mark> 。</p>
+<p><strong>3. 中身が文字中心（スクショ、帳票、スキャン）ならOCRでテキスト化する</strong><br />
+Doclingやtesseractで画像をテキストやMarkdownに変換し、ドキュメントとして取り込めば、gpt-oss-120bでもそのまま扱えます。エラー画面や表を読ませる用途なら、これで十分なことが多いです。</p>
+<p><strong>4. 非公式のビジョン拡張版</strong><br />
+Hugging Faceにはautotrust/vision-gpt-oss-120bというコミュニティ版があり、vLLMやSGLangで動かせるようです。ただしOpenAI公式ではないうえ、<code class="docutils literal notranslate"><span class="pre">trust_remote_code</span></code>が必要です。品質も未知数なので、試すなら検証扱いにしてください。</p>
+<p>おすすめは、まず1でビジョン用ワークスペースを作ることです。画像の内容を踏まえて深い推論が欲しいときだけ2に進む、という流れが手軽です。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="109%20%F0%9F%93%99%20%E5%8F%82%E8%80%839.%20%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.html"><span class="label">‹ 前へ</span><span class="title">📙 参考9. ベクトルDBの使い方</span></a>
+      <a class="next" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html"><span class="label">次へ ›</span><span class="title">🟪 動画生成AI</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
