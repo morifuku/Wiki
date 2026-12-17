@@ -94,7 +94,7 @@
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
 <li><a class="reference internal" href="#">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</a><ul>
-<li><a class="reference internal" href="#q-gpt-oss-120anythingllm">🟩 Q. gpt-oss-120とAnythingLLMでチャットできるようにしている。画像情報を渡して調べてもらう手段ありますか？</a></li>
+<li><a class="reference internal" href="#q-gpt-oss-120banythingllm">🟩 Q. gpt-oss-120bとAnythingLLMでチャットできるようにしている。画像情報を渡して調べてもらう手段ありますか？</a></li>
 </ul>
 </li>
 </ul>
@@ -113,8 +113,8 @@
 <li><p>回答日: 2026/12/17</p></li>
 <li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
 </ul>
-<section id="q-gpt-oss-120anythingllm">
-<h2>🟩 Q. gpt-oss-120とAnythingLLMでチャットできるようにしている。画像情報を渡して調べてもらう手段ありますか？<a class="headerlink" href="#q-gpt-oss-120anythingllm" title="Link to this heading">¶</a></h2>
+<section id="q-gpt-oss-120banythingllm">
+<h2>🟩 Q. gpt-oss-120bとAnythingLLMでチャットできるようにしている。画像情報を渡して調べてもらう手段ありますか？<a class="headerlink" href="#q-gpt-oss-120banythingllm" title="Link to this heading">¶</a></h2>
 <p>gpt-oss-120bはテキスト専用モデルなので、そのままでは画像を読めません。OpenAIの公式仕様でも、入力はテキストのみ、出力もテキストのみとなっています。実用的な手段は次の4つです。</p>
 <p><strong>1. 画像用のワークスペースを作り、 <mark>ビジョンモデルを割り当てる</mark> （いちばん手軽）</strong><br />
 AnythingLLMはv1.6.0から、画像対応モデルであれば、テキストと一緒に画像をチャットにアップロードして扱えるようになっています。逆に、選んだモデルがビジョン非対応だと、添付した画像は無視されるか、APIエラーになります。</p>
