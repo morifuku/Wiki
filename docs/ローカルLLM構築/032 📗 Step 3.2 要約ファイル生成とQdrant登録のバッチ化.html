@@ -93,9 +93,9 @@
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
 <li><a class="reference internal" href="#">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a><ul>
-<li><a class="reference internal" href="#md">MDファイル生成バッチ</a></li>
-<li><a class="reference internal" href="#id1">要約ファイル生成バッチ</a></li>
-<li><a class="reference internal" href="#qdrant">Qdrant登録バッチ</a></li>
+<li><a class="reference internal" href="#md">🟨 MDファイル生成バッチ</a></li>
+<li><a class="reference internal" href="#id1">🟨 要約ファイル生成バッチ</a></li>
+<li><a class="reference internal" href="#qdrant">🟨 Qdrant登録バッチ</a></li>
 </ul>
 </li>
 </ul>
@@ -110,21 +110,21 @@
 <p class="page-dates">2026/12/17公開 2026/12/17更新</p>
 <p>3系統のバッチを動かす</p>
 <section id="md">
-<h2>MDファイル生成バッチ<a class="headerlink" href="#md" title="Link to this heading">¶</a></h2>
+<h2>🟨 MDファイル生成バッチ<a class="headerlink" href="#md" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>基底パスから、PDFファイル(FILE.pdf)をfindし、doclingでMDファイル(FILE.pdf.md)を生成する。</p></li>
 <li><p>FILE.pdf.mdがすでに存在し、FILE.pdfより新しい場合は、再生成しない。</p></li>
 </ul>
 </section>
 <section id="id1">
-<h2>要約ファイル生成バッチ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<h2>🟨 要約ファイル生成バッチ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>基底パスから、PDF.MDファイル(FILE.pdf.md)をfindし、要約mdファイル(FILE.pdf.summary.md)を生成する。</p></li>
 <li><p>FILE.pdf.summary.mdがすでに存在し、FILE.pdf.mdより新しい場合は、再生成しない。</p></li>
 </ul>
 </section>
 <section id="qdrant">
-<h2>Qdrant登録バッチ<a class="headerlink" href="#qdrant" title="Link to this heading">¶</a></h2>
+<h2>🟨 Qdrant登録バッチ<a class="headerlink" href="#qdrant" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>基底パスから、PDF.SUMMARY.MDファイル(FILE.pdf.sammary.md)をfindし、Qdrantに登録する。</p></li>
 <li><p>FILE.pdf.sammary.mdがすでにQdrantに登録されていて、登録時刻がFILE.pdf.sammary.mdより新しい場合は、再登録しない。</p></li>
