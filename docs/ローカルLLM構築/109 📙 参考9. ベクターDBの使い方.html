@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 参考9. ベクターDBの使い方 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
+    <script src="../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/109%20%F0%9F%93%99%20%E5%8F%82%E8%80%839.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9.html" />
+    <link rel="icon" href="../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../genindex.html" />
+    <link rel="search" title="検索" href="../search.html" />
+    <link rel="next" title="📙 参考10. gpt-oss-120bに画像情報を調べてもらう" href="110%20%F0%9F%93%99%20%E5%8F%82%E8%80%8310.%20gpt-oss-120b%E3%81%AB%E7%94%BB%E5%83%8F%E6%83%85%E5%A0%B1%E3%82%92%E8%AA%BF%E3%81%B9%E3%81%A6%E3%82%82%E3%82%89%E3%81%86.html" />
+    <link rel="prev" title="📙 参考8. MoEモデルについて詳しく" href="108%20%F0%9F%93%99%20%E5%8F%82%E8%80%838.%20MoE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%A9%B3%E3%81%97%E3%81%8F.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../index.html"><img class="logo" src="../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../index.html">ホーム</a>
+    <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📙 参考9. ベクターDBの使い方</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">🟪 ローカルLLM構築 (22)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="001%20%F0%9F%93%99%20%E6%A6%82%E8%A6%811.%20Ollama%2BMCP%2BRAG%E3%81%A7%E6%A7%8B%E6%88%90%E3%81%99%E3%82%8B.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="002%20%F0%9F%93%99%20%E6%A6%82%E8%A6%812.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%AB%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%82%92Qdrant%E3%81%AB%E7%99%BB%E9%8C%B2%E3%81%99%E3%82%8B.html">📙 概要2. ローカルファイルをQdrantに登録する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="010%20%F0%9F%93%97%20Step%201.%20%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E7%B3%BBLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 1. オープン系LLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="011%20%F0%9F%93%97%20Step%201.1%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8B%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E8%A6%81%E7%B4%84.html">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="012%20%F0%9F%93%99%20Step%201.2%20Docling%E5%B0%8E%E5%85%A5.html">📙 Step 1.2 Docling導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="013%20%F0%9F%93%97%20Step%201.3%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8BPDF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E8%A6%81%E7%B4%84.html">📗 Step 1.3 gpt-oss-120bによるPDFファイル要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="020%20%F0%9F%93%97%20Step%202.%20AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. AnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="030%20%F0%9F%93%97%20Step%203.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 3. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="031%20%F0%9F%93%97%20Step%203.1%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html">📗 Step 3.1 Qdrantへのドキュメント登録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="032%20%F0%9F%93%97%20Step%203.2%20%E8%A6%81%E7%B4%84%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E7%94%9F%E6%88%90%E3%81%A8Qdrant%E7%99%BB%E9%8C%B2%E3%81%AE%E3%83%90%E3%83%83%E3%83%81%E5%8C%96.html">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="040%20%F0%9F%93%99%20Step%204%20%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A8%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%8B%E3%82%89%E8%A7%A3%E7%AD%94%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B.html">📙 Step 4 モデルとベクターDBから解答をつくる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="101%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="102%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="103%20%F0%9F%93%99%20%E5%8F%82%E8%80%833.%20AnythingLLM%E3%83%81%E3%83%A5%E3%83%BC%E3%83%88%E3%83%AA%E3%82%A2%E3%83%AB%E9%9B%86.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="104%20%F0%9F%93%99%20%E5%8F%82%E8%80%834.%20MCP%E3%82%B5%E3%83%BC%E3%83%90%E9%96%8B%E7%99%BA%E3%81%AE%E6%AE%B5%E5%8F%96%E3%82%8A.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="105%20%F0%9F%93%99%20%E5%8F%82%E8%80%835.%20AnythingLLM%20%E5%AE%8C%E5%85%A8%E3%82%AC%E3%82%A4%E3%83%89.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="106%20%F0%9F%93%99%20%E5%8F%82%E8%80%836.%20%E5%BF%85%E8%A6%81GPU%E6%95%B0%E3%81%AE%E8%A6%8B%E7%A9%8D%E3%82%82%E3%82%8A%E6%96%B9.html">📙 参考6. 必要GPU数の見積もり方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="107%20%F0%9F%93%99%20%E5%8F%82%E8%80%837.%20%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E7%94%A8%E3%82%AA%E3%83%BC%E3%83%97%E3%83%B3%E3%83%A2%E3%83%87%E3%83%AB%E4%B8%80%E8%A6%A7%202026%E5%B9%B412%E6%9C%88%E7%89%88.html">📙 参考7. ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
+<li class="toctree-l2"><a class="reference internal" href="108%20%F0%9F%93%99%20%E5%8F%82%E8%80%838.%20MoE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%A9%B3%E3%81%97%E3%81%8F.html">📙 参考8. MoEモデルについて詳しく</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 参考9. ベクターDBの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="110%20%F0%9F%93%99%20%E5%8F%82%E8%80%8310.%20gpt-oss-120b%E3%81%AB%E7%94%BB%E5%83%8F%E6%83%85%E5%A0%B1%E3%82%92%E8%AA%BF%E3%81%B9%E3%81%A6%E3%82%82%E3%82%89%E3%81%86.html">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</a></li>
+<li class="toctree-l2"><a class="reference internal" href="%F0%9F%93%98%20%E5%A4%AA%E9%99%BD%E5%85%89%E3%81%A7AI.html">📘 太陽光でAI</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (58)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../AI%E7%94%A8%E8%AA%9E%E9%9B%86/index.html">🟪 AI用語集 (6)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 参考9. ベクターDBの使い方</a><ul>
+<li><a class="reference internal" href="#q-db">🟩 Q. ベクターDBはどう使われるの？知見検索？見つかるのはドキュメント名？</a><ul>
+<li><a class="reference internal" href="#id1">🟨 2つの段階に分けて使う</a></li>
+<li><a class="reference internal" href="#id2">🟨 「知見検索」という理解でほぼ合っています</a></li>
+<li><a class="reference internal" href="#id3">🟨 設計で気をつける点</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q">🟩 Q. 検索条件に一番近い距離の短冊を拾う？</a></li>
+<li><a class="reference internal" href="#id4">🟩 Q. モデルの補助記憶みたいなもの？</a></li>
+<li><a class="reference internal" href="#id5">🟩 Q. 実際の処理は上位アプリがオーケストレーションする</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="db">
+<h1>📙 参考9. ベクターDBの使い方<a class="headerlink" href="#db" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/16公開 2026/12/17更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/16</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-db">
+<h2>🟩 Q. ベクターDBはどう使われるの？知見検索？見つかるのはドキュメント名？<a class="headerlink" href="#q-db" title="Link to this heading">¶</a></h2>
+<p><mark>ベクターDBが返すのは、ドキュメント名ではなく<strong>文書を小さく切った断片（チャンク）の本文そのもの</strong>です。ドキュメント名やページ番号は、その断片に付けた付属情報（メタデータ）として一緒に返ってきます。</mark></p>
+<section id="id1">
+<h3>🟨 2つの段階に分けて使う<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p><strong>① 事前の取り込み（図の「事前に取り込み」）</strong></p>
+<ol class="arabic simple">
+<li><p>マニュアル・仕様書・障害記録を、数百〜千文字くらいのチャンクに分割します。見出し単位で切るのが理想です。</p></li>
+<li><p>各チャンクをOllamaの埋め込みモデルに渡し、ベクトルに変換します。ベクトルは数百〜千次元くらいの数値の並びです。</p></li>
+<li><p>ベクトルと元の本文、メタデータを1件として保存します。</p></li>
+</ol>
+<p>Qdrantの場合、1件はたとえばこうなります。</p>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">  </span><span class="nt">"id"</span><span class="p">:</span><span class="w"> </span><span class="mi">1024</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"vector"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="mf">0.012</span><span class="p">,</span><span class="w"> </span><span class="mf">-0.338</span><span class="p">,</span><span class="w"> </span><span class="mf">0.091</span><span class="p">,</span><span class="w"> </span><span class="err">...</span><span class="p">],</span>
+<span class="w">  </span><span class="nt">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"E-203発生時は、サーボアンプの電源を一度切り、エンコーダケーブルの接続を確認する。再発する場合は…"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"source"</span><span class="p">:</span><span class="w"> </span><span class="s2">"障害記録/2025-08_ライン3停止.md"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"section"</span><span class="p">:</span><span class="w"> </span><span class="s2">"対処手順"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"page"</span><span class="p">:</span><span class="w"> </span><span class="mi">4</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"updated"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2025-08-21"</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><strong>② 質問のたびに行う検索（search_docs）</strong></p>
+<ol class="arabic simple">
+<li><p>質問文（例:「ライン3が急に止まったときの対処は？」）を、①と同じ埋め込みモデルでベクトルに変換します。</p></li>
+<li><p>ベクターDBで、質問のベクトルに近いチャンクを上位k件（5件くらい）取り出します。</p></li>
+<li><p>取り出したチャンクの本文と出典を、ホスト側がプロンプトに追加します。</p></li>
+<li><p>LLMがその内容を根拠に回答し、「出典: 2025-08_ライン3停止.md」のように出典も示せます。</p></li>
+</ol>
+</section>
+<section id="id2">
+<h3>🟨 「知見検索」という理解でほぼ合っています<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>キーワードの一致ではなく<strong>意味の近さ</strong>で探すので、「急に止まった」で検索しても「停止」「異常停止」「E-203」と書かれた記録が見つかります。過去の障害記録から似た事例を引くのに向いています。</p>
+<p>ただし、LLMに渡すのはチャンクの本文です。ファイル名だけ返しても、LLMは中身を読めないので答えを作れません。ファイル名はあくまで「どこに書いてあったか」を示すために使います。</p>
+</section>
+<section id="id3">
+<h3>🟨 設計で気をつける点<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>ドキュメント単位の結果が欲しい場合</strong>: チャンクを検索した後で<code class="docutils literal notranslate"><span class="pre">source</span></code>ごとにまとめれば、「関連する文書の一覧」として出せます。文書ごとの要約をベクトル化して別のコレクションに入れる方法もあります。</p></li>
+<li><p><strong>型番やエラーコードは苦手</strong>: 「E-203」「Q03UDE」のように完全一致させたい語は、意味ベクトルだけだと取りこぼすことがあります。Qdrantはsparse vector（BM25的なキーワード検索）にも対応しているので、意味検索と組み合わせたハイブリッド検索にするのが実務では定番です。</p></li>
+<li><p><strong>日本語に強い埋め込みモデルを選ぶ</strong>: Ollamaなら<code class="docutils literal notranslate"><span class="pre">bge-m3</span></code>などの多言語モデルが無難です。取り込み時と検索時は必ず同じモデルを使ってください。</p></li>
+<li><p><strong>チャンクの切り方で精度がほぼ決まる</strong>: 切る単位が小さすぎると文脈が抜け、大きすぎると関係ない内容が混ざります。少し重なるように切る（オーバーラップ）のも効果があります。</p></li>
+</ul>
+</section>
+</section>
+<section id="q">
+<h2>🟩 Q. 検索条件に一番近い距離の短冊を拾う？<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>はい、そのとおりです。質問文をベクトルにして、それに一番近いベクトルを持つ短冊（チャンク）を拾います。補足すると、次の3点があります。</p>
+<p><strong>拾うのは1枚ではなく上位k枚</strong><br />
+一番近い1枚だけだと、答えが2つの短冊にまたがっているときに情報が足りません。そこで、近い順に5〜10枚くらい取ってLLMに渡すのが普通です。これをtop-k検索と呼びます。</p>
+<p><strong>「距離」の測り方は選べる</strong><br />
+テキストの埋め込みでは、ベクトルの向きの近さを見るコサイン類似度が一般的です。Qdrantではコレクションを作るときに<code class="docutils literal notranslate"><span class="pre">Cosine</span></code>、<code class="docutils literal notranslate"><span class="pre">Dot</span></code>、<code class="docutils literal notranslate"><span class="pre">Euclid</span></code>の中から指定します。結果には類似度スコアが付くので、「スコアが閾値未満なら返さない」と足切りすることもできます。上位k枚には、関係の薄い短冊も混ざることがあるからです。</p>
+<p><strong>厳密な最近傍ではなく近似</strong><br />
+件数が多いと全件と比べるのは遅いので、QdrantはHNSWというグラフ索引を使って「ほぼ一番近いもの」を高速に探します。ごくまれに真の最近傍を取りこぼしますが、実用上はほとんど問題になりません。</p>
+<p>また、距離だけでなく<strong>メタデータの条件と組み合わせて</strong>拾えます。たとえば「<code class="docutils literal notranslate"><span class="pre">source</span></code>が障害記録フォルダのもので、<code class="docutils literal notranslate"><span class="pre">updated</span></code>が2024年以降のものに限り、その中で近いものを5枚」といった絞り込みです。これはSQLのWHEREにORDER BY 距離 LIMIT 5を足したようなイメージです。</p>
+</section>
+<section id="id4">
+<h2>🟩 Q. モデルの補助記憶みたいなもの？<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>はい、その理解でほぼ合っています。よく「外部記憶」や「カンニングペーパー」にたとえられます。ただし、人間の記憶とは違う点がいくつかあります。</p>
+<p><strong>モデル自体は何も覚えない</strong><br />
+ベクターDBに入れてもモデルの重みは一切変わりません。毎回、検索で拾った短冊をプロンプトに貼り付けて読ませているだけです。会話が終われば読んだ内容は消えます。そのぶん、文書を差し替えればすぐ最新の内容が反映され、再学習も要りません。これがファインチューニング（モデルに覚え込ませる方法）との大きな違いです。</p>
+<p><strong>記憶の階層で言うと</strong></p>
+<ul class="simple">
+<li><p>モデルの重み：長期記憶。学習時に固定され、後から書き換えにくい</p></li>
+<li><p>コンテキスト（プロンプト）：作業記憶。容量は限られ、その場限り</p></li>
+<li><p>ベクターDB：手元の資料棚。必要なときに引いて作業記憶に載せる</p></li>
+</ul>
+<p><strong>誰が「思い出す」かは図の①と②で違う</strong></p>
+<ul class="simple">
+<li><p>①RAG組み込み：ホストアプリが毎回必ず検索して貼り付けます。モデルは渡された資料を読むだけなので、資料が要らない質問でも検索が走ります。</p></li>
+<li><p>②MCPサーバー：モデルが「これは調べたほうがいい」と判断したときに<code class="docutils literal notranslate"><span class="pre">search_docs</span></code>を呼びます。検索語もモデルが考えるので、自分で資料棚を引きに行く感覚に近く、「補助記憶」というイメージにより近いのはこちらです。ただ、モデルが検索すべき場面で検索しないこともあります。</p></li>
+</ul>
+<p>なお、限界もあります。資料棚に入っていない知識は当然出てきませんし、拾った短冊がずれていればモデルはそのずれた資料をもとにもっともらしく答えます。ですから、回答には出典を表示させて人が確かめられるようにしておくのが大事です。</p>
+<p><img alt="Pasted image 20261127092736" class="zoomable" src="../_images/Pasted_image_20261127092736.png" style="width: 781px;" /></p>
+</section>
+<section id="id5">
+<h2>🟩 Q. 実際の処理は上位アプリがオーケストレーションする<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>はい、そのとおりです。モデルは文字列を出力するだけで、ネットワークやDBには一切触れません。実際に検索を実行するのは、①でも②でもホストアプリです。</p>
+<p>①と②の違いは、<strong>検索するかどうかを誰が決めるか</strong>だけです。</p>
+<p><strong>①RAG組み込み</strong><br />
+ホストアプリが自分の判断で、毎回検索します。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>ユーザーの質問 → ホストが検索 → 結果をプロンプトに追加 → モデルが回答
+</pre></div>
+</div>
+<p><strong>②MCP（ツール呼び出し）</strong><br />
+モデルは「この関数をこの引数で呼んでほしい」という依頼文を出すだけです。実行するのはホストです。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>1. ホスト → モデル : 質問 ＋ 使えるツール一覧（search_docs の説明と引数）
+2. モデル → ホスト : {"tool": "search_docs", "query": "ライン3 停止 E-203"}   ← 依頼を出すだけ
+3. ホスト → MCPサーバー : search_docs を実行
+4. MCPサーバー → ホスト : 短冊の本文＋出典
+5. ホスト → モデル : 検索結果を会話に追加して、もう一度推論させる
+6. モデル → ホスト : 最終回答（あるいは、また別のツール依頼）
+</pre></div>
+</div>
+<p>Ollamaでも、<code class="docutils literal notranslate"><span class="pre">/api/chat</span></code>に<code class="docutils literal notranslate"><span class="pre">tools</span></code>を渡すと、2のような<code class="docutils literal notranslate"><span class="pre">tool_calls</span></code>が返ってきます。それを受けて3〜5を回すループは、ホスト側で書く必要があります。</p>
+<p>ですから、先ほど「モデルが自分で資料棚を引きに行く」と書いたのは、正確には「モデルが『引いてきて』と頼み、ホストが代わりに引いてくる」という意味です。この形だと、ホストが依頼を握りつぶしたり、引数を検査したり、実行前にユーザーへ確認したりできるので、権限やセキュリティをホスト側でまとめて管理できます。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="108%20%F0%9F%93%99%20%E5%8F%82%E8%80%838.%20MoE%E3%83%A2%E3%83%87%E3%83%AB%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E8%A9%B3%E3%81%97%E3%81%8F.html"><span class="label">‹ 前へ</span><span class="title">📙 参考8. MoEモデルについて詳しく</span></a>
+      <a class="next" href="110%20%F0%9F%93%99%20%E5%8F%82%E8%80%8310.%20gpt-oss-120b%E3%81%AB%E7%94%BB%E5%83%8F%E6%83%85%E5%A0%B1%E3%82%92%E8%AA%BF%E3%81%B9%E3%81%A6%E3%82%82%E3%82%89%E3%81%86.html"><span class="label">次へ ›</span><span class="title">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 Shigeru Morifuku</footer>
+  </body>
+</html>
