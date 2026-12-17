@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>📗 Step 1.4 ファイル要約処理のバッチ化 &#8212; Llama in Bliss</title>
+    <title>📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化 &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="../_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="../_static/media.css?v=8a2712fc" />
@@ -15,12 +15,12 @@
     <script src="../_static/translations.js?v=4755f45a"></script>
     <script defer="defer" src="../_static/youtube.js?v=894bc34c"></script>
     <script defer="defer" src="../_static/zoom.js?v=1260aa77"></script>
-    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/014%20%F0%9F%93%97%20Step%201.4%20%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E8%A6%81%E7%B4%84%E5%87%A6%E7%90%86%E3%81%AE%E3%83%90%E3%83%83%E3%83%81%E5%8C%96.html" />
+    <link rel="canonical" href="https://wiki.morifuku.net/%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/032%20%F0%9F%93%97%20Step%203.2%20%E8%A6%81%E7%B4%84%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E7%94%9F%E6%88%90%E3%81%A8Qdrant%E7%99%BB%E9%8C%B2%E3%81%AE%E3%83%90%E3%83%83%E3%83%81%E5%8C%96.html" />
     <link rel="icon" href="../_static/llama.ico"/>
     <link rel="index" title="索引" href="../genindex.html" />
     <link rel="search" title="検索" href="../search.html" />
-    <link rel="next" title="📗 Step 2. AnythingLLMの設定" href="020%20%F0%9F%93%97%20Step%202.%20AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html" />
-    <link rel="prev" title="📗 Step 1.3 gpt-oss-120bによるPDFファイル要約" href="013%20%F0%9F%93%97%20Step%201.3%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8BPDF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E8%A6%81%E7%B4%84.html" />
+    <link rel="next" title="📙 Step 4 モデルとベクトルDBから解答をつくる" href="040%20%F0%9F%93%99%20Step%204%20%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A8%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%8B%E3%82%89%E8%A7%A3%E7%AD%94%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B.html" />
+    <link rel="prev" title="📗 Step 3.1 Qdrantへのドキュメント登録" href="031%20%F0%9F%93%97%20Step%203.1%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
 <script defer src="../_static/pagetoc.js"></script>
@@ -40,7 +40,7 @@
   <nav class="breadcrumbs" aria-label="現在位置">
     <a href="../index.html">ホーム</a>
     <span class="sep">»</span><a href="index.html">🟪 ローカルLLM構築</a>
-    <span class="sep">»</span><span class="current">📗 Step 1.4 ファイル要約処理のバッチ化</span>
+    <span class="sep">»</span><span class="current">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</span>
   </nav>
 </header>
 <div class="page">
@@ -64,10 +64,10 @@
 <li class="toctree-l2"><a class="reference internal" href="011%20%F0%9F%93%97%20Step%201.1%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8B%E3%83%86%E3%82%AD%E3%82%B9%E3%83%88%E8%A6%81%E7%B4%84.html">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a></li>
 <li class="toctree-l2"><a class="reference internal" href="012%20%F0%9F%93%99%20Step%201.2%20Docling%E5%B0%8E%E5%85%A5.html">📙 Step 1.2 Docling導入</a></li>
 <li class="toctree-l2"><a class="reference internal" href="013%20%F0%9F%93%97%20Step%201.3%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8BPDF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E8%A6%81%E7%B4%84.html">📗 Step 1.3 gpt-oss-120bによるPDFファイル要約</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 Step 1.4 ファイル要約処理のバッチ化</a></li>
 <li class="toctree-l2"><a class="reference internal" href="020%20%F0%9F%93%97%20Step%202.%20AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 2. AnythingLLMの設定</a></li>
 <li class="toctree-l2"><a class="reference internal" href="030%20%F0%9F%93%97%20Step%203.%20Qdrant%E3%81%AE%E8%A8%AD%E5%AE%9A.html">📗 Step 3. Qdrantの設定</a></li>
 <li class="toctree-l2"><a class="reference internal" href="031%20%F0%9F%93%97%20Step%203.1%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html">📗 Step 3.1 Qdrantへのドキュメント登録</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a></li>
 <li class="toctree-l2"><a class="reference internal" href="040%20%F0%9F%93%99%20Step%204%20%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A8%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%8B%E3%82%89%E8%A7%A3%E7%AD%94%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B.html">📙 Step 4 モデルとベクトルDBから解答をつくる</a></li>
 <li class="toctree-l2"><a class="reference internal" href="101%20%F0%9F%93%99%20%E5%8F%82%E8%80%831.%20macOS%2027%E3%81%AELLM.html">📙 参考1. macOS 27のLLM</a></li>
 <li class="toctree-l2"><a class="reference internal" href="102%20%F0%9F%93%99%20%E5%8F%82%E8%80%832.%20%E3%83%99%E3%82%AF%E3%82%BF%E3%83%BCDB%E3%81%AE%E9%81%B8%E5%AE%9A.html">📙 参考2. ベクターDBの選定</a></li>
@@ -89,20 +89,54 @@
 </ul>
 
 </nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a><ul>
+<li><a class="reference internal" href="#md">MDファイル生成バッチ</a></li>
+<li><a class="reference internal" href="#id1">要約ファイル生成バッチ</a></li>
+<li><a class="reference internal" href="#qdrant">Qdrant登録バッチ</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
   </aside>
   <div class="content">
   <main class="body" role="main">
     
-  <section class="tex2jax_ignore mathjax_ignore" id="step-1-4">
-<h1>📗 Step 1.4 ファイル要約処理のバッチ化<a class="headerlink" href="#step-1-4" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="step-3-2-qdrant">
+<h1>📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化<a class="headerlink" href="#step-3-2-qdrant" title="Link to this heading">¶</a></h1>
 <p class="page-dates">2026/12/17公開 2026/12/17更新</p>
+<p>3系統のバッチを動かす</p>
+<section id="md">
+<h2>MDファイル生成バッチ<a class="headerlink" href="#md" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>基底パスから、PDFファイル(FILE.pdf)をfindし、doclingでMDファイル(FILE.pdf.md)を生成する。</p></li>
+<li><p>FILE.pdf.mdがすでに存在し、FILE.pdfより新しい場合は、再生成しない。</p></li>
+</ul>
+</section>
+<section id="id1">
+<h2>要約ファイル生成バッチ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>基底パスから、PDF.MDファイル(FILE.pdf.md)をfindし、要約mdファイル(FILE.pdf.summary.md)を生成する。</p></li>
+<li><p>FILE.pdf.summary.mdがすでに存在し、FILE.pdf.mdより新しい場合は、再生成しない。</p></li>
+</ul>
+</section>
+<section id="qdrant">
+<h2>Qdrant登録バッチ<a class="headerlink" href="#qdrant" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>基底パスから、PDF.SUMMARY.MDファイル(FILE.pdf.sammary.md)をfindし、Qdrantに登録する。</p></li>
+<li><p>FILE.pdf.sammary.mdがすでにQdrantに登録されていて、登録時刻がFILE.pdf.sammary.mdより新しい場合は、再登録しない。</p></li>
+</ul>
+</section>
 </section>
 
 
   </main>
     <nav class="prev-next" aria-label="前後のページ">
-      <a class="prev" href="013%20%F0%9F%93%97%20Step%201.3%20gpt-oss-120b%E3%81%AB%E3%82%88%E3%82%8BPDF%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E8%A6%81%E7%B4%84.html"><span class="label">‹ 前へ</span><span class="title">📗 Step 1.3 gpt-oss-120bによるPDFファイル要約</span></a>
-      <a class="next" href="020%20%F0%9F%93%97%20Step%202.%20AnythingLLM%E3%81%AE%E8%A8%AD%E5%AE%9A.html"><span class="label">次へ ›</span><span class="title">📗 Step 2. AnythingLLMの設定</span></a>
+      <a class="prev" href="031%20%F0%9F%93%97%20Step%203.1%20Qdrant%E3%81%B8%E3%81%AE%E3%83%89%E3%82%AD%E3%83%A5%E3%83%A1%E3%83%B3%E3%83%88%E7%99%BB%E9%8C%B2.html"><span class="label">‹ 前へ</span><span class="title">📗 Step 3.1 Qdrantへのドキュメント登録</span></a>
+      <a class="next" href="040%20%F0%9F%93%99%20Step%204%20%E3%83%A2%E3%83%87%E3%83%AB%E3%81%A8%E3%83%99%E3%82%AF%E3%83%88%E3%83%ABDB%E3%81%8B%E3%82%89%E8%A7%A3%E7%AD%94%E3%82%92%E3%81%A4%E3%81%8F%E3%82%8B.html"><span class="label">次へ ›</span><span class="title">📙 Step 4 モデルとベクトルDBから解答をつくる</span></a>
     </nav>
   </div>
 </div>
