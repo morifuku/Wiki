@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 埋め込みモデル &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/03eadd84.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="🟦 推論エンジン" href="81a7a571.html" />
+    <link rel="prev" title="📙 Attension" href="dd79b157.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b520e0fb.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="ad75a559.html">🟦 基礎</a>
+    <span class="sep">»</span><span class="current">📙 埋め込みモデル</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (17)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c9a16c3f.html">🟦 イメージ生成 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="33ee0fa4.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b3c428.html">🟦 コマンド (1)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="ad75a559.html">🟦 基礎 (2)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="dd79b157.html">📙 Attension</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 埋め込みモデル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="81a7a571.html">🟦 推論エンジン (2)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 埋め込みモデル</a><ul>
+<li><a class="reference internal" href="#id2">🟩 埋め込みモデル</a></li>
+<li><a class="reference internal" href="#db">🟩 ベクターDBとの違い</a></li>
+<li><a class="reference internal" href="#id3">🟩 変換も、検索も同じモデルを使わないと、トンチンカンなことになる？</a></li>
+<li><a class="reference internal" href="#id4">🟩 どんなモデルがあるの？オープンとクローズドがある？</a><ul>
+<li><a class="reference internal" href="#api">🟧 クローズド（API専用）</a></li>
+<li><a class="reference internal" href="#id5">🟧 オープン（自前で動かせる）</a></li>
+<li><a class="reference internal" href="#id6">🟧 選び方の目安</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id7">🟩 埋め込みモデルは、色々は学習を通して作り上げられたもの？数学的なハッシュ関数？</a></li>
+<li><a class="reference internal" href="#id8">🟩 「これは似ているけど全然違うんだよ」という学習情報はないと思う</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 埋め込みモデル<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/20公開 2026/12/20更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/20</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="id2">
+<h2>🟩 埋め込みモデル<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>埋め込みモデル（embedding model）は、文章や画像などのデータを、<mark>意味を表す固定長の数値ベクトル</mark>（例：768次元や1024次元の float 配列）<mark>に変換</mark>するモデルです。</p>
+<p><strong>何がうれしいのか</strong></p>
+<p>意味が近いもの同士は、ベクトル空間でも近い位置に置かれるように学習されています。そのため、意味の近さを数値の距離（コサイン類似度や内積など）で計算できます。</p>
+<ul class="simple">
+<li><p>「犬の散歩」と「ペットを外に連れ出す」は単語がほとんど重ならないが、ベクトルは近くなる</p></li>
+<li><p>「犬の散歩」と「株価の暴落」はベクトルが遠くなる</p></li>
+</ul>
+<p>キーワード一致ではなく意味で検索できるのはこの性質のおかげです。</p>
+<p><strong>生成モデル（LLM）との違い</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>埋め込みモデル</p></th>
+<th class="head"><p>生成モデル（LLM）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>出力</p></td>
+<td><p>ベクトル（数値の配列）</p></td>
+<td><p>テキスト</p></td>
+</tr>
+<tr class="row-odd"><td><p>用途</p></td>
+<td><p>検索・分類・クラスタリング・類似度計算</p></td>
+<td><p>文章生成・対話</p></td>
+</tr>
+<tr class="row-even"><td><p>サイズ</p></td>
+<td><p>比較的小さく速い</p></td>
+<td><p>大きい</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>典型的な使い方（RAG）</strong></p>
+<ol class="arabic simple">
+<li><p>社内文書などを適当な長さ（チャンク）に分割する</p></li>
+<li><p><mark>各チャンクを埋め込みモデルでベクトル化し、ベクトルDB（Qdrant など）に格納する</mark></p></li>
+<li><p><mark>質問文も同じモデルでベクトル化し、近いチャンクを検索する</mark></p></li>
+<li><p>見つかったチャンクを LLM に渡して回答を生成させる</p></li>
+</ol>
+<p>Docling で PDF をテキスト化し、埋め込んで Qdrant に入れる、というのがまさにこの流れです。</p>
+<p><strong>実用上の注意点</strong></p>
+<ul class="simple">
+<li><p>格納するときと検索するときは同じモデルを使う必要があります。モデルが変わるとベクトル空間が別物になるので、全件を再埋め込みすることになります。</p></li>
+<li><p>次元数はモデルで決まっていて、Qdrant のコレクション作成時に指定します。</p></li>
+<li><p>日本語を扱うなら多言語対応のモデル（例：multilingual-e5 系、bge-m3 など）を選ぶ必要があります。</p></li>
+<li><p>入力できるトークン数には上限があり、長い文書はチャンク分割が前提になります。</p></li>
+<li><p>RTX 3060 クラスの GPU でも十分動き、CPU だけでも小型のモデルなら実用的な速さで動きます。</p></li>
+</ul>
+</section>
+<section id="db">
+<h2>🟩 ベクターDBとの違い<a class="headerlink" href="#db" title="Link to this heading">¶</a></h2>
+<p>一言でいうと、<mark>埋め込みモデルはベクトルを作る</mark>もの、<mark>ベクターDBは作られたベクトルを保存して高速に検索する</mark>ものです。役割が違うので、セットで使います。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>埋め込みモデル</p></th>
+<th class="head"><p>ベクターDB（Qdrant など）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>役割</p></td>
+<td><p>テキストや画像をベクトルに<mark>変換する</mark></p></td>
+<td><p>ベクトルを保存し、近いものを<mark>探す</mark></p></td>
+</tr>
+<tr class="row-odd"><td><p>正体</p></td>
+<td><p><mark>ニューラルネット</mark>（推論処理）</p></td>
+<td><p><mark>データベース</mark>（ストレージとインデックス）</p></td>
+</tr>
+<tr class="row-even"><td><p>入力</p></td>
+<td><p>テキスト・画像</p></td>
+<td><p>ベクトル（＋メタデータ）</p></td>
+</tr>
+<tr class="row-odd"><td><p>出力</p></td>
+<td><p>ベクトル</p></td>
+<td><p>類似度の高いレコードのID・スコア・ペイロード</p></td>
+</tr>
+<tr class="row-even"><td><p>主な負荷</p></td>
+<td><p>GPU/CPU の演算</p></td>
+<td><p>メモリ・ディスク・インデックス構造</p></td>
+</tr>
+<tr class="row-odd"><td><p>中身を理解するか</p></td>
+<td><p>する（意味を数値にする）</p></td>
+<td><p>しない（数値の距離を計算するだけ）</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>処理の流れでいうと</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[登録]  文書 → 埋め込みモデル → ベクトル → ベクターDBに格納
+[検索]  質問 → 埋め込みモデル → ベクトル → ベクターDBで近傍検索 → 結果
+</pre></div>
+</div>
+<p>ベクターDBは自分ではテキストを理解しません。渡されたベクトル同士の距離を、HNSW などの近似最近傍（ANN）インデックスを使って大量のデータから速く探すのが仕事です。何百万件ものベクトルを総当たりで比べると遅いので、そのためのインデックスやフィルタ、永続化、レプリケーションを受け持っています。</p>
+<p><strong>ややこしい点</strong></p>
+<ul class="simple">
+<li><p>Qdrant などには、<mark>テキストを渡すと内部で埋め込みも済ませてくれる機能</mark>（Qdrant の FastEmbed 連携など）があります。それでも、裏では埋め込みモデルが別に動いています。</p></li>
+<li><p>「意味的に正しく検索できるか」は主に埋め込みモデルの質で決まります。「速く・大量に・条件付きで検索できるか」はベクターDBの性能で決まります。</p></li>
+<li><p>ベクトルを数千件ほど持つだけなら、ベクターDBを使わずに numpy や pgvector（PostgreSQL の拡張）で済ませることもできます。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>🟩 変換も、検索も同じモデルを使わないと、トンチンカンなことになる？<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>はい、トンチンカンな結果になります。しかも多くの場合、エラーにならずに、それらしい間違った結果が返ってくるので厄介です。</p>
+<p><strong>なぜか</strong></p>
+<p>ベクトルの各次元が何を意味するかは、モデルごとに学習の過程で勝手に決まります。モデルAの「3番目の値が大きい」とモデルBの「3番目の値が大きい」には何の関係もありません。座標系の違う地図どうしで距離を測るようなもので、数値の計算はできても意味がありません。</p>
+<p><strong>起こり方は2パターン</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ケース</p></th>
+<th class="head"><p>何が起きるか</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>次元数が違う（768 と 1024 など）</p></td>
+<td><p>Qdrant がエラーを返すので、すぐ気づける</p></td>
+</tr>
+<tr class="row-odd"><td><p>次元数がたまたま同じ</p></td>
+<td><p>エラーにならず、ランダムに近い結果が返る。いちばん危険</p></td>
+</tr>
+</tbody>
+</table>
+<p><strong>同じモデル名でも注意が要るケース</strong></p>
+<ul class="simple">
+<li><p><strong>バージョン違い</strong>：v1 と v2 は別モデルとして扱う必要があります。名前が似ていても互換性はありません。</p></li>
+<li><p><strong>プレフィックス</strong>：e5 系などのモデルは、検索文に <code class="docutils literal notranslate"><span class="pre">query:</span> </code>、格納する文書に <code class="docutils literal notranslate"><span class="pre">passage:</span> </code> を付ける前提で学習されています。付け忘れても動きますが、精度が落ちます。モデルの使い方の説明を確認してください。</p></li>
+<li><p><strong>正規化や量子化の設定</strong>：格納時と検索時で正規化の有無を揃えないと、スコアがずれます。</p></li>
+</ul>
+<p><strong>運用上の対策</strong></p>
+<ul class="simple">
+<li><p>コレクション名やペイロードにモデル名とバージョンを記録しておく（例：<code class="docutils literal notranslate"><span class="pre">docs_bge-m3_v1</span></code>）</p></li>
+<li><p>モデルを変えるときは新しいコレクションを作って全件を再埋め込みし、終わったら切り替える</p></li>
+<li><p>例外として、最初から共通の空間に埋め込むよう学習されたモデル（CLIP のテキストと画像など）は、同じモデルの中の別エンコーダどうしで比較できます。それでもモデル自体は同じものです。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h2>🟩 どんなモデルがあるの？オープンとクローズドがある？<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<p>はい、あります。大きく分けると、API経由でしか使えないクローズドなモデルと、重みが公開されていて自分のマシンで動かせるオープンなモデルの2種類です。</p>
+<section id="api">
+<h3>🟧 クローズド（API専用）<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<p><mark>OpenAI・Gemini・Cohere の埋め込みモデルは、どれも重みが非公開でAPI経由でしか使えず、セルフホストはできません。</mark></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>提供元</p></th>
+<th class="head"><p>主なモデル</p></th>
+<th class="head"><p>特徴</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OpenAI</p></td>
+<td><p>text-embedding-3-small / -large</p></td>
+<td><p>定番。ただし大きな刷新がしばらくなく、ランキングでは順位を落としているとの評価もあります</p></td>
+</tr>
+<tr class="row-odd"><td><p>Google</p></td>
+<td><p>gemini-embedding-001 / Gemini Embedding 2</p></td>
+<td><p>Gemini Embedding 2 はテキスト・画像・動画・音声・PDF を1つのモデルで埋め込める</p></td>
+</tr>
+<tr class="row-even"><td><p>Voyage AI（MongoDB傘下）</p></td>
+<td><p>Voyage 4 シリーズ</p></td>
+<td><p>シリーズ内の異なるサイズのモデルどうしで互換性のあるベクトルを生成できる</p></td>
+</tr>
+<tr class="row-odd"><td><p>Cohere</p></td>
+<td><p>Embed 5（Pro / Fast）</p></td>
+<td><p>2026年9月30日リリース。従来の v3/v4 系を置き換えた</p></td>
+</tr>
+</tbody>
+</table>
+<p>料金は100万トークンあたり数セント程度で、安いものは <span class="math notranslate nohighlight">\(0.02（text-embedding-3-small、voyage-4-lite など）、高いものは \)</span>0.20（Gemini Embedding 2 のテキスト入力）くらいの幅があります。</p>
+</section>
+<section id="id5">
+<h3>🟧 オープン（自前で動かせる）<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>モデル</p></th>
+<th class="head"><p>特徴</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BGE-M3（BAAI）</p></td>
+<td><p>多言語対応の定番。日本語でもよく使われる</p></td>
+</tr>
+<tr class="row-odd"><td><p>multilingual-e5（Microsoft）</p></td>
+<td><p>多言語対応。<code class="docutils literal notranslate"><span class="pre">query:</span></code> / <code class="docutils literal notranslate"><span class="pre">passage:</span></code> のプレフィックスを付けて使う</p></td>
+</tr>
+<tr class="row-even"><td><p>Qwen3-Embedding（Alibaba）</p></td>
+<td><p>高性能で、サイズの選択肢が多い</p></td>
+</tr>
+<tr class="row-odd"><td><p>EmbeddingGemma（Google）</p></td>
+<td><p>3億800万パラメータで、端末上で動かす用途向け</p></td>
+</tr>
+<tr class="row-even"><td><p>Ruri（名古屋大）、sarashina-embedding（SB Intuitions）</p></td>
+<td><p>日本語に特化したモデル</p></td>
+</tr>
+</tbody>
+</table>
+<p>ベンチマークでも、Qwen や NVIDIA のオープンなモデルが上位のクローズドなモデルに急速に追いついてきていると言われています。ただし、オープンなモデルがすべて商用利用できるわけではなく、研究用途限定のライセンス（CC-BY-NC-4.0 など）のものと、Apache 2.0 のように制約の緩いものがあります。使う前にライセンスを確認してください。</p>
+</section>
+<section id="id6">
+<h3>🟧 選び方の目安<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>データを外に出したくない、または量が多い</strong> → オープンなモデル。RTX 3060（12GB）なら BGE-M3 や Ruri、Qwen3-Embedding の小さめのサイズが十分動きます。</p></li>
+<li><p><strong>手軽さ、または画像なども混ぜたい</strong> → API（Gemini、Voyage、Cohere など）</p></li>
+<li><p><strong>日本語の性能を比べたい</strong> → 英語中心の MTEB ではなく、日本語向けのベンチマーク JMTEB を見ます。28個のデータセット・5種類のタスクで構成されたものです。</p></li>
+<li><p><strong>前の話との関係</strong>：クローズドなモデルはバージョンが上がると互換性がなくなることがあります。たとえばgemini-embedding-001 と gemini-embedding-2 はベクトル空間に互換性がないので、移行すると既存データを全件埋め込み直すことになります。</p></li>
+</ul>
+<p>ランキングは頻繁に入れ替わるので、最終的には自分のデータで2〜3個試して比べるのが確実です。</p>
+</section>
+</section>
+<section id="id7">
+<h2>🟩 埋め込みモデルは、色々は学習を通して作り上げられたもの？数学的なハッシュ関数？<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<p>学習で作り上げられたものです。数学的に設計されたハッシュ関数ではありません。性質はむしろハッシュ関数と正反対です。</p>
+<p><strong>ハッシュ関数との違い</strong></p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>暗号学的ハッシュ（SHA-256 など）</p></th>
+<th class="head"><p>埋め込みモデル</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>作り方</p></td>
+<td><p>人間が数式で設計する</p></td>
+<td><p>データから学習する</p></td>
+</tr>
+<tr class="row-odd"><td><p>似た入力</p></td>
+<td><p>1文字違うだけで全く別の値になる（雪崩効果）</p></td>
+<td><p>意味が似ていれば近い値になる</p></td>
+</tr>
+<tr class="row-even"><td><p>目的</p></td>
+<td><p>同一性の確認、改ざん検知</p></td>
+<td><p>意味の近さの計算</p></td>
+</tr>
+<tr class="row-odd"><td><p>出力の各ビットや次元</p></td>
+<td><p>意味を持たない</p></td>
+<td><p>学習の結果、何らかの特徴を表す</p></td>
+</tr>
+</tbody>
+</table>
+<p>ハッシュは似たものをわざとバラバラに散らすのが仕事で、 <mark>埋め込みは似たものを近くに集める</mark> のが仕事です。</p>
+<p><strong>どう学習するか（ざっくり）</strong></p>
+<ol class="arabic simple">
+<li><p><strong>事前学習</strong>：BERT のような Transformer に、大量のテキストで言語そのものを学ばせます（穴埋め問題など）。最近は LLM を土台にすることも多いです。</p></li>
+<li><p><strong>対照学習（contrastive learning）</strong>：ここが埋め込みモデルとしての本番です。</p>
+<ul class="simple">
+<li><p>正例ペア：「質問とその答えの文書」「同じ意味の言い換え」など</p></li>
+<li><p>負例：関係のない文書や、紛らわしいけれど違う文書</p></li>
+<li><p><mark>正例ペアのベクトルは近づけ、負例は遠ざけるように重みを少しずつ調整します。これを何億ペアも繰り返します。</mark></p></li>
+</ul>
+</li>
+<li><p><strong>出力の作り方</strong>：Transformer が出すトークンごとのベクトルを平均する（mean pooling）か、特定のトークンの出力を取るかして、1本の固定長ベクトルにまとめます。</p></li>
+</ol>
+<p>ですから、モデルが何を近いとみなすかは学習データ次第です。日本語特化モデルが日本語で強く、法律や医療に特化したモデルがその分野で強いのはこのためです。また、各次元が具体的に何を意味するかは人間には解釈できません。前に話した「別のモデルとはベクトル空間が互換しない」理由もここにあります。</p>
+<p><strong>ハッシュ寄りの手法もある</strong></p>
+<p>LSH（Locality Sensitive Hashing、局所性鋭敏型ハッシュ）は、似た入力が同じバケツに入りやすいように数学的に設計されたハッシュです。ただしこれは埋め込み済みのベクトルを速く検索するための道具で、ベクターDBの内部インデックス側の技術です。意味を理解する部分は、やはり学習済みの埋め込みモデルが担っています。</p>
+</section>
+<section id="id8">
+<h2>🟩 「これは似ているけど全然違うんだよ」という学習情報はないと思う<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>実は、その情報はかなり意図的に作られています。ハードネガティブ（hard negatives）と呼ばれ、埋め込みモデルの性能を左右する重要な要素です。</p>
+<p><strong>ハードネガティブの作り方</strong></p>
+<ol class="arabic">
+<li><p><strong>既存の検索でわざと間違いを拾う</strong><br />
+質問に対して、BM25（キーワード検索）や一世代前の埋め込みモデルで上位に出てきたのに正解ではない文書を集めます。単語は重なっていて似て見えるのに答えではない文書なので、まさに「似ているけど違う」の例になります。</p></li>
+<li><p><strong>NLI（自然言語推論）データセットの「矛盾」ラベルを使う</strong><br />
+SNLI や MNLI などには、人間が文のペアに「含意」「中立」「矛盾」のラベルを付けたデータがあります。</p>
+<ul class="simple">
+<li><p>「男性がギターを弾いている」と「男性は楽器を演奏している」→ 含意（正例）</p></li>
+<li><p>「男性がギターを弾いている」と「男性はギターを弾いていない」→ 矛盾（ハードネガティブ）</p></li>
+</ul>
+<p>日本語版（JSNLI など）もあります。</p>
+</li>
+<li><p><strong>LLM に作らせる</strong><br />
+最近の主流です。「この文書に似ているけれど、この質問の答えにはならない文書を書いて」と LLM に生成させます。E5-mistral や Qwen3-Embedding などは、こうした合成データを大量に使っています。</p></li>
+<li><p><strong>クロスエンコーダから蒸留する</strong><br />
+質問と文書を一緒に読んで関連度を精密に判定するモデル（リランカー）の採点結果を教師にして、微妙な違いを埋め込みモデルに覚え込ませます。</p></li>
+</ol>
+<p><strong>とはいえ、直感には一理あります</strong></p>
+<p>これだけ工夫しても、埋め込みモデルは次のような違いが今でも苦手です。</p>
+<ul class="simple">
+<li><p><strong>否定</strong>：「〇〇できる」と「〇〇できない」が近くなりがち</p></li>
+<li><p><strong>数値や固有名詞</strong>：「2024年の売上」と「2025年の売上」、「型番A」と「型番B」の区別</p></li>
+<li><p><strong>立場の入れ替え</strong>：「AがBを訴えた」と「BがAを訴えた」</p></li>
+</ul>
+<p>文章全体を1本のベクトルに圧縮するので、細かい論理の違いが潰れてしまうためです。そのため実際の RAG では、埋め込みで候補を数十件ほど広めに取り、リランカーで精密に並べ直すという二段構えにすることが多いです。型番やエラーコードのような完全一致が重要な検索には、キーワード検索を併用するハイブリッド検索も使われます。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="dd79b157.html"><span class="label">‹ 前へ</span><span class="title">📙 Attension</span></a>
+      <a class="next" href="81a7a571.html"><span class="label">次へ ›</span><span class="title">🟦 推論エンジン</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
