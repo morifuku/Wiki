@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 参考11. Muse Glimmer 1.5 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/4f06eceb.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="🟪 動画生成AI" href="6b650eba.html" />
+    <link rel="prev" title="📙 参考10. gpt-oss-120bに画像情報を調べてもらう" href="a8d8a630.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="62b19eba.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📙 参考11. Muse Glimmer 1.5</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="35b0f427.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="49e1b091.html">📙 概要2. ローカルファイルをQdrantに登録する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4b66c7b4.html">📗 Step 1. オープン系LLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7ce96334.html">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3e523098.html">📙 Step 1.2 Docling導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9749f4ff.html">📗 Step 1.3 gpt-oss-120bによるPDFファイル要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d1926694.html">📗 Step 2. AnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7a6752d0.html">📗 Step 3. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b559c754.html">📗 Step 3.1 Qdrantへのドキュメント登録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c838d6e7.html">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6d2c5f63.html">📙 Step 4 モデルとベクターDBから解答をつくる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="323f158b.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5ceb25c3.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="87036f36.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="25fbfccd.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9c7eaf49.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7bfc4a25.html">📙 参考6. 必要GPU数の見積もり方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cfddc718.html">📙 参考7. ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bbfa1406.html">📙 参考8. MoEモデルについて詳しく</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07c4abe3.html">📙 参考9. ベクターDBの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a8d8a630.html">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 参考11. Muse Glimmer 1.5</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 参考11. Muse Glimmer 1.5</a><ul>
+<li><a class="reference internal" href="#q-muse-glimmer-1-5">🟩 Q. Muse Glimmer 1.5を使う</a></li>
+<li><a class="reference internal" href="#q-llmmeta">🟩 Q. ローカル向けLLMをサポートするMetaの戦略は</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="muse-glimmer-1-5">
+<h1>📙 参考11. Muse Glimmer 1.5<a class="headerlink" href="#muse-glimmer-1-5" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/20公開 2026/12/20更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/20</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-muse-glimmer-1-5">
+<h2>🟩 Q. Muse Glimmer 1.5を使う<a class="headerlink" href="#q-muse-glimmer-1-5" title="Link to this heading">¶</a></h2>
+<p>Muse Glimmer 1.5は、Metaが2026年12月18日に公開したオープンウェイトのローカル向けLLMです。</p>
+<p><strong>基本情報</strong></p>
+<ul class="simple">
+<li><p>開発はMeta Superintelligence Labs。パラメータ数30Bの密（dense）モデルで、エージェント処理やコーディングを一般向けGPU 1枚で動かす用途に作られています。</p></li>
+<li><p>前の版（Muse Glimmer 1.0）は2026年8月の公開です。初代は上位モデルMuse Sparkを蒸留したもので、専用の知覚エンコーダーを持つ約29.6Bのマルチモーダルモデルでした。1.5もこの30Bのアーキテクチャを引き継ぎ、新しいビジョンエンコーダーを加えています。</p></li>
+<li><p>入出力はテキストと画像を受け取り、テキストを返します。思考してから答える推論モデルです。</p></li>
+<li><p>コンテキスト長は1Mトークンです。</p></li>
+</ul>
+<p><strong>性能</strong></p>
+<ul class="simple">
+<li><p>Metaによると、1.0よりエージェント処理とコーディングの能力が大きく伸びています。ツール呼び出しが減って推論の効率が上がり、ローカルでの動作も速くなったため、同じサイズのローカルモデルでは最良だとしています。</p></li>
+<li><p>外部の評価では、Artificial Analysis Intelligence Indexのスコアが31です。同じくらいのサイズのオープンウェイトモデルの中央値は17なので、それを大きく上回ります。</p></li>
+<li><p>別の集計ではAA Intelligence Index v5.0.2で34、DeepSWE 1.1で74.1%、Terminal-Bench 4.1-AAで34.9%となっています。指数のバージョンによって数値が違います。</p></li>
+<li><p>ベンチマークの数値はMetaがxhighの推論設定で測ったものです。他社モデル向けに評価環境を調整していないため、他社モデルの本来の性能が出ていない可能性があると、Meta自身が断っています。</p></li>
+</ul>
+<p><strong>入手方法・動かし方</strong></p>
+<ul class="simple">
+<li><p>dev.meta.aiとHugging Faceで公開されています。フル精度版のほか、量子化版2種類と、高速化用のドラフトモデルDFlash-2も含まれます。ローカル実行向けに最適化したオープンソースの推論パッケージmuse-inferenceもGitHubで出ています。</p></li>
+<li><p>OpenRouterやNVIDIA NIM、LM Studio、Dockerでも初代Glimmerは配布されています。</p></li>
+<li><p>必要なメモリの目安として、LM Studioは初代について <mark>最小の版でも26GB以上のRAMが要るとしています。RTX 3060（VRAM 12GB）なら、量子化版を使い、一部をメインメモリへオフロードして動かすことになりそう</mark> です。これは私の推測で、確かめてはいません。</p></li>
+<li><p>ライセンスは、初代がApache 2.0です。1.5のライセンスは今回の検索では確認できませんでした。使う前にHugging Faceのモデルカードを見てください。</p></li>
+</ul>
+</section>
+<section id="q-llmmeta">
+<h2>🟩 Q. ローカル向けLLMをサポートするMetaの戦略は<a class="headerlink" href="#q-llmmeta" title="Link to this heading">¶</a></h2>
+<p>MetaはLlamaでオープン路線を取ったあと、2026年春にいったんクローズドへ寄せ、 <mark>8月のMuse Glimmerから再びオープンウェイトを出し始めました。今は「最先端の主力モデルはクローズド、普及と囲い込みはオープン」という二段構え</mark> です。</p>
+<p><strong>経緯</strong></p>
+<ul class="simple">
+<li><p>2026年4月、Meta Superintelligence Labs（Alexandr Wang率いる）の最初のモデルMuse Sparkは、コードを公開しないクローズドモデルとして出ました。Llamaで築いたオープン路線からの転換です。</p></li>
+<li><p>8月10日、Muse Glimmer（30B、Apache 2.0）を公開しました。同時にZuckerbergとWangが、上位のMuse Spark 1.2もオープンウェイト化すると表明しました。このときZuckerbergは、米国型オープンソースAIを訴える6,500語のエッセイも出しています。</p></li>
+<li><p>10月15日、Muse Spark Openを公開しました。総816B・アクティブ42Bのモデルで、Muse Spark 1.3と同じベースモデルを使っています。</p></li>
+<li><p>12月18日、Glimmer 1.5を公開しました。</p></li>
+</ul>
+<p><strong>戦略の柱</strong></p>
+<ol class="arabic simple">
+<li><p><strong>大小の役割分担</strong><br />
+上位モデルが難しい仕事をし、Glimmerがローカルで日常の仕事をこなす、という組み合わせを想定しています。GlimmerはMuse Sparkを蒸留した派生モデルという位置づけです。</p></li>
+<li><p><strong>クローズドで稼ぎ、オープンで広げる</strong><br />
+Metaの説明は、クローズドモデルでは最先端ラボと競い、オープンモデルでは届く範囲を最大にして、自社SNSの外の企業も取り込む、というものです。収益化はAPI中心です。Muse Spark 1.2にはContributor版という安い料金枠があり、その代わり入出力データがMetaの学習に使われます。</p></li>
+<li><p><strong>企業のデータ管理ニーズに応える</strong><br />
+<mark>データを手元に置き、インフラを自分で管理したいという企業の需要に合わせています</mark> 。ネットに出さずにオフラインで動けば、データ漏えいのリスクも下げられます。</p></li>
+<li><p><strong>ハードウェアベンダーとの連携</strong><br />
+AMD、Arm、Dell、Intel、Nvidiaと組んで、機器ごとの最適化を進めています。アナリストのFuturumは、自社が持たないハードウェア上に自社モデルを広げる「流通戦略」だと見ています。</p></li>
+<li><p><strong>地政学と政策</strong><br />
+Moonshot、Alibaba、DeepSeekといった中国勢がオープンウェイトで先行する一方、OpenAI・Anthropic・Googleの主力モデルはクローズドのままです。Metaはその隙間を狙っています。オープンへの姿勢で他社と差をつけ、利用者や政府の支持を得るための政治的な論拠にする狙いもある、とFortuneは見ています。</p></li>
+</ol>
+<p><strong>懐疑的な見方</strong></p>
+<ul class="simple">
+<li><p>Futurumは、Zuckerbergが「一部の」オープンモデルの公開を再開すると言った点を指摘しています。Wangも公開対象をSpark 1.2の「あるバージョン」と表現しました。どちらも、公開しない余地を残した言い方だという見方です。</p></li>
+<li><p>AI戦略がうまくいっていないための路線転換だ、とする論評もあります。</p></li>
+<li><p>公開されるのは重み（オープンウェイト）で、学習データまで含む完全なオープンソースではない点も区別して見ておく必要があります。</p></li>
+</ul>
+<p>ローカル向けモデルについては、「ローカルのGlimmerで日常の作業を回し、難しい部分はSparkのAPIやSpark Openで処理する」という使い方をMetaは想定しているようです。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="a8d8a630.html"><span class="label">‹ 前へ</span><span class="title">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</span></a>
+      <a class="next" href="6b650eba.html"><span class="label">次へ ›</span><span class="title">🟪 動画生成AI</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
