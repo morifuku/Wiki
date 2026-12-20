@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="../../">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 Ming-Image-0.2-Design &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="../../_static/media.css?v=8a2712fc" />
+    <script src="../../_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="../../_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="../../_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/AI%E7%94%A8%E8%AA%9E%E9%9B%86/%E3%82%A4%E3%83%A1%E3%83%BC%E3%82%B8%E7%94%9F%E6%88%90/%F0%9F%93%99%20Ming-Image-0.2-Design.html" />
+    <link rel="icon" href="../../_static/llama.ico"/>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="検索" href="../../search.html" />
+    <link rel="next" title="📙 Nano Banana 3" href="%F0%9F%93%99%20Nano%20Banana%203.html" />
+    <link rel="prev" title="📙 LoRA" href="%F0%9F%93%99%20LoRA.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="../../_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="../../index.html"><img class="logo" src="../../_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="../../index.html">ホーム</a>
+    <span class="sep">»</span><a href="../index.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="index.html">🟦 イメージ生成</a>
+    <span class="sep">»</span><span class="current">📙 Ming-Image-0.2-Design</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="../../search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../%E3%83%AD%E3%83%BC%E3%82%AB%E3%83%ABLLM%E6%A7%8B%E7%AF%89/index.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E5%8B%95%E7%94%BB%E7%94%9F%E6%88%90AI/index.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../FPGA%E5%9B%9E%E8%B7%AF%E7%94%9F%E6%88%90AI/index.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../5G%E3%83%A9%E3%83%9C%E6%A7%8B%E7%AF%89/index.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%BB%E5%AD%90%E5%B7%A5%E4%BD%9C%E6%97%A5%E8%A8%98/index.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../%E9%9B%91%E5%AD%A6/index.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">🟪 AI用語集 (16)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">🟦 イメージ生成 (11)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20ACE-Music-V1-Flash.html">📙 ACE-Music-V1-Flash</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Anima.html">📙 Anima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Ideogram.html">📙 Ideogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20LightX2V%20Turbo%20Fusion%20LoRA.html">📙 LightX2V Turbo Fusion LoRA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20LoRA.html">📙 LoRA</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 Ming-Image-0.2-Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Nano%20Banana%203.html">📙 Nano Banana 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Real-ESRGAN.html">📙 Real-ESRGAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20SenseNova%20U1.6.html">📙 SenseNova U1.6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20TaoMate-RefVSR.html">📙 TaoMate-RefVSR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="%F0%9F%93%99%20Z-Image.html">📙 Z-Image</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%82%A8%E3%83%BC%E3%82%B8%E3%82%A7%E3%83%B3%E3%83%88/index.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89/index.html">🟦 コマンド (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E5%9F%BA%E7%A4%8E/index.html">🟦 基礎 (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../%E6%8E%A8%E8%AB%96%E3%82%A8%E3%83%B3%E3%82%B8%E3%83%B3/index.html">🟦 推論エンジン (2)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 Ming-Image-0.2-Design</a><ul>
+<li><a class="reference internal" href="#id1">🟩 Ming-Image-0.2-Design</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="ming-image-0-2-design">
+<h1>📙 Ming-Image-0.2-Design<a class="headerlink" href="#ming-image-0-2-design" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/20公開 2026/12/20更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/20</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="id1">
+<h2>🟩 Ming-Image-0.2-Design<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>Ming-Image-0.2-Designは、Ant Group（アント・グループ）のAI研究チームinclusionAIが公開した、デザイン制作向けの画像生成モデルです。EC用の商品画像、Webレイアウト、空間レンダリングといったデザイン用途のラスター画像を生成します。</p>
+<p><strong>概要</strong></p>
+<ul class="simple">
+<li><p>リリース日は2026-11-25です。HuggingFace上でMITライセンスで公開されました。</p></li>
+<li><p>MITライセンスなので、公開時点から商用利用もできます。</p></li>
+<li><p>構造は60億パラメータのDiffusion Transformer（DiT）で、整ったグラフィックレイアウト、リアルなライティング、正確な文字描画に特化して調整されています。</p></li>
+</ul>
+<p><strong>特徴</strong></p>
+<ul class="simple">
+<li><p>写真のリアルさより、ビジュアルデザインを重視しています。UI画面、ECのヒーロー画像、複数セクションからなるWebレイアウト、空間レンダリングを生成でき、2048pxで読める文字を描画できます。</p></li>
+<li><p>前の版（0.1）との違いとして、公式資料では0.2の開発の重点が複雑な構図、照明、テキストにあるとされています。</p></li>
+<li><p>評価も高く、Artificial Analysisの文生図（テキストから画像）ランキングで、オープンウェイトモデルの1位に入っています。</p></li>
+<li><p>周辺ツールと組み合わせて使えます。レイヤー分解モデルを使うと、デザイン画像を文字・主体・背景、さらにキャラクターのパーツ単位まで透過レイヤーに分けられます。 またモデルカードによれば、Ling-3.2-flashと連携してデザイン案を操作できるWebページに変換できます。</p></li>
+</ul>
+<p><strong>使い方</strong></p>
+<ul class="simple">
+<li><p>ComfyUIがネイティブで対応しています。 ComfyUIで使うときは注意点があります。bf16のtransformerファイルは公開時の名前が <code class="docutils literal notranslate"><span class="pre">ming_image_0.2_design_bf16.safetensor</span></code> になっているので、<code class="docutils literal notranslate"><span class="pre">.safetensors</span></code> に名前を変えないとローダーの一覧に出てきません。</p></li>
+<li><p>手元で動かさずAPIでも使えます。DeepInfraでは1024x1024の画像1枚あたり$0.010です。</p></li>
+</ul>
+<p>ComfyUIのGPUサーバーで動かす場合、6Bをbf16で読み込むと重みだけでおよそ12GBになります（私の概算です）。RTX 3060（12GB）ではぎりぎりなので、テキストエンコーダーなども合わせるとオフロードや量子化版が必要になるかもしれません。</p>
+<p>Sources:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://huggingface.co/inclusionAI/Ming-Image-0.2-Design">inclusionAI/Ming-Image-0.2-Design（HuggingFace）</a></p></li>
+</ul>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="%F0%9F%93%99%20LoRA.html"><span class="label">‹ 前へ</span><span class="title">📙 LoRA</span></a>
+      <a class="next" href="%F0%9F%93%99%20Nano%20Banana%203.html"><span class="label">次へ ›</span><span class="title">📙 Nano Banana 3</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
