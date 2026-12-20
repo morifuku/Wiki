@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🟪 5Gラボ構築 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/f1fc17b1.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="🟦 Durantaプロジェクト" href="064200a8.html" />
+    <link rel="prev" title="📗 FPGA回路生成【2】アクチュエータ制御部を作ってもらった" href="a151480f.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><span class="current">🟪 5Gラボ構築</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">🟪 5Gラボ構築 (9)</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="064200a8.html">🟦 Durantaプロジェクト (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="018996a8.html">🟦 OpenShift SNO環境構築 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e5958488.html">🟦 RWN構成の5Gラボ構築 (3)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">🟪 5Gラボ構築</a><ul>
+<li><a class="reference internal" href="#gcn">🟩 5GCN（コアネットワーク）</a><ul>
+<li><a class="reference internal" href="#oai-cn5g-openairinterface-core-network-duranta">🟨 OAI CN5G（OpenAirInterface Core Network）/ Durantaプロジェクト</a></li>
+<li><a class="reference internal" href="#open5gs">🟨 Open5GS</a></li>
+<li><a class="reference internal" href="#free5gc">🟨 free5GC</a></li>
+<li><a class="reference internal" href="#sd-core-aether-onf">🟨 SD-Core（Aether / ONF系）</a></li>
+<li><a class="reference internal" href="#magma">🟨 Magma</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#gran">🟩 5GRAN</a><ul>
+<li><a class="reference internal" href="#duranta">🟨 Durantaプロジェクト</a></li>
+<li><a class="reference internal" href="#ueransim">🟨 UERANSIM</a></li>
+<li><a class="reference internal" href="#srsran-project-ocudu">🟨 srsRAN Project / OCUDU</a></li>
+<li><a class="reference internal" href="#packetrusher">🟨 PacketRusher</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id1">🟩 仮想化インフラ</a><ul>
+<li><a class="reference internal" href="#kubernetes-oss5gc-ran">🟨 素のKubernetes＋OSSの5GC/RAN（いちばん多い構成）</a></li>
+<li><a class="reference internal" href="#okd-openshift-sno">🟨 OKD／OpenShift SNO</a></li>
+<li><a class="reference internal" href="#starlingx-wind-riveross">🟨 StarlingX（Wind Riverの基盤のOSS版）</a></li>
+<li><a class="reference internal" href="#openstack-vnf">🟨 OpenStack（VNF時代の構成を試す場合）</a></li>
+<li><a class="reference internal" href="#oss">🟨 自動化・オーケストレーション層のOSS</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id2">🟩 最初の一歩としての構成例</a></li>
+<li><a class="reference internal" href="#sources">🟩 Sources:</a></li>
+<li><a class="reference internal" href="#contents">🟩 Contents:</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="g">
+<h1>🟪 5Gラボ構築<a class="headerlink" href="#g" title="Link to this heading">¶</a></h1>
+<p><img alt="" class="zoomable" src="_images/bbe418754aae.png" style="width: 512px;" /></p>
+<p>目指せ Home 5G = USRP + 5GRAN + 5GCN</p>
+<section id="gcn">
+<h2>🟩 5GCN（コアネットワーク）<a class="headerlink" href="#gcn" title="Link to this heading">¶</a></h2>
+<p>性能面のざっくりした傾向としては、制御プレーンの遅延はOpen5GSが最も良く、データレートはOAIが最高、リソース消費はfree5GCが最小という評価があります。</p>
+<section id="oai-cn5g-openairinterface-core-network-duranta">
+<h3>🟨 OAI CN5G（OpenAirInterface Core Network）/ Durantaプロジェクト<a class="headerlink" href="#oai-cn5g-openairinterface-core-network-duranta" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>3GPP準拠の5G SAコアです。ベアメタル/VM、Docker Composeでのコンテナ展開、<mark>OpenShift/Kubernetes上でのHelm Chart展開に対応</mark>しています。ライセンスはOAI Public License。</p></li>
+<li><p>将来的に <strong>Durantaプロジェクト</strong> に移行予定。ソースコードはすでにDurantaプロジェクトのGitHubリポジトリにも配置されている。</p></li>
+</ul>
+</section>
+<section id="open5gs">
+<h3>🟨 Open5GS<a class="headerlink" href="#open5gs" title="Link to this heading">¶</a></h3>
+<p>C言語で書かれています。Release 16準拠の4G/5G NSA対応EPCと5G SAコアを実装しており、ライセンスはAGPLv3です。安定性とドキュメントの充実から最も広く使われていると評価されており、最初の一本ならこれが無難です。</p>
+</section>
+<section id="free5gc">
+<h3>🟨 free5GC<a class="headerlink" href="#free5gc" title="Link to this heading">¶</a></h3>
+<p>Go言語で書かれています。台湾NYCUの研究者が2019年に作った、最初のオープンソース5Gコアで、2024年にLinux Foundation傘下に入りました。N3IWF（非3GPPアクセス）などを試すのに向いています。</p>
+</section>
+<section id="sd-core-aether-onf">
+<h3>🟨 SD-Core（Aether / ONF系）<a class="headerlink" href="#sd-core-aether-onf" title="Link to this heading">¶</a></h3>
+<p>クラウドネイティブ寄りの5Gコアです。論文ではOpen5GS・OAI・free5GCと並ぶ主要プラットフォームとして比較されています。Kubernetes前提で使います。</p>
+</section>
+<section id="magma">
+<h3>🟨 Magma<a class="headerlink" href="#magma" title="Link to this heading">¶</a></h3>
+<p>もともとはFacebook発で、現在はLinux Foundationのプロジェクトです。EPC/5GCに加えて、アクセスゲートウェイや管理機能まで含みます。主な用途は通信事業者や地域ネットワーク向けです。</p>
+</section>
+</section>
+<section id="gran">
+<h2>🟩 5GRAN<a class="headerlink" href="#gran" title="Link to this heading">¶</a></h2>
+<section id="duranta">
+<h3>🟨 Durantaプロジェクト<a class="headerlink" href="#duranta" title="Link to this heading">¶</a></h3>
+<p><mark>USRPで実際の電波を出し、市販のQuectel 5Gモデムを接続する構成まで組めます</mark>。RFsimulatorモードを使えばSDRなしでも動きます。</p>
+</section>
+<section id="ueransim">
+<h3>🟨 UERANSIM<a class="headerlink" href="#ueransim" title="Link to this heading">¶</a></h3>
+<p>gNBとUEのソフトウェアシミュレータです。無線機がなくても、コアへのRegistrationやPDUセッションを確認できます。コアだけ試すなら必須級です。</p>
+</section>
+<section id="srsran-project-ocudu">
+<h3>🟨 srsRAN Project / OCUDU<a class="headerlink" href="#srsran-project-ocudu" title="Link to this heading">¶</a></h3>
+<p>C++製のgNBです。OCUDUはsrsRAN-Projectのフォークです。</p>
+</section>
+<section id="packetrusher">
+<h3>🟨 PacketRusher<a class="headerlink" href="#packetrusher" title="Link to this heading">¶</a></h3>
+<p>Go製のUE/gNBシミュレータで、負荷試験向けです。</p>
+</section>
+</section>
+<section id="id1">
+<h2>🟩 仮想化インフラ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>5GCやRANの動きを学ぶなら、k3sやkubeadmにOpen5GS／free5GC、UERANSIMを組み合わせるのが最小構成で、手軽です。</p></li>
+<li><p>商用のテレコム基盤の運用を体験するなら、<mark>OpenShift SNO（またはOKD）にworkerを追加し</mark>、free5GCや<mark>OAIを載せる</mark>のがおすすめです。</p></li>
+<li><p>低遅延のvRAN、PTP、リアルタイム処理を見たいなら、StarlingXかOpenShiftのTelco RANプロファイルが向いています。</p></li>
+<li><p>ラボ規模では、商用の基盤よりも素のKubernetesやOSS版の基盤が使われることが多いです。よく見かける構成は次のとおりです。</p></li>
+</ul>
+<section id="kubernetes-oss5gc-ran">
+<h3>🟨 素のKubernetes＋OSSの5GC/RAN（いちばん多い構成）<a class="headerlink" href="#kubernetes-oss5gc-ran" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>k3s、kubeadm、MicroK8s、kindなどで軽量なクラスタを作り、その上でOpen5GS、free5GC、OAI（OpenAirInterface）のCN/RANをHelmで載せる構成です。</p></li>
+<li><p>研究室やPoC（概念実証）、個人の検証ではほぼこれが基本です。マシン1台でも動きます。</p></li>
+<li><p>ONFのAether（SD-Core）も、Kubernetes上で動く5GC一式として、大学や企業の私設5Gラボで使われています。</p></li>
+</ul>
+</section>
+<section id="okd-openshift-sno">
+<h3>🟨 OKD／OpenShift SNO<a class="headerlink" href="#okd-openshift-sno" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>商用に近い形で検証したい場合の定番です。SR-IOV Operator、PTP Operator、NUMA対応のスケジューリングなど、<mark>テレコム向けの機能をそのまま試せます</mark>。</p></li>
+<li><p>必要リソースが大きく、SNOでも8コア・32GB前後は欲しいところです。free5GCやOAIはOpenShift上での動作手順も公開されています。</p></li>
+</ul>
+</section>
+<section id="starlingx-wind-riveross">
+<h3>🟨 StarlingX（Wind Riverの基盤のOSS版）<a class="headerlink" href="#starlingx-wind-riveross" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>AIO-SX（1台構成）で動かせます。vRAN/エッジ寄りの検証、特にリアルタイムカーネルやPTPを試したいときに向いています。</p></li>
+<li><p>情報量はOpenShiftより少なめで、構築の手間もやや大きいです。</p></li>
+</ul>
+</section>
+<section id="openstack-vnf">
+<h3>🟨 OpenStack（VNF時代の構成を試す場合）<a class="headerlink" href="#openstack-vnf" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>DevStack、MicroStack、Kolla-Ansibleなどで構築します。今はCNFが主流なので、新しく選ぶ理由は少なくなっています。</p></li>
+</ul>
+</section>
+<section id="oss">
+<h3>🟨 自動化・オーケストレーション層のOSS<a class="headerlink" href="#oss" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>Nephio（Kubernetesネイティブなネットワーク自動化）や、欧州キャリア主導のSylvaは、上記の基盤の上に載せてラボで評価されています。</p></li>
+</ul>
+</section>
+</section>
+<section id="id2">
+<h2>🟩 最初の一歩としての構成例<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>ソフトだけで完結させる</strong>：Open5GS（またはOAI CN5G）とUERANSIMを、1台のUbuntuかVMに入れます。半日ほどでPDUセッションの確立と <code class="docutils literal notranslate"><span class="pre">ping</span></code> まで確認できます。</p></li>
+<li><p><strong>OAIで統一する</strong>：<mark>OAI CN5GをDocker Composeで立て、Duranta gNBとOAI UEをRFsimulatorモードで動かします</mark>。</p></li>
+<li><p><strong>実機で電波を出す</strong>：2.の構成にUSRP（B210など）と5Gモデム、テスト用SIMを加えます。実際に電波を出すので、電波法上の扱い（実験試験局の免許やシールド環境など）は事前に確認が必要です。</p></li>
+</ol>
+</section>
+<section id="sources">
+<h2>🟩 Sources:<a class="headerlink" href="#sources" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.linuxfoundation.org/press/lf-networking-and-openairinterface-software-alliance-osa-collaborate-to-announce-duranta-to-advance-open-source-ran-innovation">LF Networking and OSA announce Duranta</a></p></li>
+<li><p><a class="reference external" href="https://openairinterface.org/core-network/">OAI Core Network</a></p></li>
+<li><p><a class="reference external" href="https://www.cosmos-lab.org/wiki/public/tutorials/cellular-4g5g-oran/duranta-5g-sa-oai-cn5g">COSMOS: Duranta 5G SA + OAI CN5G チュートリアル</a></p></li>
+<li><p><a class="reference external" href="https://open-5g.github.io/core/">Open 5G – Core Network一覧</a></p></li>
+<li><p><a class="reference external" href="https://d2j16w31g89z0j.cloudfront.net/site/icoin2025/abs/B-2-5.pdf">Open-Source 5G Core Platforms: Performance Evaluation</a></p></li>
+<li><p><a class="reference external" href="https://convergedigest.com/?p=97808">free5GC joins Linux Foundation</a></p></li>
+</ul>
+</section>
+<section id="contents">
+<h2>🟩 Contents:<a class="headerlink" href="#contents" title="Link to this heading">¶</a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="064200a8.html">🟦 Durantaプロジェクト (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="018996a8.html">🟦 OpenShift SNO環境構築 (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="e5958488.html">🟦 RWN構成の5Gラボ構築 (3)</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="a151480f.html"><span class="label">‹ 前へ</span><span class="title">📗 FPGA回路生成【2】アクチュエータ制御部を作ってもらった</span></a>
+      <a class="next" href="064200a8.html"><span class="label">次へ ›</span><span class="title">🟦 Durantaプロジェクト</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

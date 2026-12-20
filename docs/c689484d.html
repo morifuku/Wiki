@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 基地局の位置情報 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/c689484d.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 家庭向け10Gbp光回線サービスと契約する意味" href="902cf3fe.html" />
+    <link rel="prev" title="📙 中華NICはなぜ安い" href="7721ecbf.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="d6edb00f.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="11c60431.html">🟦 ネットワーク雑学</a>
+    <span class="sep">»</span><span class="current">📙 基地局の位置情報</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cecc1a88.html">🟦 AI雑学 (17)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="11c60431.html">🟦 ネットワーク雑学 (15)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="0956e544.html">📙 010677で始まる電話番号</a></li>
+<li class="toctree-l3"><a class="reference internal" href="a64cea97.html">📙 ASICでのチェックサム計算</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2e26dc63.html">📙 NVIDIAによるMellanox買収</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00eb5cbe.html">📙 Scatter-Gather Listの通信方式が、うまくいく理由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09d8c67b.html">📙 pingに応答するもの</a></li>
+<li class="toctree-l3"><a class="reference internal" href="63da1888.html">📙 セキュリティベンダーの業態変化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2ad76d82.html">📙 モバイル網のHSSと固定網のHSS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="7721ecbf.html">📙 中華NICはなぜ安い</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 基地局の位置情報</a></li>
+<li class="toctree-l3"><a class="reference internal" href="902cf3fe.html">📙 家庭向け10Gbp光回線サービスと契約する意味</a></li>
+<li class="toctree-l3"><a class="reference internal" href="be8a6533.html">📙 衛星基地局間のハンドオーバ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="86ed0bed.html">📙 車載型基地局</a></li>
+<li class="toctree-l3"><a class="reference internal" href="34799906.html">📙 閉域ネットワークはセキュアなのか</a></li>
+<li class="toctree-l3"><a class="reference internal" href="7ef83775.html">📙 電波暗室と無響室</a></li>
+<li class="toctree-l3"><a class="reference internal" href="3845c77f.html">📙 電電公社の電柱に残る古い地名</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="48f2beb4.html">🟦 ロボット雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cc140676.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="371ecd9e.html">🟦 その他 (13)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 基地局の位置情報</a><ul>
+<li><a class="reference internal" href="#q-id">🟩 Q: 基地局のセルIDと位置情報は公開されているの？</a></li>
+<li><a class="reference internal" href="#id2">公式データ</a></li>
+<li><a class="reference internal" href="#db">公開されているクラウドソースDB</a></li>
+<li><a class="reference internal" href="#id3">商用サービス</a></li>
+<li><a class="reference internal" href="#id4">使うときの注意</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 基地局の位置情報<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/01公開 2026/12/17更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/10/18</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-id">
+<h2>🟩 Q: 基地局のセルIDと位置情報は公開されているの？<a class="headerlink" href="#q-id" title="Link to this heading">¶</a></h2>
+<p><strong>キャリアの公式データは公開されていません。</strong> ただし、有志がスマホで集めた推定位置のデータベースは公開されていて、事実上それが使われています。</p>
+</section>
+<section id="id2">
+<h2>公式データ<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>携帯キャリアは、セルID（MCC/MNC/TAC/ECI・NCIなど）と基地局の実際の位置の対応表を基本的に公開していません。セキュリティや競争上の理由と考えられます。</p></li>
+<li><p>日本の総務省「無線局等情報検索」でも、基地局の免許情報は市区町村単位の集計程度しか分からず、セルIDとの対応はありません。</p></li>
+</ul>
+</section>
+<section id="db">
+<h2>公開されているクラウドソースDB<a class="headerlink" href="#db" title="Link to this heading">¶</a></h2>
+<p><strong>OpenCelliD</strong></p>
+<ul class="simple">
+<li><p>公開DBとしては最大規模です。データは無料で利用・再配布でき、ライセンスはCC BY-SA 4.0です。</p></li>
+<li><p>アカウントを作ればCSVを一括ダウンロードできます。列はradio, mcc, net, area, cell, lon, lat, range, samplesなどです。</p></li>
+<li><p>現在は位置情報サービス企業のUnwired Labsが運営しています。</p></li>
+</ul>
+<p><strong>BeaconDB</strong></p>
+<ul class="simple">
+<li><p>セルタワー・WiFi・Bluetoothビーコンの位置を集める公開DBで、集約データはCC-0で公開されます。</p></li>
+<li><p>2024年に終了したMozilla Location Serviceの後継的な存在です。</p></li>
+</ul>
+<p>この2つは、Tower CollectorなどのAndroidアプリで、各地のGSM〜5G(NR)セルのGPS位置を投稿する仕組みで成り立っています。</p>
+</section>
+<section id="id3">
+<h2>商用サービス<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>Google Geolocation API、Unwired Labs、Combainなどは、セルIDを渡すと推定位置を返すAPIを提供しています。ただし、元データそのものは公開されていません。</p>
+</section>
+<section id="id4">
+<h2>使うときの注意<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>座標は基地局の実際の位置ではありません。</strong> 観測した端末の位置から推定した値（重心に近いもの）なので、数百m〜数kmずれることがあります。</p></li>
+<li><p><strong>地域によってデータ量に差があります。</strong> 日本は都市部は比較的データが多い一方、地方や5G NRのセルはまばらです。</p></li>
+<li><p><strong>ライセンスの違いに注意が必要です。</strong> OpenCelliDはCC BY-SA（帰属表示と継承が必要）、BeaconDBはCC-0です。製品に組み込む場合はこの違いが効いてきます。</p></li>
+</ul>
+<p>Sources:</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://en.wikipedia.org/wiki/OpenCelliD">OpenCelliD - Wikipedia</a></p></li>
+<li><p><a class="reference external" href="https://aws.amazon.com/marketplace/pp/prodview-ljzfb55am2rla">OpenCellID on AWS Data Exchange</a></p></li>
+<li><p><a class="reference external" href="https://f-droid.org/packages/info.zamojski.soft.towercollector/">Tower Collector (F-Droid)</a></p></li>
+<li><p><a class="reference external" href="https://unwiredlabs.com/blog/?p=226">Unwired Labs blog: OpenCelliD maintainership</a></p></li>
+</ul>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="7721ecbf.html"><span class="label">‹ 前へ</span><span class="title">📙 中華NICはなぜ安い</span></a>
+      <a class="next" href="902cf3fe.html"><span class="label">次へ ›</span><span class="title">📙 家庭向け10Gbp光回線サービスと契約する意味</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

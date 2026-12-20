@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 参考1. macOS 27のLLM &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/323f158b.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 参考2. ベクターDBの選定" href="5ceb25c3.html" />
+    <link rel="prev" title="📙 Step 4 モデルとベクターDBから解答をつくる" href="6d2c5f63.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="62b19eba.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📙 参考1. macOS 27のLLM</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="35b0f427.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="49e1b091.html">📙 概要2. ローカルファイルをQdrantに登録する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4b66c7b4.html">📗 Step 1. オープン系LLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7ce96334.html">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3e523098.html">📙 Step 1.2 Docling導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9749f4ff.html">📗 Step 1.3 gpt-oss-120bによるPDFファイル要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d1926694.html">📗 Step 2. AnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7a6752d0.html">📗 Step 3. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b559c754.html">📗 Step 3.1 Qdrantへのドキュメント登録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c838d6e7.html">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6d2c5f63.html">📙 Step 4 モデルとベクターDBから解答をつくる</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5ceb25c3.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="87036f36.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="25fbfccd.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9c7eaf49.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7bfc4a25.html">📙 参考6. 必要GPU数の見積もり方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cfddc718.html">📙 参考7. ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bbfa1406.html">📙 参考8. MoEモデルについて詳しく</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07c4abe3.html">📙 参考9. ベクターDBの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a8d8a630.html">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 参考1. macOS 27のLLM</a><ul>
+<li><a class="reference internal" href="#q-macos-27llm">🟩 Q: macOS 27のLLMを使ってみたい</a></li>
+<li><a class="reference internal" href="#q-macos-27fm">🟩 Q: macOS 27のfmコマンドについて概要を説明して</a></li>
+<li><a class="reference internal" href="#q-macos">🟩 Q: 重みはどこから調達したの？macOSに入っている？</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="macos-27llm">
+<h1>📙 参考1. macOS 27のLLM<a class="headerlink" href="#macos-27llm" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/10/30公開 2026/12/17更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/9/30</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-macos-27llm">
+<h2>🟩 Q: macOS 27のLLMを使ってみたい<a class="headerlink" href="#q-macos-27llm" title="Link to this heading">¶</a></h2>
+<p>Ollamaの位置、つまり「ホストアプリから推論APIで呼ばれるLLMの実行役」には、<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">serve</span></code> をそのまま置けます。ただし、Ollamaのように好きなオープンモデルを付け替える装置ではありません。</p>
+<p><strong>相当する部分</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">fm</span></code> はmacOS 27から入った標準コマンドで、/usr/bin/fm に置かれ、Appleのオンデバイス基盤モデルを呼び出します。最初から入っていて、APIキーもアカウントもトークン課金も要りません。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">serve</span></code> を実行すると、OpenAI互換のChat Completionsサーバーが <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:1976</span></code> で起動します。接続できるのは自分のマシン内（ループバック）からだけです。既存のOpenAI向けクライアントは、ベースURLを <code class="docutils literal notranslate"><span class="pre">http://127.0.0.1:1976/v1</span></code> に変えるだけで使えます。この点はOllamaの <code class="docutils literal notranslate"><span class="pre">localhost:11434</span></code> と同じ使い方です。</p></li>
+</ul>
+<p><strong>Ollamaとの違い</strong></p>
+<ul class="simple">
+<li><p><strong>モデルを付け替えられない</strong>：使えるのは、オンデバイスのApple Foundation Model（<code class="docutils literal notranslate"><span class="pre">system</span></code>、既定で無料・プライベート）と、Private Cloud Compute上の大きいモデル（<code class="docutils literal notranslate"><span class="pre">pcc</span></code>、1日の上限あり、引き上げには有料のiCloud+が必要）の2つです。LlamaやQwenを入れて動かすことはできません。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">pcc</span></code> はローカルではない</strong>：Appleのクラウドで処理されます。「データを社外に出さない」という条件なら <code class="docutils literal notranslate"><span class="pre">system</span></code> に限られます。</p></li>
+<li><p><strong>RAG図の「埋め込みモデル」は代わりにならない</strong>：埋め込み（embeddings）については記載が見当たりません。RAGを組むなら、埋め込みは別途Ollamaなどで動かす必要があります。</p></li>
+<li><p><strong>tool callingは未確認</strong>：ツール呼び出しはFoundation Modelsフレームワーク全体の機能としては説明されていますが、<code class="docutils literal notranslate"><span class="pre">fm</span></code> CLIや <code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">serve</span></code> で使えるかは明記されていません。MCP経由のエージェント構成で使えるかは、手元で <code class="docutils literal notranslate"><span class="pre">tools</span></code> を付けたリクエストを送って確かめるのが確実です。</p></li>
+<li><p><strong>モデルが小さい</strong>：オンデバイスのモデルは小型なので、要約・抽出・分類のような軽い仕事向きです。実際に試した人からは1秒ほどで答えるが、lsofをLinuxのツールだと答えたという報告もあります。</p></li>
+</ul>
+<p><strong>図に当てはめると</strong></p>
+<p>Macの上なら、Ollamaの箱を「<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">serve</span></code>（チャット用LLM）＋Ollama（埋め込みモデル）」に分けて置く形になります。LLMの部分は <code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">serve</span></code> で済みますが、Ollamaを丸ごと置き換えることはできません。</p>
+<p><img alt="" class="zoomable" src="_images/5ca8445843d3.png" /></p>
+<p>前の図にあったOllamaの箱を、点線の「Mac（ローカル推論）」の枠の中で2つに分けました。上の <code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">serve</span></code> がチャット用LLM、下のOllamaが埋め込みモデルです。Ollamaへの矢印は2本あり、①の構成ではホストアプリから、②の構成ではRAG用MCPサーバーから届きます。</p>
+<p>この構成で全部をローカルに閉じたいなら、<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">serve</span></code> では <code class="docutils literal notranslate"><span class="pre">system</span></code> モデルを指定してください。<code class="docutils literal notranslate"><span class="pre">pcc</span></code> を指定するとAppleのクラウドで処理されます。</p>
+</section>
+<section id="q-macos-27fm">
+<h2>🟩 Q: macOS 27のfmコマンドについて概要を説明して<a class="headerlink" href="#q-macos-27fm" title="Link to this heading">¶</a></h2>
+<p>macOS 27で追加された<code class="docutils literal notranslate"><span class="pre">fm</span></code>は、Appleの基盤モデル（Foundation Models）をターミナルから直接使うためのコマンドラインツールです。WWDC26で発表されました。</p>
+<p><strong>位置づけ</strong></p>
+<p>Appleは新しいコマンドラインツール<code class="docutils literal notranslate"><span class="pre">fm</span></code>と、Python向けのFoundation Models SDKを発表しており、<code class="docutils literal notranslate"><span class="pre">fm</span></code>はmacOS 27にプリインストールされています。名前の由来は「Foundation Models」で、任意のターミナルアプリからAppleのオンデバイス言語モデルを実行できます。アカウントやAPIキーは不要で、トークン課金もありません。Apple Silicon搭載Macでのみ動作し、<code class="docutils literal notranslate"><span class="pre">which</span> <span class="pre">fm</span></code>で<code class="docutils literal notranslate"><span class="pre">/usr/bin/fm</span></code>が表示されればインストール済みです。</p>
+<p><strong>主なサブコマンド</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">chat</span></code>は対話モードです。利用可能なコマンドの確認、<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">chat</span></code>での対話、オンデバイスモデルとPrivate Cloud Compute（PCC）モデルの切り替え、セッションを保存して後で再開する機能があります。</p>
+<p><code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">respond</span></code>はスクリプト向けです。スクリプトなどでインラインに応答を得たい場合は<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">respond</span></code>を使います。また<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">schema</span> <span class="pre">object</span></code>でスキーマを作成し、<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">respond</span></code>の<code class="docutils literal notranslate"><span class="pre">--schema</span></code>オプションに渡すことで構造化された出力を得られます。標準入力にも対応しています。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">echo</span><span class="w"> </span><span class="s1">'Explain what the chmod command does, in three sentences.'</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>fm<span class="w"> </span>respond<span class="w"> </span>--no-stream<span class="w"> </span>&gt;<span class="w"> </span>answer.txt
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">available</span></code>はモデルの準備状態を確認するコマンドです。</p>
+<p><strong>初回セットアップ</strong></p>
+<p>使用前に<code class="docutils literal notranslate"><span class="pre">sudo</span> <span class="pre">fm</span> <span class="pre">license</span></code>でAppleの利用規約に同意する必要があり、管理者パスワードが求められます。オンデバイスモデルはmacOSアップデート後に別途ダウンロードされます。モデルに必要なストレージは7GBで、バックグラウンドでダウンロードされます。<code class="docutils literal notranslate"><span class="pre">modelNotReady</span></code>と表示された場合は、Macを電源とWi-Fiに接続したまましばらく待ってから再確認します。</p>
+<p><strong>限界と使いどころ</strong></p>
+<p>オンデバイスモデルはClaude、ChatGPT、Geminiのようなフロンティアモデルではなく、Apple自身のドキュメントでもコード生成、数学、論理推論には使わないよう推奨されています。macOS 27上で最新のmacOSバージョンを尋ねたところ、実行ごとに「Sonoma」「Monterey」と違う誤答を返したという報告もあります。また使えるのはAppleのオンデバイスモデルとPCCモデルのみです。任意のモデルを試したい場合はOllamaなどの方が適しています。</p>
+<p>このため、ファイル分類や要約といった軽い自動化をシェルスクリプトに組み込む用途や、Foundation Models frameworkを使ったアプリ開発前の試用に向いたツールだと言えます。なお、ネイティブアプリから使う場合の本命はSwiftのFoundation Models frameworkで、C/C++から直接呼ぶAPIは用意されていない点には注意が必要です（C/C++から使うなら<code class="docutils literal notranslate"><span class="pre">popen</span></code>で<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">respond</span></code>を呼ぶのが手軽です）。</p>
+</section>
+<section id="q-macos">
+<h2>🟩 Q: 重みはどこから調達したの？macOSに入っている？<a class="headerlink" href="#q-macos" title="Link to this heading">¶</a></h2>
+<p>重みはAppleが自社で学習した独自モデル「Apple Foundation Model」のもので、サードパーティ製モデルではありません。<code class="docutils literal notranslate"><span class="pre">fm</span></code>はOS側のモデルを呼び出すフロントエンドにすぎず、コマンド自体は重みを持っていません。</p>
+<p><strong>macOSのインストールイメージには含まれていません</strong></p>
+<p><code class="docutils literal notranslate"><span class="pre">fm</span></code>コマンドは<code class="docutils literal notranslate"><span class="pre">/usr/bin/fm</span></code>としてOSに同梱されていますが、重みは別です。macOSアップデートの後、オンデバイスモデルが別途ダウンロードされます。必要なストレージは7GBで、macOS 27インストール後にバックグラウンドで取得されます。つまりApple Intelligenceのアセットとして後から配信される形です。ダウンロードが終わるまでは<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">available</span></code>が<code class="docutils literal notranslate"><span class="pre">modelNotReady</span></code>を返します。</p>
+<p><strong>2種類のモデルと重みの所在</strong></p>
+<p>Appleのモデルは2つあります。1つは約3Bパラメータのデバイス向けモデル、もう1つはPrivate Cloud Compute内で動くサーバー向けのMixture-of-Expertsモデルです。<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">chat</span></code>で切り替えられる2つのモデルはこれに対応しています。重みがローカルにあるのはオンデバイスモデルだけで、PCCモデルの重みはAppleのサーバー側にあります。</p>
+<p>macOS 26世代のオンデバイスモデルは、1重みあたり2ビットまで量子化されていました。macOS 27ではベースモデルが更新されています。アダプタ学習ツールキットの26.0.0は27以降と互換性がないとされており、アダプタは特定のシステムモデルバージョン1つにしか対応しません。そのためmacOS 27のモデルのパラメータ数や量子化方式は、26世代と同じとは限りません。</p>
+<p><strong>重みファイルを直接扱えるか</strong></p>
+<p>OSのアセット管理下に置かれていて、公開されたファイル形式で自由に取り出したり他のランタイムで読み込んだりする前提にはなっていません。アクセスはFoundation Models framework（とその上の<code class="docutils literal notranslate"><span class="pre">fm</span></code>やPython SDK）経由に限られます。例外として、Apple Developer Program会員向けのアダプタ学習ツールキットには、アダプタ学習用に最適化されたシステムモデルの重みが含まれています。ただしこれも規約への同意が必要で、学習用途に限られます。</p>
+<p>具体的な格納パスは公式には文書化されていません。調べたい場合は、実機で<code class="docutils literal notranslate"><span class="pre">fm</span> <span class="pre">available</span></code>がreadyになった後、ディスク使用量の増えたシステムアセット領域を探すのが確実です。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="6d2c5f63.html"><span class="label">‹ 前へ</span><span class="title">📙 Step 4 モデルとベクターDBから解答をつくる</span></a>
+      <a class="next" href="5ceb25c3.html"><span class="label">次へ ›</span><span class="title">📙 参考2. ベクターDBの選定</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 ビッグデータ分析とLLMの違い &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/82d6c6f1.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 人工無能の復権" href="70374c1d.html" />
+    <link rel="prev" title="📙 ハーネス、パイプライン、オーケストレーション" href="9c970804.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="d6edb00f.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="cecc1a88.html">🟦 AI雑学</a>
+    <span class="sep">»</span><span class="current">📙 ビッグデータ分析とLLMの違い</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="cecc1a88.html">🟦 AI雑学 (17)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="aa6aee7e.html">📙 AIと技術情報サイトの将来</a></li>
+<li class="toctree-l3"><a class="reference internal" href="a9116cd7.html">📙 AIによる絵画や写真の評価</a></li>
+<li class="toctree-l3"><a class="reference internal" href="5fbc12dc.html">📙 AIの描いた漫画が似てくる理由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="73584ec9.html">📙 AIの知能ベンチマーク</a></li>
+<li class="toctree-l3"><a class="reference internal" href="511efa36.html">📙 AI処理におけるGPUの並列処理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="021ec415.html">📙 AI量産記事が氾濫している</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b7e3c1e9.html">📙 Chrome操作をClaudeに丸投げする危険性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cdf8dcaa.html">📙 Claudeの使い方のノウハウ本をClaudeが執筆する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="e610952a.html">📙 Hugging FaceのMicroduck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="34b5b810.html">📙 iCloudメールをClaudeで捌く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="77a4f4d0.html">📙 クマ駆除の市役所への苦情電話をAIで捌く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="1c6f9347.html">📙 ネオクラウドでlocal AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="9c970804.html">📙 ハーネス、パイプライン、オーケストレーション</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 ビッグデータ分析とLLMの違い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="70374c1d.html">📙 人工無能の復権</a></li>
+<li class="toctree-l3"><a class="reference internal" href="5e631a96.html">📙 太陽光でAI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="85c4479e.html">📙 家庭PCでのAI分散処理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="11c60431.html">🟦 ネットワーク雑学 (15)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="48f2beb4.html">🟦 ロボット雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cc140676.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="371ecd9e.html">🟦 その他 (13)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 ビッグデータ分析とLLMの違い</a><ul>
+<li><a class="reference internal" href="#q-llm">🟩 Q: 薄味のものを大量に食べて理解するビッグデータ分析。美味しいものだけ食べて理解するLLM。</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="llm">
+<h1>📙 ビッグデータ分析とLLMの違い<a class="headerlink" href="#llm" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/10/30公開 2026/12/17更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/10/20</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-llm">
+<h2>🟩 Q: 薄味のものを大量に食べて理解するビッグデータ分析。美味しいものだけ食べて理解するLLM。<a class="headerlink" href="#q-llm" title="Link to this heading">¶</a></h2>
+<p>面白い対比ですね。ただ、少し補正すると、もっと鋭くなると思います。</p>
+<p>LLMも実は大量に食べています。事前学習ではWebのテキストを数兆トークン規模で、雑多で薄味なものも含めて丸呑みしています。「美味しいものだけ」に近いのは、その後のファインチューニングやRLHFの段階です。最近はデータの質を重視して、教科書品質のテキストに絞って小さなモデルを鍛える流れ(MicrosoftのPhi系など)もあり、「量より質」へ寄ってきているのは確かです。</p>
+<p>本質的な違いは、薄味か美味しいかよりも、<strong>素材か料理か</strong>だと思います。</p>
+<ul class="simple">
+<li><p><strong>ビッグデータ分析</strong>は、センサー値、クリックログ、POSデータのような生の素材を食べます。意味は付いていないので、分析する側が統計で味(パターン)を見つけ出す必要があります。</p></li>
+<li><p><strong>LLM</strong>は、人間がすでに調理した料理、つまり文章を食べています。文章は人間が世界を観察し、取捨選択し、意味づけした結果です。だからLLMは世界そのものではなく、「人間が世界をどう語ったか」を理解しています。</p></li>
+</ul>
+<p>この見方だと、LLMの弱点も説明できます。料理しか食べていないので、素材の扱いは苦手です。生の数値列をそのまま渡されると計算を間違えたりします。逆に、ビッグデータ分析は素材から味を見つけられますが、「なぜその味なのか」を語る言葉は持っていません。</p>
+<p>なので最近の実用システムは、LLMにコード実行やDBクエリを持たせて、素材の処理は道具に任せ、LLMは味の解釈と説明を担う、という分担になっています。料理人に包丁と計量器を持たせた形ですね。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="9c970804.html"><span class="label">‹ 前へ</span><span class="title">📙 ハーネス、パイプライン、オーケストレーション</span></a>
+      <a class="next" href="70374c1d.html"><span class="label">次へ ›</span><span class="title">📙 人工無能の復権</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

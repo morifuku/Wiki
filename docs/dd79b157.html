@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 Attension &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/dd79b157.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="🟦 推論エンジン" href="81a7a571.html" />
+    <link rel="prev" title="🟦 基礎" href="ad75a559.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b520e0fb.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="ad75a559.html">🟦 基礎</a>
+    <span class="sep">»</span><span class="current">📙 Attension</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c9a16c3f.html">🟦 イメージ生成 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="33ee0fa4.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b3c428.html">🟦 コマンド (1)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="ad75a559.html">🟦 基礎 (1)</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 Attension</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="81a7a571.html">🟦 推論エンジン (2)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 Attension</a><ul>
+<li><a class="reference internal" href="#attention">🟩 Attention</a><ul>
+<li><a class="reference internal" href="#id1">🟨 直感的なイメージ</a></li>
+<li><a class="reference internal" href="#query-key-value">🟨 Query / Key / Value</a></li>
+<li><a class="reference internal" href="#scaled-dot-product-attention">🟨 計算式（Scaled Dot-Product Attention）</a></li>
+<li><a class="reference internal" href="#id2">🟨 関連する用語</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="attension">
+<h1>📙 Attension<a class="headerlink" href="#attension" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/14公開 2026/12/17更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/14</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="attention">
+<h2>🟩 Attention<a class="headerlink" href="#attention" title="Link to this heading">¶</a></h2>
+<p>Attentionは、ニューラルネットワークが入力の中から「今どこに注目すべきか」を <mark>重み付けして選ぶ仕組み</mark> です。</p>
+<p>特にTransformer（GPTやClaudeなどの大規模言語モデルの土台）の中核になっている部品で、2017年の論文「Attention Is All You Need」で有名になりました。</p>
+<section id="id1">
+<h3>🟨 直感的なイメージ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>「彼は銀行に行って<strong>それ</strong>を下ろした」という文で「それ」が何を指すかを考えるとき、人間は「お金」に関係しそうな単語に自然と注目します。Attentionはこれと同じことを計算で行います。各単語が、文中のほかのすべての単語に対して「どれくらい関係があるか」というスコアを出し、そのスコアに応じて情報を混ぜ合わせます。</p>
+</section>
+<section id="query-key-value">
+<h3>🟨 Query / Key / Value<a class="headerlink" href="#query-key-value" title="Link to this heading">¶</a></h3>
+<p>各トークン（単語）のベクトルから、3種類のベクトルを線形変換で作ります。</p>
+<ul class="simple">
+<li><p><strong>Query (Q)</strong>: 「自分は何を探しているか」</p></li>
+<li><p><strong>Key (K)</strong>: 「自分はどんな情報を持っているか」という見出し</p></li>
+<li><p><strong>Value (V)</strong>: 実際に渡す中身</p></li>
+</ul>
+<p>検索エンジンにたとえると、Qが検索語、Kが各ドキュメントのインデックス、Vがドキュメント本体です。</p>
+</section>
+<section id="scaled-dot-product-attention">
+<h3>🟨 計算式（Scaled Dot-Product Attention）<a class="headerlink" href="#scaled-dot-product-attention" title="Link to this heading">¶</a></h3>
+<div class="math notranslate nohighlight">
+\[
+\text{Attention}(Q,K,V) = \text{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V
+\]</div>
+<ol class="arabic simple">
+<li><p><strong><span class="math notranslate nohighlight">\(QK^\top\)</span></strong>: 各Queryと各Keyの内積を計算します。ベクトルの向きが近いほど値が大きくなり、「関連度」として使われます。</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(\div \sqrt{d_k}\)</span></strong>: 次元数が大きいと内積も大きくなり、softmaxが極端な値に張り付いてしまいます。それを防ぐためのスケーリングです。</p></li>
+<li><p><strong>softmax</strong>: 各行が合計1の重み（確率分布）になります。</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(\times V\)</span></strong>: その重みでValueを加重平均します。これが出力です。</p></li>
+</ol>
+<p>C/C++的に書くと、1トークン分の処理はだいたい次のとおりです（n: トークン数、d: 次元数）。</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// q: 自分のQuery[d], K: 全トークンのKey[n][d], V: 全トークンのValue[n][d]</span>
+<span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">score</span><span class="p">(</span><span class="n">n</span><span class="p">),</span><span class="w"> </span><span class="n">out</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="mf">0.0f</span><span class="p">);</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">mx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">-</span><span class="n">INFINITY</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">q</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">K</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">k</span><span class="p">];</span>
+<span class="w">    </span><span class="n">score</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">sqrt</span><span class="p">((</span><span class="kt">float</span><span class="p">)</span><span class="n">d</span><span class="p">);</span>
+<span class="w">    </span><span class="n">mx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">max</span><span class="p">(</span><span class="n">mx</span><span class="p">,</span><span class="w"> </span><span class="n">score</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<span class="p">}</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">score</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">exp</span><span class="p">(</span><span class="n">score</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">mx</span><span class="p">);</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">score</span><span class="p">[</span><span class="n">j</span><span class="p">];</span><span class="w"> </span><span class="p">}</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">d</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="n">out</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">score</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">sum</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">V</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="n">k</span><span class="p">];</span>
+</pre></div>
+</div>
+<p>これを全トークンについて行うので、計算量はシーケンス長に対して <strong>O(n²)</strong> になります。長文の処理が重くなる主な原因がここで、FlashAttentionなどの最適化はこの部分を対象にしています。</p>
+</section>
+<section id="id2">
+<h3>🟨 関連する用語<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>Self-Attention</strong>: Q・K・Vをすべて同じ系列から作る方式で、文の中の単語同士が互いを参照します。</p></li>
+<li><p><strong>Cross-Attention</strong>: Qは一方の系列（たとえば翻訳の出力側）、K・Vはもう一方の系列（入力側）から作る方式です。</p></li>
+<li><p><strong>Multi-Head Attention</strong>: Q/K/Vの組を複数（例: 32ヘッド）用意して並列に計算します。ヘッドごとに、文法関係を見るもの、近くの語を見るものなど、異なる種類の関係を捉えるようになります。</p></li>
+<li><p><strong>Causal Mask</strong>: GPT系の生成モデルでは、未来のトークンを参照できないようにスコアの上三角部分を −∞ にします。</p></li>
+<li><p><strong>KV Cache</strong>: 生成時に過去トークンのK・Vを保存しておき、毎回計算し直さずに済ませる仕組みです。推論サーバーのメモリ使用量の大部分はこれが占めます。</p></li>
+</ul>
+<p>RNNとの違いも押さえておくと理解しやすいです。RNNは情報を1ステップずつ順番に伝えるので、遠く離れた単語の関係が薄れやすく、並列化もできませんでした。Attentionはどの位置同士でも1ステップで直接参照でき、GPUで一気に行列演算できます。Transformerが主流になったのはこの2点が理由です。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="ad75a559.html"><span class="label">‹ 前へ</span><span class="title">🟦 基礎</span></a>
+      <a class="next" href="81a7a571.html"><span class="label">次へ ›</span><span class="title">🟦 推論エンジン</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 解説 4. comfy_info.py {workflow,models,nodes,node} &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/dbe42e5a.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📗 解説 A. 文章から画像を 1 枚作る【T2I】" href="ec4885ec.html" />
+    <link rel="prev" title="📗 解説 3. comfy_common.py" href="b643eaad.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="6b650eba.html">🟪 動画生成AI</a>
+    <span class="sep">»</span><a href="08564da9.html">🟦 VisualStudio CodeでComfyUIを制御</a>
+    <span class="sep">»</span><span class="current">📗 解説 4. comfy_info.py {workflow,models,nodes,node}</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="b2955783.html">🟦 ローカルGPUで動画生成クイックスタート (4)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="08564da9.html">🟦 VisualStudio CodeでComfyUIを制御 (10)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="53c19f9f.html">📗 手順1. Windows 11とsshの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="91886301.html">📗 手順2. Claude CodeとComfyUIの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2636c527.html">📗 解説 0. スクリプト起動準備</a></li>
+<li class="toctree-l3"><a class="reference internal" href="1046c8fd.html">📗 解説 1. comfy_status.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b29d10d6.html">📗 解説 2. comfy_queue.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b643eaad.html">📗 解説 3. comfy_common.py</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 解説 4. comfy_info.py {workflow,models,nodes,node}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ec4885ec.html">📗 解説 A. 文章から画像を 1 枚作る【T2I】</a></li>
+<li class="toctree-l3"><a class="reference internal" href="75c0d530.html">📗 解説 B. 画像から動画を作る【I2V】</a></li>
+<li class="toctree-l3"><a class="reference internal" href="22973b2a.html">📗 ComfyUI 制御 pythonスクリプト一覧</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 解説 4. comfy_info.py {workflow,models,nodes,node}</a><ul>
+<li><a class="reference internal" href="#comfy-info-py-workflow">🟩 comfy_info.py workflow実行</a><ul>
+<li><a class="reference internal" href="#id1">🟨 解説</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#comfy-info-py-models">🟩 comfy_info.py models実行</a><ul>
+<li><a class="reference internal" href="#id2">🟨 解説</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#comfy-info-py-nodes">🟩 comfy_info.py nodes実行</a><ul>
+<li><a class="reference internal" href="#id3">🟨 解説</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#comfy-info-py-node">🟩 comfy_info.py node実行</a><ul>
+<li><a class="reference internal" href="#id4">🟨 解説</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="comfy-info-py-workflow-models-nodes-node">
+<h1>📗 解説 4. comfy_info.py {workflow,models,nodes,node}<a class="headerlink" href="#comfy-info-py-workflow-models-nodes-node" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/01公開 2026/12/01更新</p>
+<section id="comfy-info-py-workflow">
+<h2>🟩 comfy_info.py workflow実行<a class="headerlink" href="#comfy-info-py-workflow" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">workflow</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
+<section id="id1">
+<h3>🟨 解説<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+</section>
+</section>
+<section id="comfy-info-py-models">
+<h2>🟩 comfy_info.py models実行<a class="headerlink" href="#comfy-info-py-models" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">models</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
+<section id="id2">
+<h3>🟨 解説<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+</section>
+</section>
+<section id="comfy-info-py-nodes">
+<h2>🟩 comfy_info.py nodes実行<a class="headerlink" href="#comfy-info-py-nodes" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">nodes</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
+<section id="id3">
+<h3>🟨 解説<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+</section>
+</section>
+<section id="comfy-info-py-node">
+<h2>🟩 comfy_info.py node実行<a class="headerlink" href="#comfy-info-py-node" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">node</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
+<section id="id4">
+<h3>🟨 解説<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="b643eaad.html"><span class="label">‹ 前へ</span><span class="title">📗 解説 3. comfy_common.py</span></a>
+      <a class="next" href="ec4885ec.html"><span class="label">次へ ›</span><span class="title">📗 解説 A. 文章から画像を 1 枚作る【T2I】</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

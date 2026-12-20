@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 Real-ESRGAN &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/5dcfb77b.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 SenseNova U1.6" href="03e7add5.html" />
+    <link rel="prev" title="📙 Nano Banana 3" href="8773b368.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b520e0fb.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="c9a16c3f.html">🟦 イメージ生成</a>
+    <span class="sep">»</span><span class="current">📙 Real-ESRGAN</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="c9a16c3f.html">🟦 イメージ生成 (11)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="7c59efa7.html">📙 ACE-Music-V1-Flash</a></li>
+<li class="toctree-l3"><a class="reference internal" href="998c9651.html">📙 Anima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4ecc3a2c.html">📙 Ideogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4ac9e049.html">📙 LightX2V Turbo Fusion LoRA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="8c3d984e.html">📙 LoRA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="a7fd6033.html">📙 Ming-Image-0.2-Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="8773b368.html">📙 Nano Banana 3</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 Real-ESRGAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03e7add5.html">📙 SenseNova U1.6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="e3a9f5b9.html">📙 TaoMate-RefVSR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="a2dd5851.html">📙 Z-Image</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="33ee0fa4.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b3c428.html">🟦 コマンド (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ad75a559.html">🟦 基礎 (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="81a7a571.html">🟦 推論エンジン (2)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 Real-ESRGAN</a><ul>
+<li><a class="reference internal" href="#id1">🟩 Real-ESRGAN</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="real-esrgan">
+<h1>📙 Real-ESRGAN<a class="headerlink" href="#real-esrgan" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/20公開 2026/12/20更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/20</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="id1">
+<h2>🟩 Real-ESRGAN<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>Real-ESRGANは、<mark>低解像度や劣化した画像をきれいに高解像度化</mark>する（超解像）AIモデルです。2021年にTencent ARC LabのXintao Wangらが公開しました。オープンソースで、無料で使えます。</p>
+<p><strong>位置づけ</strong></p>
+<ul class="simple">
+<li><p>2018年のESRGAN（GANを使う超解像モデル）の後継です。</p></li>
+<li><p>名前の「Real」は、実際の写真に起きる劣化を対象にしているという意味です。ぼけ、ノイズ、JPEG圧縮のブロックノイズ、リサイズによる劣化などが混ざった画像でも使えます。</p></li>
+</ul>
+<p><strong>技術的なポイント</strong></p>
+<ul class="simple">
+<li><p><strong>劣化を合成して学習データを作る</strong>：きれいな画像に、ぼかし・縮小・ノイズ・JPEG圧縮を何段階も重ねて人工的に劣化させます（high-order degradation model）。実画像の劣化に近い学習用のペアを作れるので、「低解像度と高解像度の実画像ペア」を集める必要がありません。</p></li>
+<li><p><strong>生成器</strong>：RRDB（Residual-in-Residual Dense Block）を積み重ねたネットワークです。</p></li>
+<li><p><strong>識別器</strong>：U-Net型で、スペクトル正規化を入れて学習を安定させています。</p></li>
+<li><p><strong>損失関数</strong>：L1損失、知覚損失（VGG特徴量）、GAN損失を組み合わせます。</p></li>
+</ul>
+<p><strong>主なモデル</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">RealESRGAN_x4plus</span></code>：一般写真用、4倍</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">RealESRGAN_x4plus_anime_6B</span></code>：アニメ・イラスト用の軽量版</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">realesr-animevideov3</span></code>：アニメ動画用</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">realesr-general-x4v3</span></code>：軽量な汎用モデル</p></li>
+</ul>
+<p><strong>使い方</strong></p>
+<ul class="simple">
+<li><p><strong>Python版（PyTorch）</strong>：GitHubの <code class="docutils literal notranslate"><span class="pre">xinntao/Real-ESRGAN</span></code>。GFPGANと組み合わせると顔も補正できます。</p></li>
+<li><p><strong>ncnn-vulkan版</strong>：C++で書かれた単体の実行ファイルです。Vulkanが動けばNVIDIA・AMD・IntelのどのGPUでも動き、Linux・Windows・macOS用があります。PythonやCUDAの環境を用意しなくて済みます。</p></li>
+<li><p><strong>他ツールへの組み込み</strong>：ComfyUI、Stable Diffusion WebUI、Upscaylなどで、アップスケーラーとして標準的に使われています。</p></li>
+</ul>
+<p><strong>弱点</strong></p>
+<ul class="simple">
+<li><p>細部はGANが「それらしく描き足す」ので、元画像に無かった模様が出ることがあります。文字や細かいテクスチャは崩れやすいです。</p></li>
+<li><p>塗り絵のように平坦な質感になることがあり、特に一般写真用モデルで目立ちます。</p></li>
+<li><p>新しい手法（SwinIR、HAT、拡散モデル系のSUPIRなど）と比べると、画質では見劣りする場面があります。ただ速度と手軽さでは今も優秀です。</p></li>
+</ul>
+<p>ComfyUIで使う場合は、モデルファイル（<code class="docutils literal notranslate"><span class="pre">.pth</span></code>）を <code class="docutils literal notranslate"><span class="pre">models/upscale_models/</span></code> に置きます。そのうえで「Upscale Image (using Model)」ノードを使えば動きます。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="8773b368.html"><span class="label">‹ 前へ</span><span class="title">📙 Nano Banana 3</span></a>
+      <a class="next" href="03e7add5.html"><span class="label">次へ ›</span><span class="title">📙 SenseNova U1.6</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

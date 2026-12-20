@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 解説 A. 文章から画像を 1 枚作る【T2I】 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/ec4885ec.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📗 解説 B. 画像から動画を作る【I2V】" href="75c0d530.html" />
+    <link rel="prev" title="📗 解説 4. comfy_info.py {workflow,models,nodes,node}" href="dbe42e5a.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="6b650eba.html">🟪 動画生成AI</a>
+    <span class="sep">»</span><a href="08564da9.html">🟦 VisualStudio CodeでComfyUIを制御</a>
+    <span class="sep">»</span><span class="current">📗 解説 A. 文章から画像を 1 枚作る【T2I】</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="b2955783.html">🟦 ローカルGPUで動画生成クイックスタート (4)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="08564da9.html">🟦 VisualStudio CodeでComfyUIを制御 (10)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="53c19f9f.html">📗 手順1. Windows 11とsshの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="91886301.html">📗 手順2. Claude CodeとComfyUIの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2636c527.html">📗 解説 0. スクリプト起動準備</a></li>
+<li class="toctree-l3"><a class="reference internal" href="1046c8fd.html">📗 解説 1. comfy_status.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b29d10d6.html">📗 解説 2. comfy_queue.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b643eaad.html">📗 解説 3. comfy_common.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dbe42e5a.html">📗 解説 4. comfy_info.py {workflow,models,nodes,node}</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 解説 A. 文章から画像を 1 枚作る【T2I】</a></li>
+<li class="toctree-l3"><a class="reference internal" href="75c0d530.html">📗 解説 B. 画像から動画を作る【I2V】</a></li>
+<li class="toctree-l3"><a class="reference internal" href="22973b2a.html">📗 ComfyUI 制御 pythonスクリプト一覧</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 解説 A. 文章から画像を 1 枚作る【T2I】</a><ul>
+<li><a class="reference internal" href="#zimage-turbo-t2i-api-json">🟩 zimage_turbo_t2i_api.json</a><ul>
+<li><a class="reference internal" href="#id1">🟨 書き方のルール</a></li>
+<li><a class="reference internal" href="#id2">🟨 処理の流れ</a></li>
+<li><a class="reference internal" href="#id3">🟨 各ノードの役割</a><ul>
+<li><a class="reference internal" href="#ksampler-8">🟧 KSampler（ノード 8）の値</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id4">🟨 よく変える値と指定の例</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id5">🟩 実行例</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="a-1-t2i">
+<h1>📗 解説 A. 文章から画像を 1 枚作る【T2I】<a class="headerlink" href="#a-1-t2i" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/01公開 2026/12/03更新</p>
+<section id="zimage-turbo-t2i-api-json">
+<h2>🟩 <a class="reference external" href="https://github.com/morifuku/Open/blob/main/Comfy%40pc13/script/workflows/zimage_turbo_t2i_api.json">zimage_turbo_t2i_api.json</a><a class="headerlink" href="#zimage-turbo-t2i-api-json" title="Link to this heading">¶</a></h2>
+<p>これは、Z-Image Turbo で文章から画像を 1 枚作る（t2i）ワークフローを <strong>API 形式</strong>で書いたものです。ComfyUI の画面の箱と線を、テキストにしたものと考えてください。<br />
+いわゆる、 <mark>Text-to-Image (T2I)</mark> です。</p>
+<section id="id1">
+<h3>🟨 書き方のルール<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="nt">"5"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"class_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"CLIPTextEncode"</span><span class="p">,</span><span class="w"> </span><span class="nt">"_meta"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Prompt"</span><span class="p">},</span>
+<span class="w">      </span><span class="nt">"inputs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="nt">"clip"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"2"</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="nt">"text"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A cozy ..."</span><span class="p">}}</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>部分</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;5&quot;</span></code></p></td>
+<td><p>ノード ID。画面上の箱 1 つに当たります</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">class_type</span></code></p></td>
+<td><p>ノードの種類</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">_meta.title</span></code></p></td>
+<td><p>ノードに付けた名前。<code class="docutils literal notranslate"><span class="pre">--set</span> <span class="pre">Prompt.text=...</span></code> の <code class="docutils literal notranslate"><span class="pre">Prompt</span></code> はこれを指します</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">inputs</span></code></p></td>
+<td><p>入力の値。中身は次の 2 種類です</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;text&quot;:</span> <span class="pre">&quot;A</span> <span class="pre">cozy</span> <span class="pre">...&quot;</span></code></p></td>
+<td><p><strong>値</strong>。数値や文字列で、<code class="docutils literal notranslate"><span class="pre">--set</span></code> で変更できます</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&quot;clip&quot;:</span> <span class="pre">[&quot;2&quot;,</span> <span class="pre">0]</span></code></p></td>
+<td><p><strong>接続（線）</strong>。「ノード 2 の 0 番目の出力をここに入れる」という意味で、<code class="docutils literal notranslate"><span class="pre">--set</span></code> では変更できません</p></td>
+</tr>
+</tbody>
+</table>
+<p>UI 形式と違って、座標や色といった見た目の情報はありません。必要なのは「どのノードを、どうつなぎ、どの値で動かすか」だけです。</p>
+</section>
+<section id="id2">
+<h3>🟨 処理の流れ<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[1] Model ──→ [4] Shift ───────────────┐
+[2] TextEncoder → [5] Prompt ─┬─ positive ┤
+                              └→ [6] Negative ─ negative ┤
+[7] Size（空の画像） ─────────── latent_image ┤
+                                         ↓
+                                   [8] Sampler（ノイズを除いて絵にする）
+                                         ↓
+[3] VAE ─────────────────────→ [9] Decode（画像に変換）
+                                         ↓
+                                   [10] Save（PNG で保存）
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3>🟨 各ノードの役割<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>ID</p></th>
+<th class="head"><p>名前（種類）</p></th>
+<th class="head"><p>役割</p></th>
+<th class="head"><p>主な値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>Model（UNETLoader）</p></td>
+<td><p>画像生成モデルの本体を読み込む</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">z_image_turbo_bf16</span></code>（Z-Image Turbo、bf16 精度）</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>TextEncoder（CLIPLoader）</p></td>
+<td><p>文章を数値にするモデルを読み込む</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">qwen_3_4b</span></code>（Qwen3 4B）。<code class="docutils literal notranslate"><span class="pre">type:</span> <span class="pre">lumina2</span></code> は Z-Image 用の読み込み方の指定です</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>VAE（VAELoader）</p></td>
+<td><p>内部の表現を画像に戻すモデルを読み込む</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ae.safetensors</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>Shift（ModelSamplingAuraFlow）</p></td>
+<td><p>ノイズの除き方を調整する</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">shift:</span> <span class="pre">3.0</span></code>。大きいほど構図が大胆に、小さいほど細部重視になりやすい</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>Prompt（CLIPTextEncode）</p></td>
+<td><p>プロンプトを数値（条件）に変換する</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">text</span></code>。ここを書き換えると絵が変わります</p></td>
+</tr>
+<tr class="row-odd"><td><p>6</p></td>
+<td><p>Negative（ConditioningZeroOut）</p></td>
+<td><p>ネガティブ条件を「空」にする</p></td>
+<td><p>Turbo は cfg 1 で動かすので、ネガティブプロンプトは使いません</p></td>
+</tr>
+<tr class="row-even"><td><p>7</p></td>
+<td><p>Size（EmptySD3LatentImage）</p></td>
+<td><p>ノイズの元になる空の画像を作る</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">width</span></code> / <code class="docutils literal notranslate"><span class="pre">height</span></code>（16 の倍数）、<code class="docutils literal notranslate"><span class="pre">batch_size</span></code>（一度に作る枚数）</p></td>
+</tr>
+<tr class="row-odd"><td><p>8</p></td>
+<td><p>Sampler（KSampler）</p></td>
+<td><p>生成の中心となる処理</p></td>
+<td><p>下の表を参照</p></td>
+</tr>
+<tr class="row-even"><td><p>9</p></td>
+<td><p>Decode（VAEDecode）</p></td>
+<td><p>内部表現を普通の画像に変換する</p></td>
+<td><p>—</p></td>
+</tr>
+<tr class="row-odd"><td><p>10</p></td>
+<td><p>Save（SaveImage）</p></td>
+<td><p>PNG で保存する</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">filename_prefix:</span> <span class="pre">script/zimage</span></code> → <code class="docutils literal notranslate"><span class="pre">OUTPUT\script\zimage_00001_.png</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<section id="ksampler-8">
+<h4>🟧 KSampler（ノード 8）の値<a class="headerlink" href="#ksampler-8" title="Link to this heading">¶</a></h4>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>入力</p></th>
+<th class="head"><p>値</p></th>
+<th class="head"><p>意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">seed</span></code></p></td>
+<td><p>42</p></td>
+<td><p>乱数の種。同じ値なら同じ絵になります。<code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">random</span></code> で毎回変わります</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">steps</span></code></p></td>
+<td><p>8</p></td>
+<td><p>ノイズを除く回数。Turbo は 8 回前後で仕上がるように作られています</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cfg</span></code></p></td>
+<td><p>1.0</p></td>
+<td><p>プロンプトにどれだけ従わせるか。Turbo は 1.0 が前提で、上げると色が濃くなりすぎて破綻しやすいです</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">sampler_name</span></code></p></td>
+<td><p>res_multistep</p></td>
+<td><p>ノイズの除き方（計算方法）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scheduler</span></code></p></td>
+<td><p>simple</p></td>
+<td><p>各ステップでどれだけノイズを減らすかの配分</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">denoise</span></code></p></td>
+<td><p>1.0</p></td>
+<td><p>1.0 は真っさらな状態から描く設定。i2i では 0.5 などにします</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+<section id="id4">
+<h3>🟨 よく変える値と指定の例<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">--</span><span class="nb">set</span> <span class="s2">"Prompt.text=桜並木と富士山"</span>     <span class="c1"># 5.text と同じ</span>
+<span class="o">--</span><span class="nb">set</span> <span class="n">Size</span><span class="o">.</span><span class="n">width</span><span class="o">=</span><span class="mi">768</span> <span class="o">--</span><span class="nb">set</span> <span class="n">Size</span><span class="o">.</span><span class="n">height</span><span class="o">=</span><span class="mi">1344</span>
+<span class="o">--</span><span class="nb">set</span> <span class="n">Size</span><span class="o">.</span><span class="n">batch_size</span><span class="o">=</span><span class="mi">4</span>                <span class="c1"># 一度に 4 枚</span>
+<span class="o">--</span><span class="nb">set</span> <span class="n">Sampler</span><span class="o">.</span><span class="n">steps</span><span class="o">=</span><span class="mi">10</span>
+<span class="o">--</span><span class="n">seed</span> <span class="n">random</span>
+<span class="o">--</span><span class="nb">set</span> <span class="s2">"Save.filename_prefix=test/sakura"</span>
+</pre></div>
+</div>
+<p>変更できる入力の一覧は、<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">comfy_info.py</span> <span class="pre">workflow</span> <span class="pre">workflows\zimage_turbo_t2i_api.json</span></code> で表示できます。</p>
+</section>
+</section>
+<section id="id5">
+<h2>🟩 実行例<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>PS C:\Users\morif\Open\Comfy@pc13\script&gt; python comfy_run.py workflows\zimage_turbo_t2i_api.json --set "Prompt.text=波が高い海から見た富士山を浮世絵風に" --seed random 
+ワークフロー: workflows\zimage_turbo_t2i_api.json（10 ノード）
+  設定 5.text = "波が高い海から見た富士山を浮世絵風に"
+  seed 8.seed = 783357465636972
+キュー登録: 9baf4074-5bff-472d-bd79-2b22aea35202（待ち 2 番）
+  実行中 [5] Prompt                                                      
+  実行中 [6] Negative                                                    
+  実行中 [8] Sampler                                                     
+  実行中 [9] Decode                                                      
+  実行中 [10] Save                                                       
+
+完了（21.5 秒）
+  出力: C:\Users\morif\Stage\Comfy@pc13\OUTPUT\script\zimage_00005_.png
+PS C:\Users\morif\Open\Comfy@pc13\script&gt; 
+</pre></div>
+</div>
+<p><img alt="" class="zoomable" src="_images/f0324ce6f25a.png" style="width: 628px;" /></p>
+<p>使われるデフォルトパラメータを見てみる。注：Prompt.textは差し替えられる前の値が表示されている。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">workflow</span> <span class="n">workflows</span>\<span class="n">zimage_turbo_t2i_api</span><span class="o">.</span><span class="n">json</span>                                                  
+<span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="n">Model</span>  <span class="p">(</span><span class="n">UNETLoader</span><span class="p">)</span>
+    <span class="mf">1.</span><span class="n">unet_name</span> <span class="o">=</span> <span class="s1">'z_image_turbo_bf16.safetensors'</span>
+    <span class="mf">1.</span><span class="n">weight_dtype</span> <span class="o">=</span> <span class="s1">'default'</span>
+<span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="n">TextEncoder</span>  <span class="p">(</span><span class="n">CLIPLoader</span><span class="p">)</span>
+    <span class="mf">2.</span><span class="n">clip_name</span> <span class="o">=</span> <span class="s1">'qwen_3_4b.safetensors'</span>
+    <span class="mf">2.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">'lumina2'</span>
+    <span class="mf">2.</span><span class="n">device</span> <span class="o">=</span> <span class="s1">'default'</span>
+<span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="n">VAE</span>  <span class="p">(</span><span class="n">VAELoader</span><span class="p">)</span>
+    <span class="mf">3.</span><span class="n">vae_name</span> <span class="o">=</span> <span class="s1">'ae.safetensors'</span>
+<span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="n">Shift</span>  <span class="p">(</span><span class="n">ModelSamplingAuraFlow</span><span class="p">)</span>
+    <span class="mf">4.</span><span class="n">shift</span> <span class="o">=</span> <span class="mf">3.0</span>
+<span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="n">Prompt</span>  <span class="p">(</span><span class="n">CLIPTextEncode</span><span class="p">)</span>
+    <span class="mf">5.</span><span class="n">text</span> <span class="o">=</span> <span class="s1">'A cozy Japanese cafe on a rainy evening, warm lights, a cup of mat...</span>
+<span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="n">Negative</span>  <span class="p">(</span><span class="n">ConditioningZeroOut</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="n">Size</span>  <span class="p">(</span><span class="n">EmptySD3LatentImage</span><span class="p">)</span>
+    <span class="mf">7.</span><span class="n">width</span> <span class="o">=</span> <span class="mi">1024</span>
+    <span class="mf">7.</span><span class="n">height</span> <span class="o">=</span> <span class="mi">1024</span>
+    <span class="mf">7.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="n">Sampler</span>  <span class="p">(</span><span class="n">KSampler</span><span class="p">)</span>
+    <span class="mf">8.</span><span class="n">seed</span> <span class="o">=</span> <span class="mi">42</span>
+    <span class="mf">8.</span><span class="n">steps</span> <span class="o">=</span> <span class="mi">8</span>
+    <span class="mf">8.</span><span class="n">cfg</span> <span class="o">=</span> <span class="mf">1.0</span>
+    <span class="mf">8.</span><span class="n">sampler_name</span> <span class="o">=</span> <span class="s1">'res_multistep'</span>
+    <span class="mf">8.</span><span class="n">scheduler</span> <span class="o">=</span> <span class="s1">'simple'</span>
+    <span class="mf">8.</span><span class="n">denoise</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="n">Decode</span>  <span class="p">(</span><span class="n">VAEDecode</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">10</span><span class="p">]</span> <span class="n">Save</span>  <span class="p">(</span><span class="n">SaveImage</span><span class="p">)</span>
+    <span class="mf">10.</span><span class="n">filename_prefix</span> <span class="o">=</span> <span class="s1">'script/zimage'</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="dbe42e5a.html"><span class="label">‹ 前へ</span><span class="title">📗 解説 4. comfy_info.py {workflow,models,nodes,node}</span></a>
+      <a class="next" href="75c0d530.html"><span class="label">次へ ›</span><span class="title">📗 解説 B. 画像から動画を作る【I2V】</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

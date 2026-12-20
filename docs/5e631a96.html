@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 太陽光でAI &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/5e631a96.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 家庭PCでのAI分散処理" href="85c4479e.html" />
+    <link rel="prev" title="📙 人工無能の復権" href="70374c1d.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="d6edb00f.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="cecc1a88.html">🟦 AI雑学</a>
+    <span class="sep">»</span><span class="current">📙 太陽光でAI</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="cecc1a88.html">🟦 AI雑学 (17)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="aa6aee7e.html">📙 AIと技術情報サイトの将来</a></li>
+<li class="toctree-l3"><a class="reference internal" href="a9116cd7.html">📙 AIによる絵画や写真の評価</a></li>
+<li class="toctree-l3"><a class="reference internal" href="5fbc12dc.html">📙 AIの描いた漫画が似てくる理由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="73584ec9.html">📙 AIの知能ベンチマーク</a></li>
+<li class="toctree-l3"><a class="reference internal" href="511efa36.html">📙 AI処理におけるGPUの並列処理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="021ec415.html">📙 AI量産記事が氾濫している</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b7e3c1e9.html">📙 Chrome操作をClaudeに丸投げする危険性</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cdf8dcaa.html">📙 Claudeの使い方のノウハウ本をClaudeが執筆する</a></li>
+<li class="toctree-l3"><a class="reference internal" href="e610952a.html">📙 Hugging FaceのMicroduck</a></li>
+<li class="toctree-l3"><a class="reference internal" href="34b5b810.html">📙 iCloudメールをClaudeで捌く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="77a4f4d0.html">📙 クマ駆除の市役所への苦情電話をAIで捌く</a></li>
+<li class="toctree-l3"><a class="reference internal" href="1c6f9347.html">📙 ネオクラウドでlocal AI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="9c970804.html">📙 ハーネス、パイプライン、オーケストレーション</a></li>
+<li class="toctree-l3"><a class="reference internal" href="82d6c6f1.html">📙 ビッグデータ分析とLLMの違い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="70374c1d.html">📙 人工無能の復権</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 太陽光でAI</a></li>
+<li class="toctree-l3"><a class="reference internal" href="85c4479e.html">📙 家庭PCでのAI分散処理</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="11c60431.html">🟦 ネットワーク雑学 (15)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="48f2beb4.html">🟦 ロボット雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cc140676.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="371ecd9e.html">🟦 その他 (13)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 太陽光でAI</a><ul>
+<li><a class="reference internal" href="#q">🟩 Q: 太陽光発電の蓄電は大変。「昼間に学習して、夜は寝てろ」というのはアリだな</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="ai">
+<h1>📙 太陽光でAI<a class="headerlink" href="#ai" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/01公開 2026/12/17更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/10/21</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q">
+<h2>🟩 Q: 太陽光発電の蓄電は大変。「昼間に学習して、夜は寝てろ」というのはアリだな<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>アリだと思います。学習やバッチ処理は「いつ終わってもいい」仕事なので、電気の都合に合わせて動かすのに向いています。前回出てきたワット・ビット連携のワークロードシフトも、Googleがやっている「CO2の少ない時間帯や場所に計算を寄せる」仕組みも、まさにこの発想です。チェックポイントを取りながら回せば、日が陰ったら止めて翌日続きから再開する、という運用もできます。</p>
+<p>ただし落とし穴がひとつあって、<strong>GPUは「動いていない時間」が一番高くつく</strong>んです。大規模なGPU設備では電気代よりハードの償却費のほうが重いので、昼の6〜8時間しか回さないと、実質的なGPU単価が3倍近くに跳ね上がります。データセンター側が「余剰電力の時間だけ学習」に踏み切りにくいのはこのためです。</p>
+<p>逆に言うと、小規模なローカルAIなら成立しやすいです。</p>
+<ul class="simple">
+<li><p><strong>昼(電気が余る時間)</strong>: LoRAなどのファインチューニング、埋め込みの一括生成、評価やベンチマーク</p></li>
+<li><p><strong>夜(系統電力)</strong>: 推論のような、止められない軽い処理</p></li>
+</ul>
+<p>推論の多くは人が働く昼に発生するので、昼はどうせ機械が動いています。つまり「昼にまとめて働かせて、夜は最小限で待機させる」形です。GPU1〜数台なら償却の負担も小さいので、電気の安い時間に寄せる効果が素直に効いてきます。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="70374c1d.html"><span class="label">‹ 前へ</span><span class="title">📙 人工無能の復権</span></a>
+      <a class="next" href="85c4479e.html"><span class="label">次へ ›</span><span class="title">📙 家庭PCでのAI分散処理</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

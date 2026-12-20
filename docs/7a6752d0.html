@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 Step 3. Qdrantの設定 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/7a6752d0.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📗 Step 3.1 Qdrantへのドキュメント登録" href="b559c754.html" />
+    <link rel="prev" title="📗 Step 2. AnythingLLMの設定" href="d1926694.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="62b19eba.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📗 Step 3. Qdrantの設定</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="35b0f427.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="49e1b091.html">📙 概要2. ローカルファイルをQdrantに登録する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4b66c7b4.html">📗 Step 1. オープン系LLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7ce96334.html">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3e523098.html">📙 Step 1.2 Docling導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9749f4ff.html">📗 Step 1.3 gpt-oss-120bによるPDFファイル要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d1926694.html">📗 Step 2. AnythingLLMの設定</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 Step 3. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b559c754.html">📗 Step 3.1 Qdrantへのドキュメント登録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c838d6e7.html">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6d2c5f63.html">📙 Step 4 モデルとベクターDBから解答をつくる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="323f158b.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5ceb25c3.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="87036f36.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="25fbfccd.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9c7eaf49.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7bfc4a25.html">📙 参考6. 必要GPU数の見積もり方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cfddc718.html">📙 参考7. ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bbfa1406.html">📙 参考8. MoEモデルについて詳しく</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07c4abe3.html">📙 参考9. ベクターDBの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a8d8a630.html">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 Step 3. Qdrantの設定</a><ul>
+<li><a class="reference internal" href="#docker-compose">🟩 docker composeでお手軽に構築</a><ul>
+<li><a class="reference internal" href="#docker-compose-yml">🟨 docker-compose.ymlを作って</a></li>
+<li><a class="reference internal" href="#bash">🟨 bashを流す</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#anythingllm">🟩 AnythingLLMに登録</a></li>
+<li><a class="reference internal" href="#qdrantdb">🟩 全ドキュメントの要約をQdrantでDB化する</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="step-3-qdrant">
+<h1>📗 Step 3. Qdrantの設定<a class="headerlink" href="#step-3-qdrant" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/27公開 2026/12/16更新</p>
+<section id="docker-compose">
+<h2>🟩 docker composeでお手軽に構築<a class="headerlink" href="#docker-compose" title="Link to this heading">¶</a></h2>
+<section id="docker-compose-yml">
+<h3>🟨 docker-compose.ymlを作って<a class="headerlink" href="#docker-compose-yml" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">services</span><span class="p">:</span>
+  <span class="n">qdrant</span><span class="p">:</span>
+    <span class="n">image</span><span class="p">:</span> <span class="n">qdrant</span><span class="o">/</span><span class="n">qdrant</span><span class="p">:</span><span class="n">latest</span>     <span class="c1"># 運用ではバージョンを固定する（例 v1.x.y）</span>
+    <span class="n">container_name</span><span class="p">:</span> <span class="n">qdrant</span>
+    <span class="n">restart</span><span class="p">:</span> <span class="n">always</span>
+    <span class="n">ports</span><span class="p">:</span>
+      <span class="o">-</span> <span class="s2">"6333:6333"</span>   <span class="c1"># REST / Web UI</span>
+      <span class="o">-</span> <span class="s2">"6334:6334"</span>   <span class="c1"># gRPC</span>
+    <span class="n">environment</span><span class="p">:</span>
+      <span class="n">QDRANT__SERVICE__API_KEY</span><span class="p">:</span> <span class="s2">"長いランダム文字列"</span>
+      <span class="n">QDRANT__TELEMETRY_DISABLED</span><span class="p">:</span> <span class="s2">"true"</span>
+    <span class="n">volumes</span><span class="p">:</span>
+      <span class="o">-</span> <span class="o">/</span><span class="n">mnt</span><span class="o">/</span><span class="n">nvme</span><span class="o">/</span><span class="n">qdrant</span><span class="o">/</span><span class="n">storage</span><span class="p">:</span><span class="o">/</span><span class="n">qdrant</span><span class="o">/</span><span class="n">storage</span>
+      <span class="o">-</span> <span class="o">/</span><span class="n">mnt</span><span class="o">/</span><span class="n">nvme</span><span class="o">/</span><span class="n">qdrant</span><span class="o">/</span><span class="n">snapshots</span><span class="p">:</span><span class="o">/</span><span class="n">qdrant</span><span class="o">/</span><span class="n">snapshots</span>
+    <span class="n">ulimits</span><span class="p">:</span>
+      <span class="n">nofile</span><span class="p">:</span> <span class="p">{</span> <span class="n">soft</span><span class="p">:</span> <span class="mi">65535</span><span class="p">,</span> <span class="n">hard</span><span class="p">:</span> <span class="mi">65535</span> <span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="bash">
+<h3>🟨 bashを流す<a class="headerlink" href="#bash" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">sudo</span> <span class="n">mkdir</span> <span class="o">-</span><span class="n">p</span> <span class="o">/</span><span class="n">mnt</span><span class="o">/</span><span class="n">nvme</span><span class="o">/</span><span class="n">qdrant</span><span class="o">/</span><span class="p">{</span><span class="n">storage</span><span class="p">,</span><span class="n">snapshots</span><span class="p">}</span>
+<span class="n">docker</span> <span class="n">compose</span> <span class="n">up</span> <span class="o">-</span><span class="n">d</span>
+<span class="n">curl</span> <span class="o">-</span><span class="n">H</span> <span class="s2">"api-key: &lt;KEY&gt;"</span> <span class="n">http</span><span class="p">:</span><span class="o">//</span><span class="mf">192.168.0.100</span><span class="p">:</span><span class="mi">6333</span><span class="o">/</span><span class="n">collections</span>
+<span class="c1"># Web UI: http://192.168.0.100:6333/dashboard</span>
+</pre></div>
+</div>
+</section>
+</section>
+<section id="anythingllm">
+<h2>🟩 AnythingLLMに登録<a class="headerlink" href="#anythingllm" title="Link to this heading">¶</a></h2>
+<p>AnythingLLMでQdrantの動作確認できるようにする。</p>
+</section>
+<section id="qdrantdb">
+<h2>🟩 全ドキュメントの要約をQdrantでDB化する<a class="headerlink" href="#qdrantdb" title="Link to this heading">¶</a></h2>
+<p>全ドキュメントについて、</p>
+<ul class="simple">
+<li><p>ドキュメントのテキスト化（パワポ資料やPDF資料）</p></li>
+<li><p>LLMに読ませて要約を出力する</p></li>
+<li><p>要約をQdrantに登録</p></li>
+</ul>
+<p>写真をテキスト化するツール <strong>Image-to-Text (I2T)</strong> あるかな。「テーブルに料理が乗っていて、人物が2人座っている」とか。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="d1926694.html"><span class="label">‹ 前へ</span><span class="title">📗 Step 2. AnythingLLMの設定</span></a>
+      <a class="next" href="b559c754.html"><span class="label">次へ ›</span><span class="title">📗 Step 3.1 Qdrantへのドキュメント登録</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

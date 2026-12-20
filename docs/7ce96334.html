@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 Step 1.1 gpt-oss-120bによるテキスト要約 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/7ce96334.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 Step 1.2 Docling導入" href="3e523098.html" />
+    <link rel="prev" title="📗 Step 1. オープン系LLMの設定" href="4b66c7b4.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="62b19eba.html">🟪 ローカルLLM構築</a>
+    <span class="sep">»</span><span class="current">📗 Step 1.1 gpt-oss-120bによるテキスト要約</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="35b0f427.html">📙 概要1. Ollama+MCP+RAGで構成する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="49e1b091.html">📙 概要2. ローカルファイルをQdrantに登録する</a></li>
+<li class="toctree-l2"><a class="reference internal" href="4b66c7b4.html">📗 Step 1. オープン系LLMの設定</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="3e523098.html">📙 Step 1.2 Docling導入</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9749f4ff.html">📗 Step 1.3 gpt-oss-120bによるPDFファイル要約</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d1926694.html">📗 Step 2. AnythingLLMの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7a6752d0.html">📗 Step 3. Qdrantの設定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="b559c754.html">📗 Step 3.1 Qdrantへのドキュメント登録</a></li>
+<li class="toctree-l2"><a class="reference internal" href="c838d6e7.html">📗 Step 3.2 要約ファイル生成とQdrant登録のバッチ化</a></li>
+<li class="toctree-l2"><a class="reference internal" href="6d2c5f63.html">📙 Step 4 モデルとベクターDBから解答をつくる</a></li>
+<li class="toctree-l2"><a class="reference internal" href="323f158b.html">📙 参考1. macOS 27のLLM</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5ceb25c3.html">📙 参考2. ベクターDBの選定</a></li>
+<li class="toctree-l2"><a class="reference internal" href="87036f36.html">📙 参考3. AnythingLLMチュートリアル集</a></li>
+<li class="toctree-l2"><a class="reference internal" href="25fbfccd.html">📙 参考4. MCPサーバ開発の段取り</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9c7eaf49.html">📙 参考5. AnythingLLM 完全ガイド：セットアップ、機能、ユースケース</a></li>
+<li class="toctree-l2"><a class="reference internal" href="7bfc4a25.html">📙 参考6. 必要GPU数の見積もり方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cfddc718.html">📙 参考7. ローカルLLM用オープンモデル一覧 2026年12月版</a></li>
+<li class="toctree-l2"><a class="reference internal" href="bbfa1406.html">📙 参考8. MoEモデルについて詳しく</a></li>
+<li class="toctree-l2"><a class="reference internal" href="07c4abe3.html">📙 参考9. ベクターDBの使い方</a></li>
+<li class="toctree-l2"><a class="reference internal" href="a8d8a630.html">📙 参考10. gpt-oss-120bに画像情報を調べてもらう</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 Step 1.1 gpt-oss-120bによるテキスト要約</a><ul>
+<li><a class="reference internal" href="#id1">🟩 処理結果</a></li>
+<li><a class="reference internal" href="#sip">1. SIP の全体像と基本構造</a></li>
+<li><a class="reference internal" href="#id2">2. メッセージフォーマットと必須ヘッダ</a></li>
+<li><a class="reference internal" href="#id3">3. トランザクションとダイアログの管理</a></li>
+<li><a class="reference internal" href="#id4">4. 主要メソッドと処理フロー</a></li>
+<li><a class="reference internal" href="#id5">5. プロキシの動作分類</a></li>
+<li><a class="reference internal" href="#id6">6. エラー・リダイレクト処理</a></li>
+<li><a class="reference internal" href="#id7">7. タイマーと再送制御</a></li>
+<li><a class="reference internal" href="#uri">8. URI とヘッダーの構文・比較規則</a></li>
+<li><a class="reference internal" href="#id8">9. 認証・暗号化・セキュリティ対策</a></li>
+<li><a class="reference internal" href="#rfc-2543-rfc-3261">10. RFC 2543 → RFC 3261 の主な変更点</a><ul>
+<li><a class="reference internal" href="#id9">🟩 実行スクリプト</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="step-1-1-gpt-oss-120b">
+<h1>📗 Step 1.1 gpt-oss-120bによるテキスト要約<a class="headerlink" href="#step-1-1-gpt-oss-120b" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/15公開 2026/12/16更新</p>
+<ul class="simple">
+<li><p><a class="reference external" href="https://www.rfc-editor.org/rfc/rfc3261.txt">Internet DraftのRFC-3261</a>（英文）を日本語で要約してもらった</p></li>
+<li><p>ファイル形式はtxt形式の英文文書</p></li>
+<li><p><mark>期待以上の要約結果</mark> になっている</p></li>
+<li><p>Markdownで出力してくれている</p></li>
+<li><p>実行コマンド：<code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">../summarize.py</span> <span class="pre">-o</span> <span class="pre">3261-summary.txt</span> <span class="pre">--length</span> <span class="pre">2048</span> <span class="pre">rfc3261.txt</span></code></p></li>
+<li><p>入力ファイル：64キロバイト、出力ファイル：9キロバイト</p></li>
+<li><p>所要時間は40分弱</p></li>
+<li><p>処理中はサーバの消費電力が約140W増えた。</p></li>
+</ul>
+<section id="id1">
+<h2>🟩 処理結果<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p><strong>概要</strong><br />
+RFC 3261 は、音声・映像・マルチメディアセッションの作成・変更・終了を制御する汎用シグナリングプロトコル <strong>SIP</strong> を規定した標準です。本要約は、SIP の全体構造、メッセージフォーマット、トランザクションとダイアログの管理、主要メソッドとその処理、プロキシ／レジストラの役割、タイマー・再送制御、URI・ヘッダーの構文・比較規則、認証・暗号化・セキュリティ対策、そして RFC 2543 から RFC 3261 への主な変更点を統合し、実装者が把握すべきポイントを 2048 文字前後にまとめました。</p>
+</section>
+<hr class="docutils" />
+<section id="sip">
+<h2>1. SIP の全体像と基本構造<a class="headerlink" href="#sip" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>目的</strong>：ユーザエージェント間でセッション（通話・会議・配信）を確立・変更・終了させるアプリケーション層シグナリング。</p></li>
+<li><p><strong>URI スキーム</strong>：<code class="docutils literal notranslate"><span class="pre">sip:</span></code> が標準、<code class="docutils literal notranslate"><span class="pre">sips:</span></code> は TLS による暗号化保証。</p></li>
+<li><p><strong>主要コンポーネント</strong></p>
+<ol class="arabic simple">
+<li><p>文法層（BNF）</p></li>
+<li><p>トランスポート層（UDP/TCP/SCTP/TLS）</p></li>
+<li><p>トランザクション層（リクエスト‑レスポンスの組）</p></li>
+<li><p>トランザクションユーザ (TU)（UAC/UAS）</p></li>
+<li><p>コア層（UAC、UAS、プロキシ、レジストラ）</p></li>
+</ol>
+</li>
+<li><p><strong>プロキシ</strong>：リクエスト転送、ロケーションサービス、認証・認可、ルーティングポリシー適用、追加機能提供。ステートフルとステートレスに分類され、CANCEL や 6xx の処理で振る舞いが異なる。</p></li>
+<li><p><strong>レジストラ</strong>：<code class="docutils literal notranslate"><span class="pre">REGISTER</span></code> により AOR（Address‑of‑Record）と Contact のバインディングを保存し、呼び出し時に参照。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id2">
+<h2>2. メッセージフォーマットと必須ヘッダ<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>開始行</strong>：Request‑Line (<code class="docutils literal notranslate"><span class="pre">Method</span> <span class="pre">SP</span> <span class="pre">Request‑URI</span> <span class="pre">SP</span> <span class="pre">SIP/2.0</span></code>) または Status‑Line (<code class="docutils literal notranslate"><span class="pre">SIP/2.0</span> <span class="pre">SP</span> <span class="pre">Code</span> <span class="pre">SP</span> <span class="pre">Reason</span></code>).</p></li>
+<li><p><strong>必須ヘッダ（UAC が送信時）</strong>：<code class="docutils literal notranslate"><span class="pre">Via</span></code>, <code class="docutils literal notranslate"><span class="pre">Max-Forwards</span></code>, <code class="docutils literal notranslate"><span class="pre">From</span></code>, <code class="docutils literal notranslate"><span class="pre">To</span></code>, <code class="docutils literal notranslate"><span class="pre">Call-ID</span></code>, <code class="docutils literal notranslate"><span class="pre">CSeq</span></code>.</p></li>
+<li><p><strong>代表的ヘッダ</strong></p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Via</span></code>：経路情報と <code class="docutils literal notranslate"><span class="pre">branch</span></code>（magic cookie）でトランザクション識別。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Contact</span></code>：次回リクエスト送信先 URI。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Record-Route</span></code>：プロキシがセッション中も経路に残す。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CSeq</span></code>：同ダイアログ内のシーケンス番号。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Call-ID</span></code>：通話全体の一意識別子。</p></li>
+</ul>
+</li>
+<li><p><strong>Compact Form</strong>：<code class="docutils literal notranslate"><span class="pre">v</span></code>（Via）等の短縮表記が許容され、MTU 制限時に有用。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id3">
+<h2>3. トランザクションとダイアログの管理<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>トランザクション</strong>は「同一リクエストに対する全レスポンス」の集合で、<code class="docutils literal notranslate"><span class="pre">Via</span></code> のトップ要素と <code class="docutils literal notranslate"><span class="pre">branch</span></code> で一意に識別。ステートフル・プロキシはこの状態を保持し、再送やタイマー管理を行う。</p></li>
+<li><p><strong>ダイアログ</strong>は <code class="docutils literal notranslate"><span class="pre">Call-ID</span></code> + <code class="docutils literal notranslate"><span class="pre">From</span></code> タグ + <code class="docutils literal notranslate"><span class="pre">To</span></code> タグ の組で一意に決まる。INVITE の 2xx 応答で確立し、以後のメッセージは同ダイアログ内でシーケンス管理される。</p></li>
+<li><p><strong>early dialog</strong>：1xx 応答受信時に生成され、最終応答が来るまで有効。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id4">
+<h2>4. 主要メソッドと処理フロー<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>メソッド</p></th>
+<th class="head"><p>役割</p></th>
+<th class="head"><p>重要ポイント</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>INVITE</strong></p></td>
+<td><p>セッション開始</p></td>
+<td><p>2xx 受信でダイアログ確立、ACK で確定。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>ACK</strong></p></td>
+<td><p>INVITE の 2xx に対する応答</p></td>
+<td><p>トランザクション層外で再送制御。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>BYE</strong></p></td>
+<td><p>セッション終了</p></td>
+<td><p>ダイアログ不一致は 481 エラー。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>CANCEL</strong></p></td>
+<td><p>INVITE の未完了トランザクション中止</p></td>
+<td><p>トップ Via のみ転送、ステートフルは 200 OK を返す。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>REGISTER</strong></p></td>
+<td><p>ロケーション情報登録</p></td>
+<td><p>レジストラが AOR‑Contact バインディングを保存。</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>OPTIONS</strong></p></td>
+<td><p>能力照会</p></td>
+<td><p>200 OK でサーバ機能を返す。</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>INFO, MESSAGE, SUBSCRIBE, NOTIFY</strong></p></td>
+<td><p>拡張機能</p></td>
+<td><p>RFC 3261 で定義外だが実装で使用可。</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<hr class="docutils" />
+<section id="id5">
+<h2>5. プロキシの動作分類<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>ステートフル</strong>：トランザクション状態機械を保持。CANCEL 受信で自ら 200 OK を返し、6xx が現れたら保留中トランザクションを全て CANCEL。</p></li>
+<li><p><strong>ステートレス</strong>：単純転送のみ。CANCEL は下流へ転送し、独自応答はしない。</p></li>
+<li><p><strong>Routing</strong>：RFC 2543 の Strict Routing は廃止、RFC 3261 では Loose Routing が標準。<code class="docutils literal notranslate"><span class="pre">Route</span></code> ヘッダは次ホップを示し、<code class="docutils literal notranslate"><span class="pre">Record-Route</span></code> は経路保持に使用。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id6">
+<h2>6. エラー・リダイレクト処理<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>1xx（試行）</strong>：early dialog を生成し、Timer C をリセット。</p></li>
+<li><p><strong>2xx（成功）</strong>：INVITE の場合はフォーキングプロキシ経由で複数 2xx が到達し得る。各 2xx に対し個別の ACK を送出。</p></li>
+<li><p><strong>3xx（リダイレクト）</strong>：<code class="docutils literal notranslate"><span class="pre">Contact</span></code> に新 URI を入れ、UAC が再リクエスト。自己リダイレクトは禁止。</p></li>
+<li><p><strong>4xx/5xx/6xx（エラー）</strong>：4xx はクライアント側、5xx はサーバ側、6xx は最終的に上流へ転送する唯一の非即時応答。ベスト応答は 6xx があればそれ、無ければ最も低いステータスクラス（4xx→5xx→3xx）を選択。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id7">
+<h2>7. タイマーと再送制御<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>T1</strong>：基本タイマー 500 ms。</p></li>
+<li><p><strong>Timer C</strong>：INVITE フォーキング時に 3 分程度に設定し、1xx 受信でリセット。</p></li>
+<li><p><strong>64 × T1</strong>：ACK が無い場合に INVITE トランザクションを完了とみなす期限。</p></li>
+<li><p>再送は UDP 等信頼性の低いトランスポートでのみ必要。</p></li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="uri">
+<h2>8. URI とヘッダーの構文・比較規則<a class="headerlink" href="#uri" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>SIP URI 形式</strong>：<code class="docutils literal notranslate"><span class="pre">sip:user:password&#64;host:port;uri-params?headers</span></code>。<code class="docutils literal notranslate"><span class="pre">transport</span></code> パラメータは必須。<code class="docutils literal notranslate"><span class="pre">sips:</span></code> は TLS 必須。</p></li>
+<li><p><strong>比較規則</strong>：user、password、host、port がすべて一致すれば等価。<code class="docutils literal notranslate"><span class="pre">maddr</span></code>・<code class="docutils literal notranslate"><span class="pre">ttl</span></code>・<code class="docutils literal notranslate"><span class="pre">method</span></code> が片方だけ存在すれば非等価。その他パラメータは無視可。</p></li>
+<li><p><strong>主要ヘッダ</strong>（必須/任意）</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">Via</span></code>（必須）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Contact</span></code>（任意）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Call-ID</span></code>（必須）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">CSeq</span></code>（必須）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">From</span></code>/<code class="docutils literal notranslate"><span class="pre">To</span></code>（必須）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Max-Forwards</span></code>（必須）</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Authorization</span></code>/<code class="docutils literal notranslate"><span class="pre">Proxy-Authorization</span></code>（認証が必要な場合必須）</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="id8">
+<h2>9. 認証・暗号化・セキュリティ対策<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p><strong>Digest 認証</strong>：<code class="docutils literal notranslate"><span class="pre">realm</span></code> はドメイン名と一致させ、<code class="docutils literal notranslate"><span class="pre">nonce-count</span></code> でリプレイ防止。<code class="docutils literal notranslate"><span class="pre">qop</span></code> は必ず <code class="docutils literal notranslate"><span class="pre">WWW-Authenticate</span></code> に含め、<code class="docutils literal notranslate"><span class="pre">cnonce</span></code> は <code class="docutils literal notranslate"><span class="pre">qop</span></code> が無い場合送信しない。</p></li>
+<li><p><strong>TLS / SIPS</strong>：<code class="docutils literal notranslate"> <span class="pre">sips:</span></code> スキームで暗号化経路を保証。推奨暗号スイートは TLS_RSA_WITH_AES_128_CBC_SHA（TLS 1.2 以上）。</p></li>
+<li><p><strong>S/MIME</strong>：<code class="docutils literal notranslate"><span class="pre">multipart/signed</span></code> や <code class="docutils literal notranslate"><span class="pre">application/pkcs7-mime</span></code> でエンドツーエンド署名・暗号化。<code class="docutils literal notranslate"><span class="pre">Content-Disposition:</span> <span class="pre">handling=required</span></code> を付与し、受信側は必ず検証。</p></li>
+<li><p><strong>脅威と対策</strong></p>
+<ul>
+<li><p>登録ハイジャック → Digest + TLS 必須。</p></li>
+<li><p>サーバ偽装 → 相互 TLS、<code class="docutils literal notranslate"><span class="pre">sips:</span></code> 使用。</p></li>
+<li><p>メッセージ改ざん → S/MIME。</p></li>
+<li><p>偽 BYE → ダイアログパラメータ認証。</p></li>
+<li><p>DoS 増幅 → <code class="docutils literal notranslate"><span class="pre">Max-Forwards</span></code> 適切設定、認証済みプロキシのみ転送。</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<hr class="docutils" />
+<section id="rfc-2543-rfc-3261">
+<h2>10. RFC 2543 → RFC 3261 の主な変更点<a class="headerlink" href="#rfc-2543-rfc-3261" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p><strong>トランザクション識別</strong>：<code class="docutils literal notranslate"><span class="pre">branch</span></code> パラメータ必須化、magic cookie で全局一意化。</p></li>
+<li><p><strong>必須トランスポート</strong>：UDP と TCP が必須に。TLS と SCTP が追加。</p></li>
+<li><p><strong>メッセージ終端</strong>：CRLF のみ許容。</p></li>
+<li><p><strong>URI 比較</strong>：省略要素はデフォルトとみなさず、明示的に一致しなければ非等価。</p></li>
+<li><p><strong>Via 隠蔽廃止</strong>、<code class="docutils literal notranslate"><span class="pre">Max-Forwards</span></code> でループ防止。</p></li>
+<li><p><strong>Route/Record‑Route</strong>：構造簡素化、CANCEL/ACK の Route 継承規則明確化。</p></li>
+<li><p><strong>マルチキャスト</strong>：単一ホップ探索に限定。</p></li>
+<li><p><strong>Basic 認証廃止</strong>、Digest のみ許容。</p></li>
+<li><p><strong>SIPS スキーム</strong>導入、TLS 経路保証を必須化。</p></li>
+<li><p><strong>タイマー定義</strong>：T1=500 ms、T2=4 s など表形式で規定。</p></li>
+</ol>
+<hr class="docutils" />
+<p><strong>結論</strong><br />
+RFC 3261 は、SIP が「ユーザエージェント間のセッション制御を行う汎用シグナリングプロトコル」であることを示すと同時に、トランザクションとダイアログの管理、各メソッドの正確なヘッダ要件、プロキシのステートフル／ステートレスの違い、エラー・リダイレクト・キャンセルのフロー、タイマーと再送制御、URI・ヘッダーの比較規則、認証・暗号化・セキュリティ対策、そして RFC 2543 からの主要変更点を体系的に規定しています。これらを正しく実装すれば、相互運用性と安全性を備えた音声・映像・マルチメディア会議システムの構築が可能です。</p>
+<section id="id9">
+<h3>🟩 実行スクリプト<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/usr/bin/env python3</span>
+<span class="sd">"""長いテキストを llama-server で分割要約する（map-reduce）。</span>
+
+<span class="sd">使い方:</span>
+<span class="sd">  python3 summarize.py input.txt [-o summary.md] [--length 2000] [--lang 日本語]</span>
+
+<span class="sd">1. 本文を段落単位でまとめ、約 --chunk トークンずつに分割する</span>
+<span class="sd">2. 各チャンクを要約する</span>
+<span class="sd">3. 部分要約をまとめて最終要約を作る（入りきらなければ再帰的にまとめる）</span>
+<span class="sd">標準ライブラリのみ使用。</span>
+<span class="sd">"""</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">argparse</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">post</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">payload</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">3600</span><span class="p">):</span>
+    <span class="n">req</span> <span class="o">=</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">Request</span><span class="p">(</span>
+        <span class="n">url</span><span class="p">,</span> <span class="n">data</span><span class="o">=</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span><span class="o">.</span><span class="n">encode</span><span class="p">(),</span> <span class="n">headers</span><span class="o">=</span><span class="p">{</span><span class="s2">"Content-Type"</span><span class="p">:</span> <span class="s2">"application/json"</span><span class="p">}</span>
+    <span class="p">)</span>
+    <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">req</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="n">timeout</span><span class="p">)</span> <span class="k">as</span> <span class="n">r</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">r</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">count_tokens</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">text</span><span class="p">):</span>
+    <span class="k">return</span> <span class="nb">len</span><span class="p">(</span><span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/tokenize"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"content"</span><span class="p">:</span> <span class="n">text</span><span class="p">})[</span><span class="s2">"tokens"</span><span class="p">])</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">split_long</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">limit_chars</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""1段落が巨大な場合は文字数で強制分割する。"""</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">text</span><span class="p">[</span><span class="n">i</span><span class="p">:</span><span class="n">i</span> <span class="o">+</span> <span class="n">limit_chars</span><span class="p">]</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">),</span> <span class="n">limit_chars</span><span class="p">)]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">make_chunks</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">chunk_tokens</span><span class="p">):</span>
+    <span class="n">paras</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"</span><span class="se">\r\n</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">if</span> <span class="n">p</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span>
+    <span class="n">chunks</span><span class="p">,</span> <span class="n">cur</span><span class="p">,</span> <span class="n">cur_tok</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[],</span> <span class="mi">0</span>
+    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">paras</span><span class="p">:</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">count_tokens</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">p</span><span class="p">)</span>
+        <span class="n">pieces</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="p">]</span> <span class="k">if</span> <span class="n">t</span> <span class="o">&lt;=</span> <span class="n">chunk_tokens</span> <span class="k">else</span> <span class="n">split_long</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">p</span><span class="p">)</span> <span class="o">*</span> <span class="n">chunk_tokens</span> <span class="o">//</span> <span class="n">t</span><span class="p">))</span>
+        <span class="k">for</span> <span class="n">piece</span> <span class="ow">in</span> <span class="n">pieces</span><span class="p">:</span>
+            <span class="n">pt</span> <span class="o">=</span> <span class="n">t</span> <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">pieces</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">count_tokens</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">piece</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">cur</span> <span class="ow">and</span> <span class="n">cur_tok</span> <span class="o">+</span> <span class="n">pt</span> <span class="o">&gt;</span> <span class="n">chunk_tokens</span><span class="p">:</span>
+                <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cur</span><span class="p">))</span>
+                <span class="n">cur</span><span class="p">,</span> <span class="n">cur_tok</span> <span class="o">=</span> <span class="p">[],</span> <span class="mi">0</span>
+            <span class="n">cur</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">piece</span><span class="p">)</span>
+            <span class="n">cur_tok</span> <span class="o">+=</span> <span class="n">pt</span>
+    <span class="k">if</span> <span class="n">cur</span><span class="p">:</span>
+        <span class="n">chunks</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">cur</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">chunks</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">chat</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">system</span><span class="p">,</span> <span class="n">user</span><span class="p">,</span> <span class="n">effort</span><span class="p">,</span> <span class="n">max_tokens</span><span class="p">):</span>
+    <span class="n">t0</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span>
+    <span class="n">res</span> <span class="o">=</span> <span class="n">post</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/v1/chat/completions"</span><span class="p">,</span> <span class="p">{</span>
+        <span class="s2">"messages"</span><span class="p">:</span> <span class="p">[{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"system"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">system</span><span class="p">},</span> <span class="p">{</span><span class="s2">"role"</span><span class="p">:</span> <span class="s2">"user"</span><span class="p">,</span> <span class="s2">"content"</span><span class="p">:</span> <span class="n">user</span><span class="p">}],</span>
+        <span class="s2">"max_tokens"</span><span class="p">:</span> <span class="n">max_tokens</span><span class="p">,</span>
+        <span class="s2">"temperature"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">,</span>
+        <span class="s2">"chat_template_kwargs"</span><span class="p">:</span> <span class="p">{</span><span class="s2">"reasoning_effort"</span><span class="p">:</span> <span class="n">effort</span><span class="p">},</span>
+    <span class="p">})</span>
+    <span class="n">msg</span> <span class="o">=</span> <span class="n">res</span><span class="p">[</span><span class="s2">"choices"</span><span class="p">][</span><span class="mi">0</span><span class="p">][</span><span class="s2">"message"</span><span class="p">]</span>
+    <span class="n">content</span> <span class="o">=</span> <span class="p">(</span><span class="n">msg</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"content"</span><span class="p">)</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">)</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">content</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="s2">"空の応答（max_tokens 不足で推論だけで終わった可能性）"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"    </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">t0</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2">s"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">content</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">map_sys</span><span class="p">(</span><span class="n">lang</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"あなたは正確な要約者です。与えられたテキストの一部を、重要な事実・主張・数値・固有名詞を落とさずに"</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s2">の箇条書きで要約してください。原文が別の言語でも、出力は必ず</span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s2">で書いてください。"</span>
+            <span class="sa">f</span><span class="s2">"固有名詞や専門用語は、必要に応じて原語を括弧で併記してください。"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">final_sys</span><span class="p">(</span><span class="n">lang</span><span class="p">,</span> <span class="n">length</span><span class="p">,</span> <span class="n">source</span><span class="p">):</span>
+    <span class="n">src</span> <span class="o">=</span> <span class="s2">"長い文書を分割して作った部分要約が順番に与えられます。重複をまとめ、全体の流れがわかる"</span> <span class="k">if</span> <span class="n">source</span> <span class="o">==</span> <span class="s2">"parts"</span> \
+        <span class="k">else</span> <span class="s2">"文書が与えられます。全体の流れがわかる"</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"全体でおよそ</span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2">文字（±10%）に収めてください。"</span> <span class="k">if</span> <span class="n">length</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="k">return</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"あなたは正確な要約者です。</span><span class="si">{</span><span class="n">src</span><span class="si">}</span><span class="s2">一つの要約を</span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s2">で作成してください。"</span>
+            <span class="sa">f</span><span class="s2">"原文が別の言語でも、出力は必ず</span><span class="si">{</span><span class="n">lang</span><span class="si">}</span><span class="s2">で書いてください。"</span>
+            <span class="sa">f</span><span class="s2">"冒頭に短い概要、その後に見出し付きの詳細を書いてください。</span><span class="si">{</span><span class="n">size</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">output_budget</span><span class="p">(</span><span class="n">args</span><span class="p">):</span>
+    <span class="c1"># 日本語はおおむね 1文字 ≒ 1トークン。推論（reasoning）の分も見込む</span>
+    <span class="k">return</span> <span class="nb">max</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">max_tokens</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">length</span> <span class="o">*</span> <span class="mi">2</span> <span class="o">+</span> <span class="mi">2048</span><span class="p">)</span> <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">length</span> <span class="k">else</span> <span class="n">args</span><span class="o">.</span><span class="n">max_tokens</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">reduce</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">summaries</span><span class="p">,</span> <span class="n">args</span><span class="p">,</span> <span class="n">final</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
+    <span class="n">joined</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"## 部分 </span><span class="si">{</span><span class="n">i</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">1</span><span class="si">}</span><span class="se">\n</span><span class="si">{</span><span class="n">s</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">summaries</span><span class="p">))</span>
+    <span class="k">if</span> <span class="n">count_tokens</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">joined</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">args</span><span class="o">.</span><span class="n">chunk</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">summaries</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[reduce] </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">summaries</span><span class="p">)</span><span class="si">}</span><span class="s2"> 件の部分要約を統合"</span> <span class="o">+</span> <span class="p">(</span><span class="s2">"（最終）"</span> <span class="k">if</span> <span class="n">final</span> <span class="k">else</span> <span class="s2">""</span><span class="p">),</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">final</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">chat</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">final_sys</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">lang</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="s2">"parts"</span><span class="p">),</span> <span class="n">joined</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">effort</span><span class="p">,</span> <span class="n">output_budget</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+        <span class="c1"># 中間統合では文字数を絞らない</span>
+        <span class="k">return</span> <span class="n">chat</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">final_sys</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">lang</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"parts"</span><span class="p">),</span> <span class="n">joined</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">effort</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">max_tokens</span><span class="p">)</span>
+    <span class="c1"># 入りきらない場合は半分ずつまとめてから再統合</span>
+    <span class="n">mid</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">summaries</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="n">reduce</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="p">[</span><span class="n">reduce</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">summaries</span><span class="p">[:</span><span class="n">mid</span><span class="p">],</span> <span class="n">args</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span> <span class="n">reduce</span><span class="p">(</span><span class="n">base</span><span class="p">,</span> <span class="n">summaries</span><span class="p">[</span><span class="n">mid</span><span class="p">:],</span> <span class="n">args</span><span class="p">,</span> <span class="kc">False</span><span class="p">)],</span> <span class="n">args</span><span class="p">,</span> <span class="n">final</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="n">ap</span> <span class="o">=</span> <span class="n">argparse</span><span class="o">.</span><span class="n">ArgumentParser</span><span class="p">(</span><span class="n">description</span><span class="o">=</span><span class="vm">__doc__</span><span class="p">,</span> <span class="n">formatter_class</span><span class="o">=</span><span class="n">argparse</span><span class="o">.</span><span class="n">RawDescriptionHelpFormatter</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"input"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"-o"</span><span class="p">,</span> <span class="s2">"--output"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--url"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"http://localhost:8080"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--chunk"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">16000</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"1チャンクの最大トークン数（-c 32768 なら 16000 前後）"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--effort"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"low"</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="p">[</span><span class="s2">"low"</span><span class="p">,</span> <span class="s2">"medium"</span><span class="p">,</span> <span class="s2">"high"</span><span class="p">],</span> <span class="n">help</span><span class="o">=</span><span class="s2">"gpt-oss の reasoning_effort"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--max-tokens"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">4096</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--length"</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="nb">int</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"最終要約のおおよその文字数（0 = 指定なし）"</span><span class="p">)</span>
+    <span class="n">ap</span><span class="o">.</span><span class="n">add_argument</span><span class="p">(</span><span class="s2">"--lang"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s2">"日本語"</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"要約を書く言語（例: 日本語, English）。原文の言語は問わない"</span><span class="p">)</span>
+    <span class="n">args</span> <span class="o">=</span> <span class="n">ap</span><span class="o">.</span><span class="n">parse_args</span><span class="p">()</span>
+
+    <span class="n">text</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">input</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+    <span class="n">total</span> <span class="o">=</span> <span class="n">count_tokens</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="n">make_chunks</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">text</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">chunk</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"全体 </span><span class="si">{</span><span class="n">total</span><span class="si">}</span><span class="s2"> トークン → </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span><span class="si">}</span><span class="s2"> チャンク"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="c1"># 1チャンクに収まるなら本文から直接要約する</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"[summary] 1チャンクのため直接要約"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+        <span class="n">final</span> <span class="o">=</span> <span class="n">chat</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">final_sys</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">lang</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">length</span><span class="p">,</span> <span class="s2">"text"</span><span class="p">),</span> <span class="n">chunks</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">args</span><span class="o">.</span><span class="n">effort</span><span class="p">,</span> <span class="n">output_budget</span><span class="p">(</span><span class="n">args</span><span class="p">))</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">summaries</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">c</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">chunks</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"[map] </span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+            <span class="n">summaries</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">chat</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">map_sys</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">lang</span><span class="p">),</span> <span class="n">c</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">effort</span><span class="p">,</span> <span class="n">args</span><span class="o">.</span><span class="n">max_tokens</span><span class="p">))</span>
+        <span class="n">final</span> <span class="o">=</span> <span class="n">reduce</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">url</span><span class="p">,</span> <span class="n">summaries</span><span class="p">,</span> <span class="n">args</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"要約: </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">final</span><span class="p">)</span><span class="si">}</span><span class="s2"> 文字"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="p">:</span>
+        <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+            <span class="n">f</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">final</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"→ </span><span class="si">{</span><span class="n">args</span><span class="o">.</span><span class="n">output</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="n">file</span><span class="o">=</span><span class="n">sys</span><span class="o">.</span><span class="n">stderr</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">final</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="4b66c7b4.html"><span class="label">‹ 前へ</span><span class="title">📗 Step 1. オープン系LLMの設定</span></a>
+      <a class="next" href="3e523098.html"><span class="label">次へ ›</span><span class="title">📙 Step 1.2 Docling導入</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

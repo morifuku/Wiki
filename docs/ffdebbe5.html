@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 ロボットの模倣学習 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/ffdebbe5.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 大型ドローンの性能強化" href="d272e942.html" />
+    <link rel="prev" title="📙 ロボットの姿勢制御" href="7cb97001.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="d6edb00f.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="48f2beb4.html">🟦 ロボット雑学</a>
+    <span class="sep">»</span><span class="current">📙 ロボットの模倣学習</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (21)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cecc1a88.html">🟦 AI雑学 (17)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="11c60431.html">🟦 ネットワーク雑学 (15)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="48f2beb4.html">🟦 ロボット雑学 (11)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="434119f2.html">📙 ヒューマノイド</a></li>
+<li class="toctree-l3"><a class="reference internal" href="cd38f291.html">📙 ヒューマノイドの安全規格</a></li>
+<li class="toctree-l3"><a class="reference internal" href="f1f6c9f1.html">📙 フィジカルAIと人工無能のコラボ、付随運動の習得</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ad855aff.html">📙 フィジカルAIはお祭り騒ぎ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="45582abf.html">📙 ボストン・ダイナミクスの功績</a></li>
+<li class="toctree-l3"><a class="reference internal" href="7cb97001.html">📙 ロボットの姿勢制御</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 ロボットの模倣学習</a></li>
+<li class="toctree-l3"><a class="reference internal" href="d272e942.html">📙 大型ドローンの性能強化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="d80af8cb.html">📙 安いアクチュエータ探し</a></li>
+<li class="toctree-l3"><a class="reference internal" href="f4f3bdfd.html">📙 綱渡り曲芸師の重心の物理学</a></li>
+<li class="toctree-l3"><a class="reference internal" href="64e3f21f.html">📙 鉄人28号のリモコン</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="cc140676.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="371ecd9e.html">🟦 その他 (13)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (16)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 ロボットの模倣学習</a><ul>
+<li><a class="reference internal" href="#q">🟩 Q: ロボットは模倣学習で人間から何を学ぶの？筋肉の動かし方？</a></li>
+<li><a class="reference internal" href="#q-1980">🟩 Q: 1980年代に大学で習った人間工学に似ている。人に上手く作業させる手法</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 ロボットの模倣学習<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/11/07公開 2026/12/17更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/11/7</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q">
+<h2>🟩 Q: ロボットは模倣学習で人間から何を学ぶの？筋肉の動かし方？<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>いいえ、筋肉の動かし方ではありません。ロボットが人間の動画から学ぶのは、主に <strong>「何を、どの順番で、どこへ、どう動かすか」という作業のやり方</strong> です。</p>
+<p><strong>筋肉を学ばない理由</strong></p>
+<p>ロボットには筋肉がありません。動かしているのはモーターと関節で、腕の長さ、関節の数、手の形も人間とは違います。人間の筋肉の使い方を真似ても、ロボットはそれを実行できません。ダンスの動画を見て振り付けを覚える場合を考えると分かりやすいと思います。覚えるのは手足の軌跡や順番であって、相手の筋肉の動かし方ではありません。実際に体を動かすのは自分の筋肉です。</p>
+<p><strong>人間の動画から取れる情報</strong></p>
+<ul class="simple">
+<li><p>どの物体をつかむか、どこに置くか(作業の目的と手順)</p></li>
+<li><p>手や物体が空間の中でどう動くか(軌跡)</p></li>
+<li><p>物体どうしの位置関係や、触れるタイミング</p></li>
+</ul>
+<p><strong>一般的な模倣学習の考え方</strong></p>
+<ol class="arabic simple">
+<li><p><strong>見た目のずれを消す(仮想試着)</strong><br />
+ロボットは学習時も実際の作業時も、カメラ映像を見て動きます。学習用の映像に人間の手が映っていて、本番では自分のロボットアームが映ると、ロボットは混乱します。そこで、作業内容と背景はそのままにして、人間の姿だけをロボットの外観に描き替えます。</p></li>
+<li><p><strong>動作ラベルを推定する(逆動力学モデル)</strong><br />
+動画には「どの関節をどれだけ動かしたか」という情報が含まれていません。そこで、連続する2つのフレームの変化を見て「この変化を起こすには、ロボットがどんな指令を出せばよいか」を逆算し、ロボット自身の動作に翻訳します。深度情報を使うのは、奥行きを含めた3次元の動きを推定しやすくするためでしょう。</p></li>
+</ol>
+<p>最終的にロボットが学ぶのは、「この映像が見えたら、自分の関節をこう動かす」という対応関係です。人間はお手本として作業の流れを示し、その動きをロボットの体で実行できる形に変換している、というイメージです。</p>
+<p><strong>動画では取りにくい情報</strong></p>
+<ul class="simple">
+<li><p><strong>力や手触り</strong>:どれくらい強く握るか、どれくらい押し込むかは、映像からはほとんど分かりません。</p></li>
+<li><p><strong>体の違い</strong>:人間には簡単でも、ロボットの関節では再現できない動きがあります。</p></li>
+</ul>
+</section>
+<section id="q-1980">
+<h2>🟩 Q: 1980年代に大学で習った人間工学に似ている。人に上手く作業させる手法<a class="headerlink" href="#q-1980" title="Link to this heading">¶</a></h2>
+<p>確かに似ていますね。むしろ、同じ流れの先にある話と言えるかもしれません。</p>
+<p>当時習われたのは、ギルブレスの動作研究やサーブリッグ(「つかむ」「運ぶ」「位置決め」など作業を細かい動作に分ける方法)、動作経済の原則といった内容だったのではないでしょうか。人の作業をビデオやフィルムで撮り、細かい動作に分けて、無駄を省いた手順や配置を設計する、という考え方です。</p>
+<p>ロボットの模倣学習も、人の作業映像から「どこへ手を伸ばし、何をつかみ、どこへ運ぶか」を取り出す点では、ほとんど同じことをしています。違うのは目的の向きです。</p>
+<ul class="simple">
+<li><p><strong>当時</strong>:作業を分析して、人間がうまく作業できるように手順や環境を整える</p></li>
+<li><p><strong>今</strong>:作業を分析して、その手順をロボットの体に移し替える</p></li>
+</ul>
+<p>もう一つ面白いのは、ヒューマノイドが作られる理由そのものが人間工学とつながっていることです。工場や家庭の道具、棚の高さ、ドアノブ、作業台は、人間工学によって人間の体に合わせて設計されてきました。その環境をそのまま使うには、人間に近い形のロボットが都合がいい。人間に合わせて整えてきた世界に、今度はロボットのほうが合わせにいっている、という構図です。</p>
+<p>人間工学の「人に上手く作業させる」ための知見が、ロボットに作業を教えるための土台になっているわけです。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="7cb97001.html"><span class="label">‹ 前へ</span><span class="title">📙 ロボットの姿勢制御</span></a>
+      <a class="next" href="d272e942.html"><span class="label">次へ ›</span><span class="title">📙 大型ドローンの性能強化</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
