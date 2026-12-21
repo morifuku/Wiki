@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 Anima-Gem-2.9B &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/603b2e37.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 Anima" href="998c9651.html" />
+    <link rel="prev" title="📙 ACE-Music-V1-Flash" href="7c59efa7.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b520e0fb.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="c9a16c3f.html">🟦 イメージ生成</a>
+    <span class="sep">»</span><span class="current">📙 Anima-Gem-2.9B</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 動画生成AI (14)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (18)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="c9a16c3f.html">🟦 イメージ生成 (12)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="7c59efa7.html">📙 ACE-Music-V1-Flash</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 Anima-Gem-2.9B</a></li>
+<li class="toctree-l3"><a class="reference internal" href="998c9651.html">📙 Anima</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4ecc3a2c.html">📙 Ideogram</a></li>
+<li class="toctree-l3"><a class="reference internal" href="4ac9e049.html">📙 LightX2V Turbo Fusion LoRA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="8c3d984e.html">📙 LoRA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="a7fd6033.html">📙 Ming-Image-0.2-Design</a></li>
+<li class="toctree-l3"><a class="reference internal" href="8773b368.html">📙 Nano Banana 3</a></li>
+<li class="toctree-l3"><a class="reference internal" href="5dcfb77b.html">📙 Real-ESRGAN</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03e7add5.html">📙 SenseNova U1.6</a></li>
+<li class="toctree-l3"><a class="reference internal" href="e3a9f5b9.html">📙 TaoMate-RefVSR</a></li>
+<li class="toctree-l3"><a class="reference internal" href="a2dd5851.html">📙 Z-Image</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="33ee0fa4.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b3c428.html">🟦 コマンド (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ad75a559.html">🟦 基礎 (2)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="81a7a571.html">🟦 推論エンジン (2)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 Anima-Gem-2.9B</a><ul>
+<li><a class="reference internal" href="#id1">🟩 Anima-Gem-2.9B</a><ul>
+<li><a class="reference internal" href="#id2">🟨 概要</a></li>
+<li><a class="reference internal" href="#id3">🟨 バージョン</a></li>
+<li><a class="reference internal" href="#id4">🟨 構成・作り方</a></li>
+<li><a class="reference internal" href="#id5">🟨 推奨設定</a></li>
+<li><a class="reference internal" href="#comfyui">🟨 使い方（ComfyUI）</a></li>
+<li><a class="reference internal" href="#id6">🟨 ライセンス</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#anima-2-9b">🟩 Anima-2.9B</a><ul>
+<li><a class="reference internal" href="#id7">🟨 概要</a></li>
+<li><a class="reference internal" href="#id8">🟨 技術的な特徴</a></li>
+<li><a class="reference internal" href="#id9">🟨 使い方・環境</a></li>
+<li><a class="reference internal" href="#id10">🟨 ライセンス</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="anima-gem-2-9b">
+<h1>📙 Anima-Gem-2.9B<a class="headerlink" href="#anima-gem-2-9b" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/21公開 2026/12/21更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.5</p></li>
+<li><p>回答日: 2026/12/21</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="id1">
+<h2>🟩 Anima-Gem-2.9B<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>リンク先を読みました。<strong>Anima-Gem-2.9B</strong> は zamay さんが作ったモデルで、前回まとめた Anima-2.9B を土台に、強化学習などの追加学習（ポストトレーニング）をかけた派生版です。</p>
+<section id="id2">
+<h3>🟨 概要<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>狙い</strong>：Pixiv風の純粋な2D日本アニメに特化した画像生成モデルです。</p></li>
+<li><p><strong>作者の主張</strong>：元の Anima-2.9B と比べて、2.5D寄りや暗い絵へのズレが減り、体の描写（解剖学的な正確さ）が改善し、普通のシーンや自然文プロンプトでも結果が良くなったとしています。</p></li>
+<li><p><strong>ベンチマーク</strong>：Civitai-24の総合値は、v2が0.4443、元の Anima-2.9B が0.3005です。ただしどちらも作者自身が gemini-decision-2 という評価モデルで採点した値で、第三者による検証ではありません。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>🟨 バージョン<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>版</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>v2</strong></p></td>
+<td><p>生成用にはこれが推奨</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>v1.1</strong></p></td>
+<td><p>すべて自前の部品で組まれているので、追加学習やマージの土台に向いている</p></td>
+</tr>
+<tr class="row-even"><td><p>v1</p></td>
+<td><p>最初の公開版で、再現用に残してある</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>🟨 構成・作り方<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>アーキテクチャ</strong>：40層の Anima-2.9B と同じで、CosmosTransformer3DModel、テキストエンコーダの Qwen3-0.6B、AnimaLLMAdapter、Wan VAE からなります</p></li>
+<li><p><strong>v2 の作り方</strong>：SilvermoonMix-Anima-Evolved（V2.3）から始め、llm_adapter を Anima 本家と Anima-2.9B Preview v1 を 0.75:0.25 で混ぜて凍結したものに差し替えています。そのうえで、強化学習の手法 DiffusionNFT を使った LoRA 学習を2回行い、2つの差分を重み空間で半々に合成しています</p></li>
+<li><p><strong>学習データ</strong>：データセット名は書かれていません。v2 では150件と350件のプロンプトセットを使い、gemini-decision-2 の採点を報酬にして強化学習したとあります</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>🟨 推奨設定<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>ステップ数は28〜50、CFGは3.5〜5.0</p></li>
+<li><p>サンプラーは euler + sgm_uniform が基本です。くっきりしたフラットな2Dの線にしたいなら er_sde + simple がおすすめとされています</p></li>
+<li><p>解像度は896×1152、1024×1024、832×1216などです</p></li>
+<li><p>プロンプトは Danbooru 風のタグと短い自然文のシーン説明を組み合わせる形です。キャラ名には作品タグを添え、&#64;作者名タグも使えます</p></li>
+</ul>
+</section>
+<section id="comfyui">
+<h3>🟨 使い方（ComfyUI）<a class="headerlink" href="#comfyui" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>ComfyUI 0.33.1 以降ならそのまま使えます。v2 のファイルを <code class="docutils literal notranslate"><span class="pre">models/diffusion_models/</span></code> に置き、テキストエンコーダに <code class="docutils literal notranslate"><span class="pre">qwen_3_06b_base.safetensors</span></code>、VAE に <code class="docutils literal notranslate"><span class="pre">qwen_image_vae.safetensors</span></code> を読み込みます。llm_adapter は同梱なので別ファイルは要りません</p></li>
+<li><p>元の Anima-2.9B では専用のカスタムノードが必要でしたが、こちらは要らない書き方になっています。</p></li>
+<li><p>ファイルはv2 で 5.84GB（BF16）です。RTX 3060（12GB）なら量子化しなくても載ります。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>🟨 ライセンス<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>CircleStone Labs Non-Commercial License v1.2 で、非商用の制限がかかるのはモデルの重みと一部のホスティングサービスです。生成した画像はライセンス条件の範囲で商用利用できると書かれています</p></li>
+<li><p>CircleStone Labs の公式製品ではなく、コミュニティによる独立したリリースです。</p></li>
+</ul>
+</section>
+</section>
+<section id="anima-2-9b">
+<h2>🟩 Anima-2.9B<a class="headerlink" href="#anima-2-9b" title="Link to this heading">¶</a></h2>
+<section id="id7">
+<h3>🟨 概要<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>種類</strong>：アニメ・イラスト向けの画像生成モデル（テキストから画像）です。circlestone-labs/Animaをファインチューンし、レイヤーを足して大きくしたもので、元のAnimaが狙っていたアニメ・イラスト・非写実系の路線をそのまま引き継いで学習を続けています</p></li>
+<li><p><strong>系譜</strong>：大元は nvidia/Cosmos-Predict2-2B-Text2Imageで、そこからAnima、Anima-2.9Bと派生しています。</p></li>
+<li><p><strong>作者・公開時期</strong>：コミュニティ（Gazingstars123）が2026年8月にリリースしました。</p></li>
+</ul>
+</section>
+<section id="id8">
+<h3>🟨 技術的な特徴<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>レイヤー拡張</strong>：元は28層・2Bの構成ですが、隣の層をディープコピーし、出力射影をゼロにして追加することで40層（約2.9B）に拡張しています。このため、拡張した直後はAnimaベースと同じ動作から学習が始まります。手法の参考元はLLaMA Pro: Progressive LLaMA with Block Expansionです。</p></li>
+<li><p><strong>学習</strong>：アニメ・イラストのサンプルを170万件追加で学習しており、ナレッジカットオフは2026年7月です。オプティマイザはMuonで、RTX 5080×8のクラスタを使いました。preview v1の時点では新しく足した層だけを学習しています。</p></li>
+<li><p><strong>位置づけ</strong>：まだプレビュー版です。今のAnima-2.9B-preview-v1は、より広い1000万件規模の汎用データでの事前学習を進めている途中の、最初のプレビューという扱いです。</p></li>
+</ul>
+</section>
+<section id="id9">
+<h3>🟨 使い方・環境<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>対応ツール</strong>：ComfyUIとForge-Neoが公式に対応しています。ComfyUIではComfyUI-Anima-2.9Bをcustom_nodesフォルダに入れる必要があります。入れるだけで動き、ワークフロー用のノードは要りませんが、ほかのカスタムノードとぶつかることがあります。</p></li>
+<li><p><strong>配置場所</strong>：.../ComfyUI/models/diffusion_models/に置きます。</p></li>
+<li><p><strong>サイズ</strong>：bf16のsafetensorsで5.44GBです。GGUFの量子化版もあり、Q8_0は約3.15GB（VRAM 6GB以上推奨）、Q4_0は約1.75GB（VRAM 4GB）です。RTX 3060（12GB）ならbf16のままで十分載ります。</p></li>
+<li><p><strong>生成のコツ</strong>：通常のAnimaより少し低めのCFGがよいようです。「cinematic composition」「dynamic angle」などのキーワードを入れると画質がかなり上がるとされています。</p></li>
+<li><p><strong>LoRA</strong>：LoRA学習にも対応しています（Anima-Standalone-Trainer）。</p></li>
+</ul>
+</section>
+<section id="id10">
+<h3>🟨 ライセンス<a class="headerlink" href="#id10" title="Link to this heading">¶</a></h3>
+<p>CircleStone Labsの非商用ライセンスなので、商用には使えません。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="7c59efa7.html"><span class="label">‹ 前へ</span><span class="title">📙 ACE-Music-V1-Flash</span></a>
+      <a class="next" href="998c9651.html"><span class="label">次へ ›</span><span class="title">📙 Anima</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
