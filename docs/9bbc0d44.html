@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 解説 C. 文章からアニメ画像を作る【T2I】 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/9bbc0d44.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📗 ComfyUI 制御 pythonスクリプト一覧" href="22973b2a.html" />
+    <link rel="prev" title="📗 解説 B. 画像から動画を作る【I2V】" href="75c0d530.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="6b650eba.html">🟪 イメージ生成AI</a>
+    <span class="sep">»</span><a href="08564da9.html">🟦 VisualStudio CodeでComfyUIを制御</a>
+    <span class="sep">»</span><span class="current">📗 解説 C. 文章からアニメ画像を作る【T2I】</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (15)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="b2955783.html">🟦 ローカルGPUで動画生成クイックスタート (4)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="08564da9.html">🟦 VisualStudio CodeでComfyUIを制御 (11)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="53c19f9f.html">📗 手順1. Windows 11とsshの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="91886301.html">📗 手順2. Claude CodeとComfyUIの設定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2636c527.html">📗 解説 0. スクリプト起動準備</a></li>
+<li class="toctree-l3"><a class="reference internal" href="1046c8fd.html">📗 解説 1. comfy_status.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b29d10d6.html">📗 解説 2. comfy_queue.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="b643eaad.html">📗 解説 3. comfy_common.py</a></li>
+<li class="toctree-l3"><a class="reference internal" href="dbe42e5a.html">📗 解説 4. comfy_info.py {workflow,models,nodes,node}</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ec4885ec.html">📗 解説 A. 文章から画像を作る【T2I】</a></li>
+<li class="toctree-l3"><a class="reference internal" href="75c0d530.html">📗 解説 B. 画像から動画を作る【I2V】</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 解説 C. 文章からアニメ画像を作る【T2I】</a></li>
+<li class="toctree-l3"><a class="reference internal" href="22973b2a.html">📗 ComfyUI 制御 pythonスクリプト一覧</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (18)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 解説 C. 文章からアニメ画像を作る【T2I】</a><ul>
+<li><a class="reference internal" href="#anima-gem-t2i-api-json">🟩 anima_gem_t2i_api.json</a><ul>
+<li><a class="reference internal" href="#id1">🟨 使い方</a></li>
+<li><a class="reference internal" href="#id2">🟨 よく変えるパラメータ</a></li>
+<li><a class="reference internal" href="#id3">🟨  たまに変えるパラメータ</a></li>
+<li><a class="reference internal" href="#id4">🟨 基本的に変えないパラメータ</a></li>
+<li><a class="reference internal" href="#id5">🟨 注意点</a></li>
+<li><a class="reference internal" href="#id6">🟨 使用例</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="c-t2i">
+<h1>📗 解説 C. 文章からアニメ画像を作る【T2I】<a class="headerlink" href="#c-t2i" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/21公開 2026/12/21更新</p>
+<section id="anima-gem-t2i-api-json">
+<h2>🟩 anima_gem_t2i_api.json<a class="headerlink" href="#anima-gem-t2i-api-json" title="Link to this heading">¶</a></h2>
+<p>anima_gem_t2i_api.jsonは、テキストからアニメ画像を作る API 形式のワークフローです。<br />
+<a class="reference external" href="https://huggingface.co/zamay/Anima-Gem-2.9B">Anima-Gem-2.9B</a> を使用しています。</p>
+<section id="id1">
+<h3>🟨 使い方<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="n">python</span> <span class="n">comfy_run</span><span class="p">.</span><span class="n">py</span> <span class="n">workflows</span><span class="p">\</span><span class="n">anima_gem_t2i_api</span><span class="p">.</span><span class="n">json</span> <span class="p">-</span><span class="n">-set</span> <span class="s2">"Prompt.text=1girl, solo, ..."</span> <span class="p">-</span><span class="n">-seed</span> <span class="n">random</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">--set</span> <span class="pre">ノード名.項目=値</span></code> は何度でも指定でき、JSON 自体は書き換わりません。指定しなかった項目は JSON の値が使われます。画像は <code class="docutils literal notranslate"><span class="pre">OUTPUT\script\anima_gem_XXXXX_.png</span></code> に連番で保存されます。</p>
+</section>
+<section id="id2">
+<h3>🟨 よく変えるパラメータ<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>指定</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Prompt.text</span></code></p></td>
+<td><p>ひまわり畑の少女</p></td>
+<td><p>描きたい内容。<code class="docutils literal notranslate"><span class="pre">--set</span></code> は追記ではなく全文の置き換え</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span></code></p></td>
+<td><p>42</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">random</span></code> で毎回別の絵、数値で固定</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--count</span></code></p></td>
+<td><p>1</p></td>
+<td><p>実行回数。<code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">random</span></code> と併用する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Size.width</span></code> / <code class="docutils literal notranslate"><span class="pre">Size.height</span></code></p></td>
+<td><p>896 / 1152</p></td>
+<td><p>下の推奨サイズから選ぶ</p></td>
+</tr>
+</tbody>
+</table>
+<p>推奨サイズ:</p>
+<ul class="simple">
+<li><p><strong>縦長:</strong> 896×1152、832×1216</p></li>
+<li><p><strong>正方形:</strong> 1024×1024</p></li>
+<li><p><strong>横長:</strong> 1152×896、1216×832、1280×768、1280×704</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>🟨  たまに変えるパラメータ<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>指定</p></th>
+<th class="head"><p>既定値</p></th>
+<th class="head"><p>説明</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Negative.text</span></code></p></td>
+<td><p>低品質・3D・手の崩れなど</p></td>
+<td><p>避けたい要素。これも全文の置き換えなので、足すときは元の文も含める</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Sampler.steps</span></code></p></td>
+<td><p>30</p></td>
+<td><p>推奨 28〜50。時間はほぼ比例して延びる</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Sampler.cfg</span></code></p></td>
+<td><p>4.5</p></td>
+<td><p>推奨 3.5〜5.0。高いほどプロンプトに強く従い、上げすぎると絵が硬くなりやすい</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Sampler.sampler_name</span></code> / <code class="docutils literal notranslate"><span class="pre">Sampler.scheduler</span></code></p></td>
+<td><p>euler / sgm_uniform</p></td>
+<td><p>くっきりした平面的な線にしたいなら <code class="docutils literal notranslate"><span class="pre">er_sde</span></code> / <code class="docutils literal notranslate"><span class="pre">simple</span></code>、CFG 4.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Save.filename_prefix</span></code></p></td>
+<td><p>script/anima_gem</p></td>
+<td><p>保存先フォルダとファイル名の先頭</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>🟨 基本的に変えないパラメータ<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>値</p></th>
+<th class="head"><p>理由</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Model.unet_name</span></code></p></td>
+<td><p>Anima-Gem-2.9B-v3</p></td>
+<td><p>v2 などを試すときだけ変更（別途ダウンロードが必要）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">TextEncoder.clip_name</span></code></p></td>
+<td><p>qwen_3_06b_base</p></td>
+<td><p>このモデル専用の組み合わせ</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">TextEncoder.type</span></code></p></td>
+<td><p>stable_diffusion</p></td>
+<td><p>ComfyUI 公式の Anima 用設定と同じ</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">VAE.vae_name</span></code></p></td>
+<td><p>qwen_image_vae</p></td>
+<td><p>別の VAE では正しく復元できない</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Sampler.denoise</span></code></p></td>
+<td><p>1.0</p></td>
+<td><p>下げるのは画像から画像を作るとき。このワークフローでは下げない</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Size.batch_size</span></code></p></td>
+<td><p>1</p></td>
+<td><p>増やすと VRAM を使う。枚数は <code class="docutils literal notranslate"><span class="pre">--count</span></code> で増やすほうが安全</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id5">
+<h3>🟨 注意点<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>同じ条件での再実行:</strong> seed も含めて全部同じだと、ComfyUI がキャッシュを使い、新しい画像が出ないことがあります。別の絵が欲しいときは <code class="docutils literal notranslate"><span class="pre">--seed</span> <span class="pre">random</span></code> を付けます。</p></li>
+<li><p><strong>調整のコツ:</strong> seed を固定し、一度に1項目だけ変えると違いが分かります。気に入った絵の seed は、実行時の表示（<code class="docutils literal notranslate"><span class="pre">seed</span> <span class="pre">7.seed</span> <span class="pre">=</span> <span class="pre">...</span></code>）で確認できます。</p></li>
+<li><p><strong>プロンプト:</strong> 英語のタグに短い英文を足す形が推奨です。日本語での精度は試していません。</p></li>
+<li><p><strong>引用符:</strong> 空白やカンマを含む値は、<code class="docutils literal notranslate"><span class="pre">&quot;Prompt.text=...&quot;</span></code> のように全体を囲みます。</p></li>
+<li><p><strong>ComfyUI の画面で使う場合:</strong> これは API 形式なので、画面で保存し直すと UI 形式になり、<code class="docutils literal notranslate"><span class="pre">comfy_run.py</span></code> では使えません。スクリプト用には「Export (API)」で書き出します。</p></li>
+<li><p><strong>ライセンス:</strong> 非商用ライセンスです。</p></li>
+</ul>
+</section>
+<section id="id6">
+<h3>🟨 使用例<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<div class="highlight-powershell notranslate"><div class="highlight"><pre><span></span><span class="c"># 横長で4枚、毎回違う絵</span>
+<span class="n">python</span> <span class="n">comfy_run</span><span class="p">.</span><span class="n">py</span> <span class="n">workflows</span><span class="p">\</span><span class="n">anima_gem_t2i_api</span><span class="p">.</span><span class="n">json</span> <span class="p">-</span><span class="n">-set</span> <span class="s2">"Prompt.text=1girl, solo, black hair, school uniform, cherry blossoms. A girl walks under cherry trees in soft spring light."</span> <span class="p">-</span><span class="n">-set</span> <span class="n">Size</span><span class="p">.</span><span class="n">width</span><span class="p">=</span><span class="n">1152</span> <span class="p">-</span><span class="n">-set</span> <span class="n">Size</span><span class="p">.</span><span class="n">height</span><span class="p">=</span><span class="n">896</span> <span class="p">-</span><span class="n">-seed</span> <span class="n">random</span> <span class="p">-</span><span class="n">-count</span> <span class="n">4</span>
+
+<span class="c"># くっきりした平面的な線</span>
+<span class="n">python</span> <span class="n">comfy_run</span><span class="p">.</span><span class="n">py</span> <span class="n">workflows</span><span class="p">\</span><span class="n">anima_gem_t2i_api</span><span class="p">.</span><span class="n">json</span> <span class="p">-</span><span class="n">-set</span> <span class="n">Sampler</span><span class="p">.</span><span class="n">sampler_name</span><span class="p">=</span><span class="n">er_sde</span> <span class="p">-</span><span class="n">-set</span> <span class="n">Sampler</span><span class="p">.</span><span class="n">scheduler</span><span class="p">=</span><span class="n">simple</span> <span class="p">-</span><span class="n">-set</span> <span class="n">Sampler</span><span class="p">.</span><span class="n">cfg</span><span class="p">=</span><span class="n">4</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-seed</span> <span class="n">42</span>
+
+<span class="c"># 送信せずに設定だけ確認</span>
+<span class="n">python</span> <span class="n">comfy_run</span><span class="p">.</span><span class="n">py</span> <span class="n">workflows</span><span class="p">\</span><span class="n">anima_gem_t2i_api</span><span class="p">.</span><span class="n">json</span> <span class="p">-</span><span class="n">-set</span> <span class="n">Sampler</span><span class="p">.</span><span class="n">steps</span><span class="p">=</span><span class="n">40</span> <span class="p">-</span><span class="n">-dry-run</span>
+</pre></div>
+</div>
+<p>いつも使う値が決まったら、JSON の既定値を直接書き換えれば毎回の指定が不要になります。</p>
+<p><img alt="" class="zoomable" src="_images/ca151bc8210f.png" style="width: 587px;" /></p>
+<p>使われるデフォルトパラメータを見てみる。注：Prompt.textは差し替えられる前の値が表示されている。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> <span class="n">python</span> <span class="n">comfy_info</span><span class="o">.</span><span class="n">py</span> <span class="n">workflow</span> <span class="n">workflows</span>\<span class="n">anima_gem_t2i_api</span><span class="o">.</span><span class="n">json</span>                                                                                     
+<span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="n">Model</span>  <span class="p">(</span><span class="n">UNETLoader</span><span class="p">)</span>
+    <span class="mf">1.</span><span class="n">unet_name</span> <span class="o">=</span> <span class="s1">'Anima-Gem-2.9B-v3.safetensors'</span>
+    <span class="mf">1.</span><span class="n">weight_dtype</span> <span class="o">=</span> <span class="s1">'default'</span>
+<span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="n">TextEncoder</span>  <span class="p">(</span><span class="n">CLIPLoader</span><span class="p">)</span>
+    <span class="mf">2.</span><span class="n">clip_name</span> <span class="o">=</span> <span class="s1">'qwen_3_06b_base.safetensors'</span>
+    <span class="mf">2.</span><span class="n">type</span> <span class="o">=</span> <span class="s1">'stable_diffusion'</span>
+    <span class="mf">2.</span><span class="n">device</span> <span class="o">=</span> <span class="s1">'default'</span>
+<span class="p">[</span><span class="mi">3</span><span class="p">]</span> <span class="n">VAE</span>  <span class="p">(</span><span class="n">VAELoader</span><span class="p">)</span>
+    <span class="mf">3.</span><span class="n">vae_name</span> <span class="o">=</span> <span class="s1">'qwen_image_vae.safetensors'</span>
+<span class="p">[</span><span class="mi">4</span><span class="p">]</span> <span class="n">Prompt</span>  <span class="p">(</span><span class="n">CLIPTextEncode</span><span class="p">)</span>
+    <span class="mf">4.</span><span class="n">text</span> <span class="o">=</span> <span class="s1">'masterpiece, best quality, 1girl, solo, long silver hair, blue eye...</span>
+<span class="p">[</span><span class="mi">5</span><span class="p">]</span> <span class="n">Negative</span>  <span class="p">(</span><span class="n">CLIPTextEncode</span><span class="p">)</span>
+    <span class="mf">5.</span><span class="n">text</span> <span class="o">=</span> <span class="s1">'worst quality, low quality, blurry, jpeg artifacts, watermark, sig...</span>
+<span class="p">[</span><span class="mi">6</span><span class="p">]</span> <span class="n">Size</span>  <span class="p">(</span><span class="n">EmptyLatentImage</span><span class="p">)</span>
+    <span class="mf">6.</span><span class="n">width</span> <span class="o">=</span> <span class="mi">896</span>
+    <span class="mf">6.</span><span class="n">height</span> <span class="o">=</span> <span class="mi">1152</span>
+    <span class="mf">6.</span><span class="n">batch_size</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="p">[</span><span class="mi">7</span><span class="p">]</span> <span class="n">Sampler</span>  <span class="p">(</span><span class="n">KSampler</span><span class="p">)</span>
+    <span class="mf">7.</span><span class="n">seed</span> <span class="o">=</span> <span class="mi">42</span>
+    <span class="mf">7.</span><span class="n">steps</span> <span class="o">=</span> <span class="mi">30</span>
+    <span class="mf">7.</span><span class="n">cfg</span> <span class="o">=</span> <span class="mf">4.5</span>
+    <span class="mf">7.</span><span class="n">sampler_name</span> <span class="o">=</span> <span class="s1">'euler'</span>
+    <span class="mf">7.</span><span class="n">scheduler</span> <span class="o">=</span> <span class="s1">'sgm_uniform'</span>
+    <span class="mf">7.</span><span class="n">denoise</span> <span class="o">=</span> <span class="mf">1.0</span>
+<span class="p">[</span><span class="mi">8</span><span class="p">]</span> <span class="n">Decode</span>  <span class="p">(</span><span class="n">VAEDecode</span><span class="p">)</span>
+<span class="p">[</span><span class="mi">9</span><span class="p">]</span> <span class="n">Save</span>  <span class="p">(</span><span class="n">SaveImage</span><span class="p">)</span>
+    <span class="mf">9.</span><span class="n">filename_prefix</span> <span class="o">=</span> <span class="s1">'script/anima_gem'</span>
+<span class="n">PS</span> <span class="n">C</span><span class="p">:</span>\<span class="n">Users</span>\<span class="n">morif</span>\<span class="n">Open</span>\<span class="n">Comfy</span><span class="nd">@pc13</span>\<span class="n">script</span><span class="o">&gt;</span> 
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="75c0d530.html"><span class="label">‹ 前へ</span><span class="title">📗 解説 B. 画像から動画を作る【I2V】</span></a>
+      <a class="next" href="22973b2a.html"><span class="label">次へ ›</span><span class="title">📗 ComfyUI 制御 pythonスクリプト一覧</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
