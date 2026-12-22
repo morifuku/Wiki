@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 Ununtu版ComfyUI &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/974891a8.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="🟪 FPGA回路生成AI" href="b953ef3b.html" />
+    <link rel="prev" title="📗 実践 C. 文章からアニメ画像を作る【T2I】" href="9bbc0d44.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="6b650eba.html">🟪 イメージ生成AI</a>
+    <span class="sep">»</span><span class="current">📙 Ununtu版ComfyUI</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (17)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="b2955783.html">🟦 ローカルGPUで動画生成クイックスタート (4)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08564da9.html">🟦 Pythonでワークフローを制御 (9)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ec4885ec.html">📗 実践 A. 文章から画像を作る【T2I】</a></li>
+<li class="toctree-l2"><a class="reference internal" href="75c0d530.html">📗 実践 B. 画像から動画を作る【I2V】</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9bbc0d44.html">📗 実践 C. 文章からアニメ画像を作る【T2I】</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 Ununtu版ComfyUI</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (18)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 Ununtu版ComfyUI</a><ul>
+<li><a class="reference internal" href="#q-compyuiubuntu">🟩 Q: CompyUIのUbuntu版ありますか？</a></li>
+<li><a class="reference internal" href="#q">🟩 Q: 推論エンジンは何使っているの？独自？</a></li>
+<li><a class="reference internal" href="#q-windowsubuntuubuntu">🟩 Q: Windows版とUbuntu版の違い。Ubuntu版のアップデートが遅いと困る</a><ul>
+<li><a class="reference internal" href="#id1">🟨 更新のしかた</a></li>
+<li><a class="reference internal" href="#id2">🟨 それ以外の違い</a></li>
+<li><a class="reference internal" href="#id3">🟨 結論</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="ununtucomfyui">
+<h1>📙 Ununtu版ComfyUI<a class="headerlink" href="#ununtucomfyui" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/22公開 2026/12/22更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/22</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-compyuiubuntu">
+<h2>🟩 Q: CompyUIのUbuntu版ありますか？<a class="headerlink" href="#q-compyuiubuntu" title="Link to this heading">¶</a></h2>
+<p>あります。Ubuntuで使う方法は2つです。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>方法</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>向いている用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Comfy Desktop</strong></p></td>
+<td><p>公式に<code class="docutils literal notranslate"><span class="pre">.deb</span></code>とAppImageを配布（x64、Ubuntu 22.04以降を推奨）</p></td>
+<td><p>Ubuntuの画面上で直接使う</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>手動インストール</strong></p></td>
+<td><p>GitHubからcloneし、Pythonで起動</p></td>
+<td><p>GUIなしのサーバーで動かす</p></td>
+</tr>
+</tbody>
+</table>
+<p>UbuntuをGUIなしのGPUサーバーにして、Macのブラウザから使う構成なら、<strong>手動インストール</strong>が合います。Desktop版は画面のある環境で使うアプリです。</p>
+<p>NVIDIA GPUの場合の手順です。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="c1"># ドライバの確認</span>
+nvidia-smi
+
+sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>-y<span class="w"> </span>git<span class="w"> </span>python3-venv
+git<span class="w"> </span>clone<span class="w"> </span>https://github.com/Comfy-Org/ComfyUI.git
+<span class="nb">cd</span><span class="w"> </span>ComfyUI
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>venv
+<span class="nb">source</span><span class="w"> </span>venv/bin/activate
+
+<span class="c1"># CUDA版のPyTorch（cu130の部分は時期により変わります）</span>
+pip<span class="w"> </span>install<span class="w"> </span>torch<span class="w"> </span>torchvision<span class="w"> </span>torchaudio<span class="w"> </span>--extra-index-url<span class="w"> </span>https://download.pytorch.org/whl/cu130
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+
+<span class="c1"># LANに公開して起動</span>
+python<span class="w"> </span>main.py<span class="w"> </span>--listen<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8188</span>
+</pre></div>
+</div>
+<p>Macのブラウザで <code class="docutils literal notranslate"><span class="pre">http://&lt;UbuntuのIP&gt;:8188</span></code> を開けば使えます。</p>
+<ul class="simple">
+<li><p><strong>PyTorchのURL:</strong> <code class="docutils literal notranslate"><span class="pre">cu130</span></code>は未確認なので、実行前に<a class="reference external" href="https://github.com/Comfy-Org/ComfyUI?tab=readme-ov-file#manual-install-windows-linux">GitHubのREADME</a>で現在の指定を確認してください。</p></li>
+<li><p><strong>セキュリティ:</strong> ComfyUI本体には標準でログイン認証がありません。<code class="docutils literal notranslate"><span class="pre">--listen</span></code>での公開はLAN内にとどめ、ルーターでのポート開放は避けてください。</p></li>
+<li><p><strong>Docker:</strong> 公式のイメージは提供されていません。</p></li>
+<li><p><strong>モデル:</strong> 別途ダウンロードして<code class="docutils literal notranslate"><span class="pre">models/</span></code>以下に置きます。容量が大きいので、ディスクには余裕が必要です。</p></li>
+</ul>
+<p>常時稼働させるならsystemdに登録しておくと便利です。必要ならユニットファイルも書きます。</p>
+</section>
+<section id="q">
+<h2>🟩 Q: 推論エンジンは何使っているの？独自？<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p><strong>計算の土台はPyTorchで、その上の推論処理はほぼ独自実装</strong>です。vLLMやllama.cpp、ONNX Runtimeのような既製の推論エンジンは、標準では使っていません。以下は今回調べ直したものではなく、私の知識による説明です。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>層</p></th>
+<th class="head"><p>使っているもの</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ワークフロー実行（ノードグラフ）</p></td>
+<td><p><strong>独自</strong>。変更のあったノードだけ再実行し、他はキャッシュを使う</p></td>
+</tr>
+<tr class="row-odd"><td><p>モデル管理・VRAM管理</p></td>
+<td><p><strong>独自</strong>。VRAMが足りなければ、重みの一部をメインメモリに置いて動かす</p></td>
+</tr>
+<tr class="row-even"><td><p>モデル定義（UNet、DiT、VAE、テキストエンコーダ）</p></td>
+<td><p><strong>主に独自</strong>。元の公開実装を取り込んで改変したものが多い</p></td>
+</tr>
+<tr class="row-odd"><td><p>サンプラー</p></td>
+<td><p>k-diffusion由来のコードを取り込んで拡張</p></td>
+</tr>
+<tr class="row-even"><td><p>テンソル演算・Attention</p></td>
+<td><p><strong>PyTorch</strong>（標準のSDPA。xFormersも選択可）</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU実行</p></td>
+<td><p>CUDA / cuDNN（NVIDIA）、ROCm（AMD）、MPS（Mac）</p></td>
+</tr>
+</tbody>
+</table>
+<p>画像生成でよく使われるHugging Faceの<strong>Diffusersは、本体の推論には使っていません</strong>。Transformersは依存関係に入っていますが、主な用途はトークナイザーです。</p>
+<p>C/C++の感覚で言えば、PyTorchが演算ライブラリ、ComfyUIがその上のスケジューラ兼メモリマネージャです。GPUカーネルまで自作しているわけではありません。</p>
+<p>カスタムノードを入れると、別の方式も使えます。</p>
+<ul class="simple">
+<li><p><strong>ComfyUI-GGUF:</strong> GGUF形式の量子化モデルを読み込み、VRAMを節約します。使うのはファイル形式で、llama.cppで推論するわけではありません。</p></li>
+<li><p><strong>TensorRTノード:</strong> NVIDIAのTensorRTで高速化します。事前のモデル変換が必要で、対応モデルも限られます。</p></li>
+<li><p><strong>Nunchaku:</strong> 4bit量子化モデル用の高速エンジンです。</p></li>
+</ul>
+<p>まずは標準のPyTorchで動かし、VRAMが足りなければGGUF、速度が足りなければNunchakuを試す順番がよいと思います。</p>
+</section>
+<section id="q-windowsubuntuubuntu">
+<h2>🟩 Q: Windows版とUbuntu版の違い。Ubuntu版のアップデートが遅いと困る<a class="headerlink" href="#q-windowsubuntuubuntu" title="Link to this heading">¶</a></h2>
+<p><strong>アップデートの遅れは心配いりません。</strong> 手動インストールならWindowsもUbuntuも同じGitHubリポジトリを使うので、<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>した時点で同じ最新版になります。</p>
+<section id="id1">
+<h3>🟨 更新のしかた<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Windows</p></th>
+<th class="head"><p>Ubuntu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>手動インストール</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>（<strong>同じコード、差なし</strong>）</p></td>
+</tr>
+<tr class="row-odd"><td><p>Comfy Desktop</p></td>
+<td><p>あり（アプリに自動更新機能）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">.deb</span></code>なら<code class="docutils literal notranslate"><span class="pre">apt</span> <span class="pre">upgrade</span></code>で更新でき、AppImageは自動更新</p></td>
+</tr>
+<tr class="row-even"><td><p>Portable版</p></td>
+<td><p>あり</p></td>
+<td><p>なし</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>本体の更新頻度:</strong> 週1回のリリースが目安で、時期は前後します。</p></li>
+<li><p><strong>Desktop版の注意点:</strong> 中身は最新の安定版コアなので、<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">pull</span></code>より少し遅れることがあります。Linux用パッケージがWindowsと同時に出るかは、公式ページでは確認できませんでした。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>🟨 それ以外の違い<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Windows</p></th>
+<th class="head"><p>Ubuntu</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>機能・画質</p></td>
+<td><p>同じ</p></td>
+<td><p>同じ</p></td>
+</tr>
+<tr class="row-odd"><td><p>速度（NVIDIA）</p></td>
+<td><p>大差なし</p></td>
+<td><p>同等か、やや有利なことが多い</p></td>
+</tr>
+<tr class="row-even"><td><p>VRAM</p></td>
+<td><p>画面表示で一部を消費</p></td>
+<td><p><strong>GUIなしならほぼ全部使える</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>カスタムノード</p></td>
+<td><p>ビルドが必要なものでつまずきやすい</p></td>
+<td><p>比較的通りやすい</p></td>
+</tr>
+<tr class="row-even"><td><p>常時稼働</p></td>
+<td><p>OSの自動再起動に注意</p></td>
+<td><p>systemdで管理しやすい</p></td>
+</tr>
+<tr class="row-odd"><td><p>導入の手軽さ</p></td>
+<td><p>楽</p></td>
+<td><p>ドライバとPythonの準備が必要</p></td>
+</tr>
+</tbody>
+</table>
+<p>この表は一般的な傾向で、実測値ではありません。</p>
+</section>
+<section id="id3">
+<h3>🟨 結論<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>Macから使うGUIなしのGPUサーバーなら、<strong>Ubuntu＋手動インストール</strong>をお勧めします。更新は次のとおりです。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>ComfyUI
+<span class="nb">source</span><span class="w"> </span>venv/bin/activate
+git<span class="w"> </span>pull
+pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+</pre></div>
+</div>
+<p>==実際に困りやすいのは、更新の遅れよりも<strong>更新でカスタムノードが動かなくなること</strong>です。更新前に<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">rev-parse</span> <span class="pre">HEAD</span></code>でコミットを控えておけば、<code class="docutils literal notranslate"><span class="pre">git</span> <span class="pre">checkout</span> <span class="pre">&lt;コミット&gt;</span></code>と<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-r</span> <span class="pre">requirements.txt</span></code>で本体を戻せます。==</p>
+<p>前回未確認とした<code class="docutils literal notranslate"><span class="pre">cu130</span></code>は、READMEでもNVIDIAの安定版向けに指定されています（10月末時点の内容）。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="9bbc0d44.html"><span class="label">‹ 前へ</span><span class="title">📗 実践 C. 文章からアニメ画像を作る【T2I】</span></a>
+      <a class="next" href="b953ef3b.html"><span class="label">次へ ›</span><span class="title">🟪 FPGA回路生成AI</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
