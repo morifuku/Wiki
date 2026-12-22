@@ -49,6 +49,14 @@ video.embed-video {
   background: #000;
 }
 
+/* ![[音声.mp3]] (prep.py が <audio class="embed-audio"> に変換) */
+audio.embed-audio {
+  display: block;
+  width: 100%;
+  max-width: 640px;
+  margin: 0.5em 0;
+}
+
 /* 幅の広い PNG のクリック拡大 (zoom.js) */
 main.body img.zoomable {
   cursor: zoom-in;
