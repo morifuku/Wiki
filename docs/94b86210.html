@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 ComfyUI（推論エンジンとしての） &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/94b86210.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 Tera" href="23bbda17.html" />
+    <link rel="prev" title="📙 主な推論エンジン" href="f3d7ff41.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b520e0fb.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="81a7a571.html">🟦 推論エンジン</a>
+    <span class="sep">»</span><span class="current">📙 ComfyUI（推論エンジンとしての）</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (19)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c9a16c3f.html">🟦 イメージ生成 (12)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="33ee0fa4.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b3c428.html">🟦 コマンド (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ad75a559.html">🟦 基礎 (2)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="81a7a571.html">🟦 推論エンジン (3)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="f3d7ff41.html">📙 主な推論エンジン</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 ComfyUI（推論エンジンとしての）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="23bbda17.html">📙 Tera</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 ComfyUI（推論エンジンとしての）</a><ul>
+<li><a class="reference internal" href="#id1">🟩 ComfyUI</a><ul>
+<li><a class="reference internal" href="#id2">🟨 全体構造</a></li>
+<li><a class="reference internal" href="#id3">🟨 エンジンの要点</a></li>
+<li><a class="reference internal" href="#id4">🟨 1枚の画像ができるまで</a></li>
+<li><a class="reference internal" href="#api">🟨 APIとして使う</a></li>
+<li><a class="reference internal" href="#id5">🟨 他の推論エンジンとの違い</a></li>
+<li><a class="reference internal" href="#id6">🟨 弱点</a></li>
+<li><a class="reference internal" href="#macgpu">🟨 Macから使うGPUサーバーにする場合</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="comfyui">
+<h1>📙 ComfyUI（推論エンジンとしての）<a class="headerlink" href="#comfyui" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/22公開 2026/12/22更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/22</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="id1">
+<h2>🟩 ComfyUI<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+<p>ComfyUIの見た目はノードエディタですが、中身は「ワークフロー(DAG)を受け取って実行するPython製の推論サーバー」です。最新の仕様を確認してから、詳しく解説します。</p>
+<p>ComfyUIは、 <mark><strong>拡散モデル系の推論処理をDAG(有向非巡回グラフ)で記述し、必要な部分だけを実行するPyTorchベースの推論サーバー</strong></mark> です。ブラウザのノード画面はそのクライアントの1つにすぎず、GUIなしでも動きます。</p>
+<section id="id2">
+<h3>🟨 全体構造<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>[ブラウザ / 自作クライアント]
+   │ POST /prompt (ワークフローJSON)    ▲ WebSocket /ws (進捗)
+   ▼                                    │
+PromptServer(server.py)  … HTTP/WS受付、検証
+   ▼
+PromptQueue → PromptExecutor(execution.py) … DAGの実行、キャッシュ
+   ▼
+ノード群(Load / Encode / Sample / Decode …)
+   ▼
+comfy.model_management … VRAM/RAM配置、オフロード
+   ▼
+PyTorch → CUDA / ROCm / XPU / MPS
+</pre></div>
+</div>
+</section>
+<section id="id3">
+<h3>🟨 エンジンの要点<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p><strong>1. グラフ実行</strong></p>
+<ul class="simple">
+<li><p>出力ノードから依存関係を逆にたどり、必要なノードだけを実行します。</p></li>
+<li><p>ノード間を流れるのは、MODEL、CLIP、VAE、LATENT、IMAGEなどの型付きオブジェクトです。</p></li>
+</ul>
+<p><strong>2. 差分実行</strong></p>
+<ul class="simple">
+<li><p>2回目以降に走るのは、入力が変わったノードとその下流だけです。</p></li>
+<li><p>たとえばseedだけを変えると、モデルのロードとテキストエンコードは省かれ、サンプリングから再開します。<code class="docutils literal notranslate"><span class="pre">make</span></code>の差分ビルドに近い動きです。</p></li>
+</ul>
+<p><strong>3. メモリ管理</strong></p>
+<ul class="simple">
+<li><p>VRAMに収まらない重みはRAMに置き、必要なときにGPUへ転送します。</p></li>
+<li><p>2026年3月に「Dynamic VRAM」が既定で有効になりました。対象はNVIDIA GPUを積んだWindowsとLinuxです。</p></li>
+<li><p>その実体はPyTorch向けの独自VRAMアロケータで、メモリが逼迫すると重みを退避させます。</p></li>
+<li><p>VRAM使用量が以前より増えて見えることがありますが、開発元は正常な動作だと説明しています。</p></li>
+</ul>
+<p><strong>4. サンプリング</strong></p>
+<ul class="simple">
+<li><p>計算の中心はKSamplerで、ノイズ除去モデルをステップ数だけ反復して呼びます。</p></li>
+<li><p>LoRAやControlNetは、元のモデルを書き換えず、パッチとして重ねます。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>🟨 1枚の画像ができるまで<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>段階</p></th>
+<th class="head"><p>処理</p></th>
+<th class="head"><p>負荷</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Load Checkpoint</p></td>
+<td><p>重みの読み込み</p></td>
+<td><p>ディスク、RAM</p></td>
+</tr>
+<tr class="row-odd"><td><p>CLIP Text Encode</p></td>
+<td><p>文章を条件ベクトルに変換</p></td>
+<td><p>小</p></td>
+</tr>
+<tr class="row-even"><td><p>KSampler</p></td>
+<td><p>潜在空間でノイズ除去を反復</p></td>
+<td><p><strong>GPU計算の大半</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>VAE Decode</p></td>
+<td><p>潜在表現を画像に変換</p></td>
+<td><p>一時的にVRAMを多く使う</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="api">
+<h3>🟨 APIとして使う<a class="headerlink" href="#api" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>エンドポイント</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">POST</span> <span class="pre">/prompt</span></code></p></td>
+<td><p>検証後にキューへ登録し、<code class="docutils literal notranslate"><span class="pre">prompt_id</span></code>を受け取る</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/ws</span></code></p></td>
+<td><p>進捗やノードの状態をリアルタイムに受信する</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/history/{prompt_id}</span></code></p></td>
+<td><p>実行結果を取得する</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">GET</span> <span class="pre">/view</span></code></p></td>
+<td><p>生成画像を取得する</p></td>
+</tr>
+</tbody>
+</table>
+<p>送るJSONは、画面の「File → Export (API)」で書き出せます。C++(libcurl)なら次のように投入できます。</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// g++ -std=c++17 submit.cpp -lcurl -o submit</span>
+<span class="c1">// ./submit http://gpu-server:8188/prompt workflow_api.json</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;curl/curl.h&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;fstream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;sstream&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">argc</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="w"> </span><span class="n">argv</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">argc</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">3</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">ifstream</span><span class="w"> </span><span class="n">f</span><span class="p">(</span><span class="n">argv</span><span class="p">[</span><span class="mi">2</span><span class="p">]);</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">stringstream</span><span class="w"> </span><span class="n">ss</span><span class="p">;</span>
+<span class="w">    </span><span class="n">ss</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="n">rdbuf</span><span class="p">();</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">string</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"{</span><span class="se">\"</span><span class="s">prompt</span><span class="se">\"</span><span class="s">:"</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ss</span><span class="p">.</span><span class="n">str</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">"}"</span><span class="p">;</span>
+
+<span class="w">    </span><span class="n">curl_global_init</span><span class="p">(</span><span class="n">CURL_GLOBAL_DEFAULT</span><span class="p">);</span>
+<span class="w">    </span><span class="n">CURL</span><span class="o">*</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curl_easy_init</span><span class="p">();</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">c</span><span class="p">)</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="w">    </span><span class="n">curl_slist</span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curl_slist_append</span><span class="p">(</span><span class="nb">nullptr</span><span class="p">,</span><span class="w"> </span><span class="s">"Content-Type: application/json"</span><span class="p">);</span>
+<span class="w">    </span><span class="n">curl_easy_setopt</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">CURLOPT_URL</span><span class="p">,</span><span class="w"> </span><span class="n">argv</span><span class="p">[</span><span class="mi">1</span><span class="p">]);</span>
+<span class="w">    </span><span class="n">curl_easy_setopt</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">CURLOPT_HTTPHEADER</span><span class="p">,</span><span class="w"> </span><span class="n">h</span><span class="p">);</span>
+<span class="w">    </span><span class="n">curl_easy_setopt</span><span class="p">(</span><span class="n">c</span><span class="p">,</span><span class="w"> </span><span class="n">CURLOPT_POSTFIELDS</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">.</span><span class="n">c_str</span><span class="p">());</span>
+<span class="w">    </span><span class="n">CURLcode</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">curl_easy_perform</span><span class="p">(</span><span class="n">c</span><span class="p">);</span><span class="w">   </span><span class="c1">// 応答(prompt_id)はstdoutへ</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">rc</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">CURLE_OK</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cerr</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">curl_easy_strerror</span><span class="p">(</span><span class="n">rc</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"</span><span class="se">\n</span><span class="s">"</span><span class="p">;</span>
+<span class="w">    </span><span class="n">curl_slist_free_all</span><span class="p">(</span><span class="n">h</span><span class="p">);</span>
+<span class="w">    </span><span class="n">curl_easy_cleanup</span><span class="p">(</span><span class="n">c</span><span class="p">);</span>
+<span class="w">    </span><span class="n">curl_global_cleanup</span><span class="p">();</span>
+<span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="n">rc</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">CURLE_OK</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>🟨 他の推論エンジンとの違い<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>ComfyUI</p></th>
+<th class="head"><p>vLLM</p></th>
+<th class="head"><p>llama.cpp</p></th>
+<th class="head"><p>Diffusers</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>主な対象</p></td>
+<td><p>画像、動画、音声、3D</p></td>
+<td><p>LLM</p></td>
+<td><p>LLM</p></td>
+<td><p>拡散モデル</p></td>
+</tr>
+<tr class="row-odd"><td><p>形態</p></td>
+<td><p>サーバー+グラフ</p></td>
+<td><p>サーバー</p></td>
+<td><p>ライブラリ+サーバー</p></td>
+<td><p>Pythonライブラリ</p></td>
+</tr>
+<tr class="row-even"><td><p>得意なこと</p></td>
+<td><p>複雑な処理の合成、省VRAM</p></td>
+<td><p>多数の同時リクエスト</p></td>
+<td><p>軽量、CPU併用</p></td>
+<td><p>コードへの組み込み</p></td>
+</tr>
+</tbody>
+</table>
+<p>ComfyUIはテキスト生成にも対応していますが、LLMの配信が主目的ならvLLMやllama.cppが向いています。</p>
+</section>
+<section id="id6">
+<h3>🟨 弱点<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>同時処理</strong>: キューは基本的に1件ずつ処理します。vLLMのような連続バッチングはないので、 <mark>複数GPUで並列化するなら、GPUごとにプロセスを立てるのが定番</mark> です。</p></li>
+<li><p><strong>セキュリティ</strong>: 標準では認証がありません。カスタムノードは任意のPythonコードを実行できるため、導入元を選び、外部には直接公開しないでください。</p></li>
+<li><p><strong>再現性</strong>: 本体の更新が速く、カスタムノードとの互換が崩れることがあります。運用ではバージョンを固定します。</p></li>
+</ul>
+</section>
+<section id="macgpu">
+<h3>🟨 Macから使うGPUサーバーにする場合<a class="headerlink" href="#macgpu" title="Link to this heading">¶</a></h3>
+<p>この構造なので、 <mark>MacのブラウザとGUIなしUbuntuという分担がそのまま成り立ちます</mark> 。Ubuntu側で次のように起動し、Macから<code class="docutils literal notranslate"><span class="pre">http://&lt;サーバーIP&gt;:8188</span></code>を開きます。</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>main.py<span class="w"> </span>--listen<span class="w"> </span><span class="m">0</span>.0.0.0<span class="w"> </span>--port<span class="w"> </span><span class="m">8188</span>
+</pre></div>
+</div>
+<p>計算とモデルの保管はすべてUbuntu側で、Macは画面表示だけを担います。WindowsとUbuntuで迷っているなら、デスクトップ描画にVRAMを取られず、systemdで常駐させやすいUbuntuを勧めます。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="f3d7ff41.html"><span class="label">‹ 前へ</span><span class="title">📙 主な推論エンジン</span></a>
+      <a class="next" href="23bbda17.html"><span class="label">次へ ›</span><span class="title">📙 Tera</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
