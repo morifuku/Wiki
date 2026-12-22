@@ -98,7 +98,6 @@
 </li>
 <li><a class="reference internal" href="#id4">🟩 制約事項（できないこともある）</a><ul>
 <li><a class="reference internal" href="#id5">🟨 ワークフローファイル形式</a></li>
-<li><a class="reference internal" href="#id6">🟨 その他</a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#contents">🟩 Contents:</a></li>
@@ -115,12 +114,13 @@
 <h1>🟦 Pythonでワークフローを制御<a class="headerlink" href="#python" title="Link to this heading">¶</a></h1>
 <section id="id1">
 <h2>🟩 概要<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>Comfy UI DesctopのUIがクセが強くて馴染めない。また、手厚いClaude Codeのサポートを受けたい。ということで、VisualStudio Codeから以下を実現する方法を検討している。</p>
+<p>Comfy UI DesctopのUIがクセが強くて馴染めない。また、手厚いClaude Codeのサポートを受けたい。ということで、VisualStudio Codeから以下を実現する方式としている。</p>
 <ul class="simple">
 <li><p>入力ファイル、出力ファイル、設定ファイル、ワークフローファイル、その他各種ファイルをGitで管理する。</p></li>
-<li><p>Claude Codeに全面的にサポートしてもらい、─ <mark>①各種便利スクリプトを作成、②Comfyやその他で発生した問題の解析と解決、③新機能のセットアップ、④その他</mark> ─をやってもらう（ほぼ丸投げ）。</p></li>
-<li><p>VisualStudio CodeをComfyUIマシンだけで使用するのではなく、別の端末から、sshでComfy UIマシンにログインして操作できるようにする。</p></li>
-<li><p>スクリプトは <a class="reference external" href="https://github.com/morifuku/Open/blob/main/Comfy%40pc13/script/README.md">GitHubで公開</a> している。</p></li>
+<li><p>VisualStudio CodeのClaude Codeに全面的にサポートしてもらい、─ <mark>①各種便利スクリプトを作成、②Comfyやその他で発生した問題の解析と解決、③新機能のセットアップ、④その他</mark> ─をやってもらう（ほぼ丸投げ）。</p></li>
+<li><p>ComfyUIマシンだけで使用するのではなく、別の端末から、sshでComfyUIマシンにログインして操作できるようにする。</p></li>
+<li><p>現在はWindows環境のComfyUIで動作確認しているが、Ubuntu環境のComfyUIでも動作確認する予定。</p></li>
+<li><p>なお、pythonスクリプトは <a class="reference external" href="https://github.com/morifuku/Open/blob/main/Comfy%40pc13/script/README.md">GitHubで公開</a> している。</p></li>
 </ul>
 </section>
 <section id="id2">
@@ -194,10 +194,6 @@ PS C:\Users\morif\Comfy@pc13\script&gt;
 <li><p><strong>方法A（確実）：</strong> ComfyUI の画面で「Export (API)」を選んで保存します。</p></li>
 <li><p><strong>方法B（自動）：</strong> UI 形式をスクリプトで API 形式に変換します。簡単なワークフローなら変換できますが、うまく変換できないこともあります。</p></li>
 </ul>
-</section>
-<section id="id6">
-<h3>🟨 その他<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
-<p>ComfyUI時起動時の、「アップデート確認と実行」や「プロファイル選択」等も、VisualStudio Codeからは実行できない。イマイチだが、当面はComfyUI DesktopとVisualStudio Codeの二刀流になる予定。</p>
 </section>
 </section>
 <section id="contents">
