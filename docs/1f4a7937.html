@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 実践 D. 文章から楽曲を作る【T2M】 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=8a2712fc" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/1f4a7937.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 Ubuntu版ComfyUI" href="974891a8.html" />
+    <link rel="prev" title="📗 実践 C. 文章からアニメ画像を作る【T2I】" href="9bbc0d44.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="6b650eba.html">🟪 イメージ生成AI</a>
+    <span class="sep">»</span><span class="current">📗 実践 D. 文章から楽曲を作る【T2M】</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (19)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="b2955783.html">🟦 ローカルGPUで動画生成クイックスタート (4)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="08564da9.html">🟦 Pythonでワークフローを制御 (9)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ec4885ec.html">📗 実践 A. 文章から画像を作る【T2I】</a></li>
+<li class="toctree-l2"><a class="reference internal" href="75c0d530.html">📗 実践 B. 画像から動画を作る【I2V】</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9bbc0d44.html">📗 実践 C. 文章からアニメ画像を作る【T2I】</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 実践 D. 文章から楽曲を作る【T2M】</a></li>
+<li class="toctree-l2"><a class="reference internal" href="974891a8.html">📙 Ubuntu版ComfyUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9ee38900.html">📙 アニメ画像からのI2V</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (18)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 実践 D. 文章から楽曲を作る【T2M】</a><ul>
+<li><a class="reference internal" href="#ace-music-flash-api-json">🟩 ace_music_flash_api.json</a><ul>
+<li><a class="reference internal" href="#id1">🟨 必要なもの</a></li>
+<li><a class="reference internal" href="#id2">🟨 変更できる項目</a></li>
+<li><a class="reference internal" href="#id3">🟨 実行例</a></li>
+<li><a class="reference internal" href="#id4">🟨 キャプションの書き方</a></li>
+<li><a class="reference internal" href="#id5">🟨 歌詞の書き方</a></li>
+<li><a class="reference internal" href="#id6">🟨 しくみ（参考）</a></li>
+<li><a class="reference internal" href="#id7">🟨 できないこと</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#id8">🟩 とりあえず、できている</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="d-t2m">
+<h1>📗 実践 D. 文章から楽曲を作る【T2M】<a class="headerlink" href="#d-t2m" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/22公開 2026/12/22更新</p>
+<section id="ace-music-flash-api-json">
+<h2>🟩 <a class="reference external" href="https://github.com/morifuku/Open/blob/main/Comfy%40pc13/script/workflows/ace_music_flash_api.json">ace_music_flash_api.json</a><a class="headerlink" href="#ace-music-flash-api-json" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>ACE Music V1 Flash（歌詞とスタイルから曲を作る）</p></li>
+<li><p>テキストから音楽を生成するモデル。曲の雰囲気を説明する文（キャプション）と歌詞を渡すと、ボーカル入りの曲ができる。</p></li>
+<li><p>出力は 48kHz ステレオ。長さは最長 600 秒（10 分）。</p></li>
+<li><p>約 30 言語の歌詞に対応しており、日本語でも歌える。歌詞を空にするとインストゥルメンタルになる。</p></li>
+<li><p>RTX 3060 12GB で 60 秒の曲を作ると、モデルの読み込みを含めて約 54 秒かかった。VRAM 使用量は約 7GB。</p></li>
+</ul>
+<section id="id1">
+<h3>🟨 必要なもの<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>内容</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ComfyUI</p></td>
+<td><p>v0.49.0 以降（専用ノードがこのバージョンで追加された）</p></td>
+</tr>
+<tr class="row-odd"><td><p>モデル</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">ace_music_v1_flash_int8_convrot.safetensors</span></code>（6.9GB）を <code class="docutils literal notranslate"><span class="pre">MODELS\checkpoints</span></code> に置く。配布元: Hugging Face の Comfy-Org/ACE-Music-V1-Flash</p></td>
+</tr>
+<tr class="row-even"><td><p>ワークフロー</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">script\workflows\ace_music_flash_api.json</span></code>（Comfy-Org 公式テンプレート「ACE Music V1 Flash: Text to Music」を API 形式に変換したもの）</p></td>
+</tr>
+</tbody>
+</table>
+<p>ライセンスは独自の「ACE Music V1 Flash Community License」。商用で使う場合は、配布元のライセンス文を確認すること。</p>
+</section>
+<section id="id2">
+<h3>🟨 変更できる項目<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>指定</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>既定値</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Caption.value</span></code></p></td>
+<td><p>曲の雰囲気（ジャンル、テンポ、楽器、声質など）。<strong>空にはできない</strong></p></td>
+<td><p>公式テンプレートの例（アニソン風）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">Lyrics.value</span></code></p></td>
+<td><p>歌詞。<strong>空にするとインストゥルメンタル</strong></p></td>
+<td><p>公式テンプレートの例（日本語）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">Duration.value</span></code></p></td>
+<td><p>曲の長さの上限（秒）。最大 600</p></td>
+<td><p>60</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--seed</span></code></p></td>
+<td><p>シード。<code class="docutils literal notranslate"><span class="pre">random</span></code> で毎回変わる</p></td>
+<td><p>42</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>キャプションと歌詞は合わせて 4096 文字まで。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Duration</span></code> は上限で、曲がそれより早く終わることもある。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>🟨 実行例<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span># 既定の設定で1曲（60 秒のアニソン風）  
+python comfy_run.py workflows\ace_music_flash_api.json
+
+# キャプションと歌詞をファイルから読み、長さ 90 秒、シードはランダム  
+python comfy_run.py workflows\ace_music_flash_api.json ^  
+  --set-file Caption.value=prompts\mysong_caption.md ^  
+  --set-file Lyrics.value=prompts\mysong_lyrics.md ^  
+  --set Duration.value=90 --seed random
+
+# インストゥルメンタル（歌詞を空にする）  
+python comfy_run.py workflows\ace_music_flash_api.json ^  
+  --set "Caption.value=calm lo-fi hip hop, piano and soft drums, 80 BPM" ^  
+  --set "Lyrics.value=" --seed random
+
+# シードを変えて 3 曲  
+python comfy_run.py workflows\ace_music_flash_api.json --count 3 --seed random
+</pre></div>
+</div>
+<p>歌詞は複数行になるので、ファイル（UTF-8）にして <code class="docutils literal notranslate"><span class="pre">--set-file</span></code> で渡すと楽。</p>
+<p>出力は <code class="docutils literal notranslate"><span class="pre">OUTPUT\script\ace_music_flash_00001.mp3</span></code> のように連番で保存される（mp3 V0）。</p>
+</section>
+<section id="id4">
+<h3>🟨 キャプションの書き方<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>キャプションには歌詞の内容ではなく、<strong>音そのもの</strong>を書く。</p>
+<ul class="simple">
+<li><p>ジャンル、テンポ（BPM）、拍子、調</p></li>
+<li><p>楽器の編成</p></li>
+<li><p>ボーカルの声質（性別、年齢感、歌い方）、コーラスの有無</p></li>
+<li><p>歌詞が英語以外のときは、言語を書く（例: <code class="docutils literal notranslate"><span class="pre">Japanese-language</span> <span class="pre">vocals</span></code>）</p></li>
+</ul>
+<p>例（公式テンプレートより、冒頭のみ）:</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>A bright Japanese anime opening theme, J-pop meets J-rock hybrid, 172 BPM, 4/4, A major, Japanese-language vocals.  
+Lead is a youthful, clear female voice with a slight breathy edge, ...
+</pre></div>
+</div>
+</section>
+<section id="id5">
+<h3>🟨 歌詞の書き方<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>セクション名を <code class="docutils literal notranslate"><span class="pre">[</span> <span class="pre">]</span></code> で囲んで、それだけの行に書く。</p>
+<div class="highlight-none notranslate"><div class="highlight"><pre><span></span>[Intro]  
+(music box)
+
+[Verse 1]  
+夜のディスプレイ　カーソルが踊る  
+四角いノードを　指でつないで
+
+[Chorus]  
+つながって　ひらけ！　ノードの海
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">(music</span> <span class="pre">box)</span></code> のように丸かっこで、楽器や演出を指示できる。</p>
+</section>
+<section id="id6">
+<h3>🟨 しくみ（参考）<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>ワークフローは次の順に処理する。</p>
+<ol class="arabic simple">
+<li><p><strong>Generate ABC</strong>: キャプションと歌詞から、曲の構成（プラン）と楽譜（ABC 記譜）を作る。</p></li>
+<li><p><strong>Generate Music</strong>: プランと楽譜から音の情報を作り、実際の曲の長さを決める。</p></li>
+<li><p><strong>Sampler / Decode</strong>: 音声に変換して保存する（15 ステップ）。</p></li>
+</ol>
+<p>シードは 1 つで、全部の段階に使われる。同じシードと同じ入力なら、同じ曲になる。</p>
+</section>
+<section id="id7">
+<h3>🟨 できないこと<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>参考音源を渡して声や音色を真似る、カバーを作る</p></li>
+<li><p>曲の一部だけを作り直す、続きを作る</p></li>
+<li><p>ボーカルと伴奏を分けて出力する</p></li>
+<li><p>保存形式の変更（今のスクリプトでは mp3 V0 に固定）</p></li>
+</ul>
+</section>
+</section>
+<section id="id8">
+<h2>🟩 とりあえず、できている<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h2>
+<p>![[ace_music_flash_00001.mp3]]</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="9bbc0d44.html"><span class="label">‹ 前へ</span><span class="title">📗 実践 C. 文章からアニメ画像を作る【T2I】</span></a>
+      <a class="next" href="974891a8.html"><span class="label">次へ ›</span><span class="title">📙 Ubuntu版ComfyUI</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
