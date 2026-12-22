@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>📗 実践 B. 画像から動画を作る【I2V】 &#8212; Llama in Bliss</title>
+    <title>📗 実践 B. 画像から動画を作る【MiniMax H3】 &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
@@ -19,8 +19,8 @@
     <link rel="icon" href="_static/llama.ico"/>
     <link rel="index" title="索引" href="genindex.html" />
     <link rel="search" title="検索" href="search.html" />
-    <link rel="next" title="📗 実践 C. 文章からアニメ画像を作る【T2I】" href="9bbc0d44.html" />
-    <link rel="prev" title="📗 実践 A. 文章から画像を作る【T2I】" href="ec4885ec.html" />
+    <link rel="next" title="📗 実践 C. 文章からアニメ画像を作る【Anima Gem】" href="9bbc0d44.html" />
+    <link rel="prev" title="📗 実践 A. 文章から画像を作る【Z-Image】" href="ec4885ec.html" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
 <script defer src="_static/pagetoc.js"></script>
@@ -40,7 +40,7 @@
   <nav class="breadcrumbs" aria-label="現在位置">
     <a href="index.html">ホーム</a>
     <span class="sep">»</span><a href="6b650eba.html">🟪 イメージ生成AI</a>
-    <span class="sep">»</span><span class="current">📗 実践 B. 画像から動画を作る【I2V】</span>
+    <span class="sep">»</span><span class="current">📗 実践 B. 画像から動画を作る【MiniMax H3】</span>
   </nav>
 </header>
 <div class="page">
@@ -58,29 +58,30 @@
 <nav class="globaltoc" aria-label="サイトナビゲーション">
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
-<li class="toctree-l1 current"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (19)</a><ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="b2955783.html">🟦 ローカルGPUで動画生成クイックスタート (4)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="08564da9.html">🟦 Pythonでワークフローを制御 (9)</a></li>
-<li class="toctree-l2"><a class="reference internal" href="ec4885ec.html">📗 実践 A. 文章から画像を作る【T2I】</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 実践 B. 画像から動画を作る【I2V】</a></li>
-<li class="toctree-l2"><a class="reference internal" href="9bbc0d44.html">📗 実践 C. 文章からアニメ画像を作る【T2I】</a></li>
-<li class="toctree-l2"><a class="reference internal" href="1f4a7937.html">📗 実践 D. 文章から楽曲を作る【T2M】</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ec4885ec.html">📗 実践 A. 文章から画像を作る【Z-Image】</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 実践 B. 画像から動画を作る【MiniMax H3】</a></li>
+<li class="toctree-l2"><a class="reference internal" href="9bbc0d44.html">📗 実践 C. 文章からアニメ画像を作る【Anima Gem】</a></li>
+<li class="toctree-l2"><a class="reference internal" href="1f4a7937.html">📗 実践 D. 文章から楽曲を作る【ACE Music】</a></li>
 <li class="toctree-l2"><a class="reference internal" href="974891a8.html">📙 Ubuntu版ComfyUI</a></li>
 <li class="toctree-l2"><a class="reference internal" href="9ee38900.html">📙 アニメ画像からのI2V</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5a08ae8d.html">📙 長尺動画作成の基本</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (3)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
 <li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
-<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (19)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (20)</a></li>
 </ul>
 
 </nav>
 <nav class="pagetoc" aria-labelledby="pagetoc-label">
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
-<li><a class="reference internal" href="#">📗 実践 B. 画像から動画を作る【I2V】</a><ul>
+<li><a class="reference internal" href="#">📗 実践 B. 画像から動画を作る【MiniMax H3】</a><ul>
 <li><a class="reference internal" href="#minimax-h3-i2v-api-json">🟩 minimax_h3_i2v_api.json</a><ul>
 <li><a class="reference internal" href="#id1">🟨 使い方</a></li>
 <li><a class="reference internal" href="#id2">🟨 よく変えるパラメータ</a></li>
@@ -107,9 +108,9 @@
   <div class="content">
   <main class="body" role="main">
     
-  <section class="tex2jax_ignore mathjax_ignore" id="b-i2v">
-<h1>📗 実践 B. 画像から動画を作る【I2V】<a class="headerlink" href="#b-i2v" title="Link to this heading">¶</a></h1>
-<p class="page-dates">2026/12/03公開 2026/12/21更新</p>
+  <section class="tex2jax_ignore mathjax_ignore" id="b-minimax-h3">
+<h1>📗 実践 B. 画像から動画を作る【MiniMax H3】<a class="headerlink" href="#b-minimax-h3" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/03公開 2026/12/22更新</p>
 <section id="minimax-h3-i2v-api-json">
 <h2>🟩 <a class="reference external" href="https://github.com/morifuku/Open/blob/main/Comfy%40pc13/script/workflows/minimax_h3_i2v_api.json">minimax_h3_i2v_api.json</a><a class="headerlink" href="#minimax-h3-i2v-api-json" title="Link to this heading">¶</a></h2>
 <p>MiniMax H3を使うI2Vのワークフローを作りました。ComfyUI公式テンプレート <code class="docutils literal notranslate"><span class="pre">video_minimax_h3_i2v</span></code> をもとにして、PCでローカル実行する構成です。<br />
@@ -348,8 +349,8 @@ PS C:\Users\morif\Stage\Comfy@pc13\script&gt;
 
   </main>
     <nav class="prev-next" aria-label="前後のページ">
-      <a class="prev" href="ec4885ec.html"><span class="label">‹ 前へ</span><span class="title">📗 実践 A. 文章から画像を作る【T2I】</span></a>
-      <a class="next" href="9bbc0d44.html"><span class="label">次へ ›</span><span class="title">📗 実践 C. 文章からアニメ画像を作る【T2I】</span></a>
+      <a class="prev" href="ec4885ec.html"><span class="label">‹ 前へ</span><span class="title">📗 実践 A. 文章から画像を作る【Z-Image】</span></a>
+      <a class="next" href="9bbc0d44.html"><span class="label">次へ ›</span><span class="title">📗 実践 C. 文章からアニメ画像を作る【Anima Gem】</span></a>
     </nav>
   </div>
 </div>
