@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 回路図 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/6e6d0821.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="🟪 5Gラボ構築" href="f1fc17b1.html" />
+    <link rel="prev" title="📙 メカ概要" href="7d35f25d.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b953ef3b.html">🟪 FPGA回路生成AI</a>
+    <span class="sep">»</span><a href="fc6f4c95.html">🟦 FPGAにNeural Networkを実装</a>
+    <span class="sep">»</span><span class="current">📙 回路図</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (8)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c8ed8d0d.html">🟦 クイックスタート (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="fc6f4c95.html">🟦 FPGAにNeural Networkを実装 (5)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="5727f78f.html">📙 水平台の動作原理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ffb50f42.html">📙 FPGAへのNN実装方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="0e99f033.html">📙 実装概要</a></li>
+<li class="toctree-l3"><a class="reference internal" href="7d35f25d.html">📙 メカ概要</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 回路図</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (20)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 回路図</a><ul>
+<li><a class="reference internal" href="#q">🟩 Q:  どのように実装するか考えるので回路図描いてください</a><ul>
+<li><a class="reference internal" href="#id2">🟨 実装前に確認すること</a></li>
+<li><a class="reference internal" href="#id3">🟨 物理的な配置</a></li>
+<li><a class="reference internal" href="#id4">🟨 電源を入れる順番</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q-mcp3208">🟩 Q:  MCP3208は何？</a><ul>
+<li><a class="reference internal" href="#id5">🟨 なぜ必要か</a></li>
+<li><a class="reference internal" href="#id6">🟨 名前の数字が表す性能</a></li>
+<li><a class="reference internal" href="#id7">🟨 動き方</a></li>
+<li><a class="reference internal" href="#id8">🟨 買うとき</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 回路図<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/23公開 2026/12/23更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/23</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q">
+<h2>🟩 Q:  どのように実装するか考えるので回路図描いてください<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p><img alt="" class="zoomable" src="_images/b08e7a9c8c63.png" style="width: 824px;" /></p>
+<p><strong>同じ名前のラベル（3V3、GND、5V_S、PWM1、PWM2）同士は、線がつながっている</strong>と読んでください。全体のGNDは共通です。</p>
+<section id="id2">
+<h3>🟨 実装前に確認すること<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>3V3と5V_Sは別の電源です。</strong> 5V_SをTang Nanoの端子につながないでください。Tang NanoはUSBで給電します。</p></li>
+<li><p><strong>FPGAのピン25〜30は仮の割り当てです。</strong> 3.3Vのピンとして選びましたが、公式のピン配置図で確かめてから配線してください。このボードには1.8Vのバンク（BANK3）もあり、そこにはつなげません。</p></li>
+<li><p><strong>サーボの線の色は一般的な例です。</strong> 茶、赤、橙の順で合っているか、実物で確認してください。</p></li>
+<li><p><strong>1000μFは極性に注意します。</strong> 耐圧は10V以上にします。</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>🟨 物理的な配置<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>ブロックの分け方は、次の3枚が扱いやすいです。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>場所</p></th>
+<th class="head"><p>載せるもの</p></th>
+<th class="head"><p>出る線</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>主基板（土台）</p></td>
+<td><p>Tang Nano、MCP3208、ENC-03RC、KXR94の1個目</p></td>
+<td><p>USB</p></td>
+</tr>
+<tr class="row-odd"><td><p>台の上</p></td>
+<td><p>KXR94の2個目だけ</p></td>
+<td><p>5本（3V3、GND、X、Y、Z）</p></td>
+</tr>
+<tr class="row-even"><td><p>電源まわり</p></td>
+<td><p>5V電源、1000μF、サーボのコネクタ</p></td>
+<td><p>サーボ2本分</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>台の上への5本</strong>は、動いても突っ張らない柔らかい線にします。0.1μF 3個は、センサー側ではなくMCP3208の近くに付けます。</p></li>
+<li><p><strong>GNDは1点でまとめます。</strong> サーボの電流がセンサーのGND線を通ると、測定値が揺れます。5V電源のGNDから、主基板とサーボへ別々に線を出してください。</p></li>
+<li><p><strong>ENC-03RCと1個目のKXR94</strong>は、土台が揺れる中心の近くに置き、軸をサーボの2軸と平行にします。</p></li>
+<li><p><strong>MCP3208の0.1μF</strong>は、16番ピンのすぐ横に付けます。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>🟨 電源を入れる順番<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>最初はサーボの電源をつながず、USBだけで動かします。</p></li>
+<li><p>3V3が3.3V、ENC-03RCのOUT1とOUT2が静止時に約1.35V、水平に置いたKXR94のXとYが約1.65Vかを測ります。</p></li>
+<li><p>正しければ、ホーンを外したサーボに5V_Sをつなぎます。</p></li>
+</ol>
+<p>普段も、FPGAが起動してからサーボの電源を入れるほうが安全です。</p>
+<p>FPGAの読み取り速度には余裕があります。SPIを約1MHzにすると、8チャンネルを約0.2msで読めるので、1msごとの制御に間に合います。</p>
+<p>基板はユニバーサル基板への半田付けと、ブレッドボードでの試作のどちらを考えていますか？決まれば、部品の並べ方まで描きます。</p>
+</section>
+</section>
+<section id="q-mcp3208">
+<h2>🟩 Q:  MCP3208は何？<a class="headerlink" href="#q-mcp3208" title="Link to this heading">¶</a></h2>
+<p><strong>アナログの電圧を、FPGAが読める数値に変換するIC</strong>です。この種のICをADC（A/Dコンバータ）と呼び、MCP3208はMicrochip社製で、16本足のDIP品もあります。</p>
+<section id="id5">
+<h3>🟨 なぜ必要か<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<p>手持ちのセンサー（ENC-03RCとKXR94）は、傾きや回る速さを<strong>電圧の高さ</strong>で出力します。一方、Tang Nano 9KのFPGAのピンが判別できるのは0か1だけで、「1.72V」のような途中の値は読めません。その間をつなぐのがMCP3208です。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>センサー ──電圧 1.72V──→ MCP3208 ──数値 2135──→ FPGA
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h3>🟨 名前の数字が表す性能<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>値</p></th>
+<th class="head"><p>水平台での意味</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>分解能</p></td>
+<td><p>12ビット（0〜4095）</p></td>
+<td><p>3.3Vを約0.8mV刻みで読める</p></td>
+</tr>
+<tr class="row-odd"><td><p>入力</p></td>
+<td><p>8チャンネル</p></td>
+<td><p>ジャイロ2本＋加速度6本でちょうど埋まる</p></td>
+</tr>
+<tr class="row-even"><td><p>通信</p></td>
+<td><p>SPI（4本線）</p></td>
+<td><p>FPGAで簡単に扱える</p></td>
+</tr>
+<tr class="row-odd"><td><p>電源</p></td>
+<td><p>2.7〜5.5V</p></td>
+<td><p>Tang Nanoの3.3Vで動く</p></td>
+</tr>
+</tbody>
+</table>
+<p>電圧と数値の関係は次のとおりです。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">adc</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mf">3.3f</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">4096.0f</span><span class="p">;</span><span class="w">   </span><span class="c1">// VREF = 3.3V のとき</span>
+<span class="c1">// 例: 2135 → 約1.72V</span>
+</pre></div>
+</div>
+</section>
+<section id="id7">
+<h3>🟨 動き方<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>8本の入力を同時に測るのではなく、中のスイッチで1本ずつ切り替えて測ります。</p>
+<ol class="arabic simple">
+<li><p>FPGAがCSを0にして、通信を始めます。</p></li>
+<li><p>DINで「何番のチャンネルを測るか」を送ります。</p></li>
+<li><p>MCP3208がその瞬間の電圧を保持し、変換します。</p></li>
+<li><p>12ビットの結果が、DOUTから1ビットずつ出てきます。</p></li>
+</ol>
+<p>これをCH0からCH7まで繰り返します。1周は約0.2msなので、水平台の動きに対しては、ほぼ同時に測ったとみなせます。</p>
+</section>
+<section id="id8">
+<h3>🟨 買うとき<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>DIP品を選びます。</strong> 型番の末尾が「/P」のもの（MCP3208-CI/Pなど）が、ブレッドボードやユニバーサル基板に挿せます。「/SL」は表面実装用です。</p></li>
+<li><p><strong>似た型番に注意します。</strong> MCP3008は足の並びが同じ8チャンネル品ですが、10ビットなので刻みが約3.2mVと4倍粗くなります。MCP3204は4チャンネルなので足りません。</p></li>
+</ul>
+<p>なお、6軸IMUの多くはADCを内蔵し、数値で出力します。その場合、MCP3208は不要です。今回は、手持ちのアナログ出力のセンサーを活かすために使います。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="7d35f25d.html"><span class="label">‹ 前へ</span><span class="title">📙 メカ概要</span></a>
+      <a class="next" href="f1fc17b1.html"><span class="label">次へ ›</span><span class="title">🟪 5Gラボ構築</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
