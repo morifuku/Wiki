@@ -83,13 +83,13 @@
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
 <li><a class="reference internal" href="#">📙 メカ概要</a><ul>
-<li><a class="reference internal" href="#q-2">🟩 Q: 写真のように2軸でいいですか？</a></li>
-<li><a class="reference internal" href="#id2">向きに注意</a></li>
-<li><a class="reference internal" href="#id3">図1との違い</a></li>
-<li><a class="reference internal" href="#id4">組む前の確認</a><ul>
-<li><a class="reference internal" href="#ds3218-20kg-180">🟩 サーボは、DS3218 20kg高トルク フルメタルデジタルステアリングサーボ 防水サーボ バハのラジコン対応 (180°) にした</a></li>
+<li><a class="reference internal" href="#q-2">🟩 Q: 写真のように2軸でいいですか？</a><ul>
+<li><a class="reference internal" href="#id2">🟨 向きに注意</a></li>
+<li><a class="reference internal" href="#id3">🟨 図1との違い</a></li>
+<li><a class="reference internal" href="#id4">🟨 組む前の確認</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#ds3218-20kg-180">🟩 サーボは、DS3218 20kg高トルク フルメタルデジタルステアリングサーボ 防水サーボ バハのラジコン対応 (180°) にした</a></li>
 </ul>
 </li>
 </ul>
@@ -112,9 +112,8 @@
 <h2>🟩 Q: 写真のように2軸でいいですか？<a class="headerlink" href="#q-2" title="Link to this heading">¶</a></h2>
 <p><img alt="" class="zoomable" src="_images/4ab538d9db43.png" style="width: 763px;" /></p>
 <p>はい、<strong>このままで使えます</strong>。写真では2つの軸が直角に組まれているように見えるので、水平台に必要なロールとピッチの2軸になります。</p>
-</section>
 <section id="id2">
-<h2>向きに注意<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<h3>🟨 向きに注意<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <p><strong>縦に立てて、中立位置で2つの軸がどちらも水平になる</strong>ように使ってください。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>    ［ 台 ］ ← IMU①
        │
@@ -128,7 +127,7 @@
 <p>片方の軸が垂直だと、その軸は首振り（ヨー）になり、傾きを直せません。写真の状態なら、両端のどちらかを土台に固定して立てれば、この形になるはずです。</p>
 </section>
 <section id="id3">
-<h2>図1との違い<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h3>🟨 図1との違い<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
 <p>図1は2個のサーボが棒で台を押す形でしたが、写真は軸を積み重ねる形です。</p>
 <ul class="simple">
 <li><p><strong>良い点</strong>: サーボの角度がほぼそのまま台の角度になり、棒の長さの換算が要りません。最初の1台にはこちらが簡単です。</p></li>
@@ -137,7 +136,7 @@
 <p>載せる物は軽くし、台の重心を上の軸に近づけると、動きが安定します。</p>
 </section>
 <section id="id4">
-<h2>組む前の確認<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h2>
+<h3>🟨 組む前の確認<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
 <ol class="arabic simple">
 <li><p><strong>角度で止まるサーボか</strong>: 360度以上回る改造品や連続回転タイプは、PWMが「角度」ではなく「速度」の指令になるので、この用途には向きません。</p></li>
 <li><p><strong>ガタ</strong>: 電源を入れて中立で止め、台を指で軽く揺すります。ここで動く分は、制御では消しきれません。</p></li>
@@ -147,8 +146,10 @@
 </ol>
 <p>線の色は、一般的には茶がGND、赤が電源、橙が信号です。</p>
 <p>サーボの型番は写真では読み切れませんでした。ラベルの文字を教えてもらえれば、電圧、トルク、速さを調べて、支えられる重さと先読み時間の目安を出します。</p>
+</section>
+</section>
 <section id="ds3218-20kg-180">
-<h3>🟩 サーボは、DS3218 20kg高トルク フルメタルデジタルステアリングサーボ 防水サーボ バハのラジコン対応 (180°) にした<a class="headerlink" href="#ds3218-20kg-180" title="Link to this heading">¶</a></h3>
+<h2>🟩 サーボは、DS3218 20kg高トルク フルメタルデジタルステアリングサーボ 防水サーボ バハのラジコン対応 (180°) にした<a class="headerlink" href="#ds3218-20kg-180" title="Link to this heading">¶</a></h2>
 <p>角度を決める用途なら、そのDS3218（180°）で問題ありません。注意点は<strong>電源</strong>です。</p>
 <table class="docutils align-default">
 <thead>
@@ -193,7 +194,6 @@
 <p><strong>届いたら</strong><br />
 1000µsと2000µsを交互に入れます。約90°動けば180°版、約135°動けば270°版です。</p>
 <p>金属ギアで力が強いので、指を挟まないよう注意してください。最初はアームを外して1500µsを入れ、中点を出してから取り付けると、機構を壊しにくくなります。</p>
-</section>
 </section>
 </section>
 
