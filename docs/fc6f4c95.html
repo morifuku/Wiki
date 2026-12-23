@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>🟦 FPGAにNeural Networkを実装 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/fc6f4c95.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 水平台の動作原理" href="5727f78f.html" />
+    <link rel="prev" title="📗 FPGA回路生成【2】アクチュエータ制御部を作ってもらった" href="a151480f.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b953ef3b.html">🟪 FPGA回路生成AI</a>
+    <span class="sep">»</span><span class="current">🟦 FPGAにNeural Networkを実装</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (6)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c8ed8d0d.html">🟦 クイックスタート (3)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">🟦 FPGAにNeural Networkを実装 (3)</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="5727f78f.html">📙 水平台の動作原理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ffb50f42.html">📙 FPGAへのNN実装方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="0e99f033.html">📙 実装概要</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (20)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">🟦 FPGAにNeural Networkを実装</a><ul>
+<li><a class="reference internal" href="#imu-inertial-measurement-unit">🟩 IMU（Inertial Measurement Unit、慣性計測装置）</a></li>
+<li><a class="reference internal" href="#nn-neural-network">🟩 NN（Neural Network、ニューラルネットワーク）</a></li>
+<li><a class="reference internal" href="#contents">🟩 Contents:</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="fpganeural-network">
+<h1>🟦 FPGAにNeural Networkを実装<a class="headerlink" href="#fpganeural-network" title="Link to this heading">¶</a></h1>
+<p>IMU情報を収集してNNに記憶する。姿勢を <mark>先回りして</mark> 保つ「水平台」を作る</p>
+<p><img alt="" src="_images/feecd6d191b9.png" style="width: 300px;" /></p>
+<section id="imu-inertial-measurement-unit">
+<h2>🟩 IMU（Inertial Measurement Unit、慣性計測装置）<a class="headerlink" href="#imu-inertial-measurement-unit" title="Link to this heading">¶</a></h2>
+<p><strong>動きと傾きを測るセンサー</strong>です。数mm角のチップに、次の2種類が入っています。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>中身</p></th>
+<th class="head"><p>測るもの</p></th>
+<th class="head"><p>長所</p></th>
+<th class="head"><p>短所</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>3軸ジャイロ</p></td>
+<td><p>回る速さ（角速度、°/s）</p></td>
+<td><p>素早い動きに強い</p></td>
+<td><p>積分して角度にすると、誤差が溜まってずれていく</p></td>
+</tr>
+<tr class="row-odd"><td><p>3軸加速度</p></td>
+<td><p>加速度と重力の向き</p></td>
+<td><p>止まっていれば傾きが正しく分かる</p></td>
+<td><p>揺れや振動で乱れる</p></td>
+</tr>
+</tbody>
+</table>
+<p>3軸＋3軸なので「6軸IMU」と呼びます。長所と短所がちょうど逆なので、混ぜて使います。最も簡単な混ぜ方が相補フィルタです。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 短期はジャイロ、長期は加速度を信用する（dt = 0.001秒）</span>
+<span class="n">angle</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.98f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="n">angle</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">gyro</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mf">0.02f</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">accel_angle</span><span class="p">;</span>
+</pre></div>
+</div>
+<p>水平台では、2つのIMUが「台の傾き」と「土台の揺れ」を測ります。</p>
+</section>
+<section id="nn-neural-network">
+<h2>🟩 NN（Neural Network、ニューラルネットワーク）<a class="headerlink" href="#nn-neural-network" title="Link to this heading">¶</a></h2>
+<p><strong>例をたくさん見せて、入力と出力の関係を覚えさせた計算式</strong>です。いわゆるAIの中身で、ChatGPTのようなLLMも巨大なNNです。</p>
+<p>計算の基本は、入力に「重み」を掛けて足す積和演算です。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// ニューロン1個分</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">bias</span><span class="p">;</span>
+<span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">N</span><span class="p">;</span><span class="w"> </span><span class="n">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">weight</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">input</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">sum</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="n">sum</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">   </span><span class="c1">// ReLU: 負なら0にする</span>
+</pre></div>
+</div>
+<p>これを何十個も並べ、層として重ねたものがNNです。使い方は2段階に分かれます。</p>
+<ul class="simple">
+<li><p><strong>学習</strong>: 正解との誤差が減るように重みを調整します。計算が重いのでPCで行います。</p></li>
+<li><p><strong>推論</strong>: 決まった重みで答えを計算します。積和だけなので、FPGAの乗算器でこなせます。</p></li>
+</ul>
+<p>水平台では、IMU②の直近の波形を入力し、60ms先の土台の傾きを出力します。学習の正解データは、録ったログの60ms後の値をそのまま使えるので、人が答えを付ける必要はありません。</p>
+<p>形はFIRフィルタによく似ています。FIRは係数を人が設計しますが、NNは係数をデータから決め、さらにReLUのような非線形を挟むので、直線的でない関係も表せます。</p>
+</section>
+<section id="contents">
+<h2>🟩 Contents:<a class="headerlink" href="#contents" title="Link to this heading">¶</a></h2>
+<p align="right">📗は主に森福が執筆、📙は主にAIが執筆したページです</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="5727f78f.html">📙 水平台の動作原理</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ffb50f42.html">📙 FPGAへのNN実装方式</a></li>
+<li class="toctree-l1"><a class="reference internal" href="0e99f033.html">📙 実装概要</a></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="a151480f.html"><span class="label">‹ 前へ</span><span class="title">📗 FPGA回路生成【2】アクチュエータ制御部を作ってもらった</span></a>
+      <a class="next" href="5727f78f.html"><span class="label">次へ ›</span><span class="title">📙 水平台の動作原理</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 実装概要 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/0e99f033.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="🟪 5Gラボ構築" href="f1fc17b1.html" />
+    <link rel="prev" title="📙 FPGAへのNN実装方式" href="ffb50f42.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b953ef3b.html">🟪 FPGA回路生成AI</a>
+    <span class="sep">»</span><a href="fc6f4c95.html">🟦 FPGAにNeural Networkを実装</a>
+    <span class="sep">»</span><span class="current">📙 実装概要</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (6)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c8ed8d0d.html">🟦 クイックスタート (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="fc6f4c95.html">🟦 FPGAにNeural Networkを実装 (3)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="5727f78f.html">📙 水平台の動作原理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ffb50f42.html">📙 FPGAへのNN実装方式</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 実装概要</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (20)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 実装概要</a><ul>
+<li><a class="reference internal" href="#q">🟩 Q: 実装概要</a><ul>
+<li><a class="reference internal" href="#id2">🟨 1周期の流れ</a></li>
+<li><a class="reference internal" href="#id3">🟨 作る順番</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 実装概要<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/23公開 2026/12/23更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/23</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q">
+<h2>🟩 Q: 実装概要<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>水平台の仕組みを、全体構成と「先読み」の効果の2枚の図で説明します。まず全体構成です。前回はIMUを1個としましたが、先読みには土台側にも1個あるほうが素直なので、2個構成にしました。</p>
+<p><strong>全体構成</strong><br />
+<img alt="" class="zoomable" src="_images/319974688923.png" /></p>
+<p><strong>先読み制御の効果</strong><br />
+<img alt="" class="zoomable" src="_images/3549b91f1e40.png" /></p>
+<p>先読みなしでは±1.9°の傾きが残り、サーボの遅れと同じ60ms先を読むと0°になります。それ以上先を読むと、今度は動きが早すぎて傾きが増えます。つまり、<strong>サーボの遅れを実測し、その分だけ先を予測する</strong>のが要点です。</p>
+<p>これは予測が完全に当たり、サーボが60ms遅れるだけで正確に動くとした理想値です。実機では予測の外れやサーボのガタが残り、それをPIDが直します。</p>
+<section id="id2">
+<h3>🟨 1周期の流れ<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>1msごとに2個のIMUを読み、角速度と加速度から傾きを求めます。</p></li>
+<li><p>NNがIMU②の直近の波形から、60ms先の土台の傾きを予測します。</p></li>
+<li><p>予測した傾きを打ち消す角度に、IMU①を使ったPIDの補正を足します。</p></li>
+<li><p>角度を制限し、PWMでサーボへ送ります。</p></li>
+</ol>
+<p>PWMの更新は、一般的なアナログサーボなら20msごとです。300Hz程度に対応したデジタルサーボなら約3msごとになり、遅れを減らせます。</p>
+</section>
+<section id="id3">
+<h3>🟨 作る順番<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>段階</p></th>
+<th class="head"><p>内容</p></th>
+<th class="head"><p>確認すること</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1</p></td>
+<td><p>IMU①とPIDだけで水平にする</p></td>
+<td><p>残る傾きの基準値</p></td>
+</tr>
+<tr class="row-odd"><td><p>2</p></td>
+<td><p>サーボの遅れを測る</p></td>
+<td><p>何ms先を読むべきか</p></td>
+</tr>
+<tr class="row-even"><td><p>3</p></td>
+<td><p>IMU②を足し、いまの傾きをそのまま打ち消す</p></td>
+<td><p>PIDだけより減るか</p></td>
+</tr>
+<tr class="row-odd"><td><p>4</p></td>
+<td><p>「傾き＋角速度×遅れ」で先読みする</p></td>
+<td><p>単純な計算でどこまで減るか</p></td>
+</tr>
+<tr class="row-even"><td><p>5</p></td>
+<td><p>NNに置き換える</p></td>
+<td><p>4に勝てるか</p></td>
+</tr>
+</tbody>
+</table>
+<p>段階4は掛け算1回で済み、ゆっくりした揺れならこれで十分かもしれません。NNの出番は、複数の周期が混ざった揺れのように、直線的な延長では外れる場合です。4と5を比べると、AIを使う価値があるかをはっきり判断できます。</p>
+<p>ボードは、NNまで載せるならTang Nano 9Kが向いています。計画中の倒立振子とは、IMUの読み取り、姿勢推定、PIDの回路を共用できるので、先に作る練習台にもなります。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="ffb50f42.html"><span class="label">‹ 前へ</span><span class="title">📙 FPGAへのNN実装方式</span></a>
+      <a class="next" href="f1fc17b1.html"><span class="label">次へ ›</span><span class="title">🟪 5Gラボ構築</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

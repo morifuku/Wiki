@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 FPGAへのNN実装方式 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/ffb50f42.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 実装概要" href="0e99f033.html" />
+    <link rel="prev" title="📙 水平台の動作原理" href="5727f78f.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b953ef3b.html">🟪 FPGA回路生成AI</a>
+    <span class="sep">»</span><a href="fc6f4c95.html">🟦 FPGAにNeural Networkを実装</a>
+    <span class="sep">»</span><span class="current">📙 FPGAへのNN実装方式</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (6)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c8ed8d0d.html">🟦 クイックスタート (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="fc6f4c95.html">🟦 FPGAにNeural Networkを実装 (3)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="5727f78f.html">📙 水平台の動作原理</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 FPGAへのNN実装方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="0e99f033.html">📙 実装概要</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (20)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 FPGAへのNN実装方式</a><ul>
+<li><a class="reference internal" href="#q-newron-network-nn">🟩 Q: Newron Network (NN)は物理的にどこにあるの？</a><ul>
+<li><a class="reference internal" href="#id1">🟨 ニューロンは並んでいない</a></li>
+<li><a class="reference internal" href="#id2">🟨 時期によって居場所が変わる</a></li>
+<li><a class="reference internal" href="#fpga">🟨 FPGA以外に置く場合</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="fpgann">
+<h1>📙 FPGAへのNN実装方式<a class="headerlink" href="#fpgann" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/23公開 2026/12/23更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/23</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-newron-network-nn">
+<h2>🟩 Q: Newron Network (NN)は物理的にどこにあるの？<a class="headerlink" href="#q-newron-network-nn" title="Link to this heading">¶</a></h2>
+<p><strong>FPGAチップの中</strong>です。NN専用の部品があるわけではなく、Tang Nano 9Kに載っているFPGA（GW1NR-9）の中の回路として存在します。</p>
+<p>NNの実体は「重みの数値」と「掛けて足す回路」の2つで、それぞれチップ内の別の場所に置かれます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>NNの要素</p></th>
+<th class="head"><p>チップ内の場所</p></th>
+<th class="head"><p>使う量の目安（前の例の規模）</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>重み（約3,200個、int8で約3KB）</p></td>
+<td><p>ブロックRAM（BSRAM）</p></td>
+<td><p>26個中2個ほど</p></td>
+</tr>
+<tr class="row-odd"><td><p>掛け算と足し算</p></td>
+<td><p>乗算器（DSP）</p></td>
+<td><p>20個中1個から</p></td>
+</tr>
+<tr class="row-even"><td><p>計算の順番を決める制御、ReLU</p></td>
+<td><p>ロジック（LUTとFF）</p></td>
+<td><p>全体の一部</p></td>
+</tr>
+<tr class="row-odd"><td><p>直近の波形、計算途中の値</p></td>
+<td><p>ブロックRAMかFF</p></td>
+<td><p>わずか</p></td>
+</tr>
+</tbody>
+</table>
+<p>同じチップの中に、IMUの読み取り、PID、PWMの回路も並んでいて、同時に動きます。</p>
+<section id="id1">
+<h3>🟨 ニューロンは並んでいない<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>図ではニューロンが何十個も並びますが、チップの中にその数だけ回路があるとは限りません。今回の案では<strong>1個の乗算器を約3,200回使い回し</strong>、RAMから重みを順に読んで計算します。それでも約0.12msで終わります。乗算器を増やせば、その分だけ速くできます。</p>
+</section>
+<section id="id2">
+<h3>🟨 時期によって居場所が変わる<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>学習中</strong>: PCのメモリにあります。PyTorchなどで重みを調整します。</p></li>
+<li><p><strong>書き込み時</strong>: 重みをファイルに出力し、Verilogの<code class="docutils literal notranslate"><span class="pre">$readmemh</span></code>などでRAMの初期値として回路データに組み込みます。</p></li>
+<li><p><strong>電源オフ中</strong>: 回路データごとフラッシュメモリに保存されています。</p></li>
+<li><p><strong>動作中</strong>: 電源を入れるとフラッシュから読み込まれ、FPGAの中に回路と重みが現れます。</p></li>
+</ol>
+<p>そのため、動作中はPCもネットワークも要りません。学習し直したときは、重みを入れ替えて書き込み直します。</p>
+</section>
+<section id="fpga">
+<h3>🟨 FPGA以外に置く場合<a class="headerlink" href="#fpga" title="Link to this heading">¶</a></h3>
+<p>NNは計算なので、置き場所は選べます。マイコンやRaspberry Piならプログラムとして動き、重みはそのメモリに入ります。今回の規模なら<strong>マイコンでも十分間に合います</strong>。FPGAに置く利点は、制御回路と同じチップに収まり、計算時間が毎回ぴったり同じになることです。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="5727f78f.html"><span class="label">‹ 前へ</span><span class="title">📙 水平台の動作原理</span></a>
+      <a class="next" href="0e99f033.html"><span class="label">次へ ›</span><span class="title">📙 実装概要</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

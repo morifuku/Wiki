@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 水平台の動作原理 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/5727f78f.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 FPGAへのNN実装方式" href="ffb50f42.html" />
+    <link rel="prev" title="🟦 FPGAにNeural Networkを実装" href="fc6f4c95.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b953ef3b.html">🟪 FPGA回路生成AI</a>
+    <span class="sep">»</span><a href="fc6f4c95.html">🟦 FPGAにNeural Networkを実装</a>
+    <span class="sep">»</span><span class="current">📙 水平台の動作原理</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (6)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c8ed8d0d.html">🟦 クイックスタート (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="fc6f4c95.html">🟦 FPGAにNeural Networkを実装 (3)</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 水平台の動作原理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ffb50f42.html">📙 FPGAへのNN実装方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="0e99f033.html">📙 実装概要</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (20)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 水平台の動作原理</a><ul>
+<li><a class="reference internal" href="#q">🟩 Q: 水平台とは？</a><ul>
+<li><a class="reference internal" href="#id2">🟨 3つの軸</a></li>
+<li><a class="reference internal" href="#id3">🟨 仕組み</a></li>
+<li><a class="reference internal" href="#id4">🟨 水平台との違い</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 水平台の動作原理<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/23公開 2026/12/23更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/23</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q">
+<h2>🟩 Q: 水平台とは？<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>水平台を実現した製品として <strong>カメラジンバル</strong> があります。カメラジンバルは、<strong>手ブレや揺れを打ち消して、カメラの向きを一定に保つ装置</strong>です。</p>
+<p>「ジンバル」はもともと、<strong>軸を直角に組み合わせて、載せた物が自由に回れるようにした回転台</strong>のことです。船の羅針盤を水平に保つ仕掛けとして、昔から使われてきました。それにセンサーとモーターを付け、自動で向きを保つのが現在のカメラジンバルです。手持ち撮影用のほか、ドローンのカメラにも使われています。</p>
+<section id="id2">
+<h3>🟨 3つの軸<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>軸</p></th>
+<th class="head"><p>カメラの動き</p></th>
+<th class="head"><p>人の首で言うと</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ロール</p></td>
+<td><p>左右に傾く</p></td>
+<td><p>首をかしげる</p></td>
+</tr>
+<tr class="row-odd"><td><p>ピッチ（チルト）</p></td>
+<td><p>上下を向く</p></td>
+<td><p>うなずく</p></td>
+</tr>
+<tr class="row-even"><td><p>ヨー（パン）</p></td>
+<td><p>左右を向く</p></td>
+<td><p>横に振る</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h3>🟨 仕組み<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>カメラ側のIMUが、傾きと回る速さを測ります。</p></li>
+<li><p>目標の向きとのずれを計算します。</p></li>
+<li><p>各軸のモーターを、ずれを打ち消す向きに回します。</p></li>
+</ol>
+<p>これを毎秒数百〜数千回繰り返します。打ち消せるのは<strong>回転の揺れ</strong>だけで、歩くときの上下動のような平行移動は残ります。</p>
+</section>
+<section id="id4">
+<h3>🟨 水平台との違い<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>原理は同じで、2軸の水平台は「ロールとピッチだけのジンバル」と言えます。大きな違いはモーターです。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>水平台（今回の案）</p></th>
+<th class="head"><p>市販のジンバル</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>モーター</p></td>
+<td><p>ホビーサーボ</p></td>
+<td><p>ブラシレスモーター</p></td>
+</tr>
+<tr class="row-odd"><td><p>伝え方</p></td>
+<td><p>歯車を介す</p></td>
+<td><p>軸を直接回す</p></td>
+</tr>
+<tr class="row-even"><td><p>動き</p></td>
+<td><p>遅れとガタがある</p></td>
+<td><p>速くて滑らか</p></td>
+</tr>
+<tr class="row-odd"><td><p>制御の手間</p></td>
+<td><p>PWMで角度を送るだけ</p></td>
+<td><p>モーターの電流制御が必要</p></td>
+</tr>
+</tbody>
+</table>
+<p>サーボでもカメラは載せられますが、歯車のガタで映像が細かく震えがちです。まずサーボの水平台で制御を試し、滑らかさが欲しくなったらブラシレスに進むのが順当です。ブラシレスの制御（FOC）は高速な電流制御とPWMを軸の数だけ並行して動かすので、FPGAの並列性を活かしやすい題材でもあります。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="fc6f4c95.html"><span class="label">‹ 前へ</span><span class="title">🟦 FPGAにNeural Networkを実装</span></a>
+      <a class="next" href="ffb50f42.html"><span class="label">次へ ›</span><span class="title">📙 FPGAへのNN実装方式</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
