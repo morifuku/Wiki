@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 FPGA &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/8f924f37.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="prev" title="🟦 電子回路" href="d3ee76c1.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b520e0fb.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="d3ee76c1.html">🟦 電子回路</a>
+    <span class="sep">»</span><span class="current">📙 FPGA</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (8)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (22)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c9a16c3f.html">🟦 イメージ生成 (13)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="33ee0fa4.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b3c428.html">🟦 コマンド (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="ad75a559.html">🟦 基礎 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="81a7a571.html">🟦 推論エンジン (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="d3ee76c1.html">🟦 電子回路 (1)</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 FPGA</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 FPGA</a><ul>
+<li><a class="reference internal" href="#q-fpga">🟩 Q: FPGAについて解説して</a><ul>
+<li><a class="reference internal" href="#id1">🟨 中身</a></li>
+<li><a class="reference internal" href="#c-c">🟨 C/C++との違い</a></li>
+<li><a class="reference internal" href="#id2">🟨 開発の流れ</a></li>
+<li><a class="reference internal" href="#id3">🟨 他のデバイスとの使い分け</a></li>
+<li><a class="reference internal" href="#id4">🟨 始めるなら</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="fpga">
+<h1>📙 FPGA<a class="headerlink" href="#fpga" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/24公開 2026/12/24更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/24</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-fpga">
+<h2>🟩 Q: FPGAについて解説して<a class="headerlink" href="#q-fpga" title="Link to this heading">¶</a></h2>
+<p>FPGA(Field Programmable Gate Array)は、<strong>買ったあとで中の回路を何度でも書き換えられるIC</strong>です。CPUは決まった回路の上で命令を順に実行しますが、FPGAでは回路そのものを自分で作ります。書くのは「プログラム」ではなく「配線図」に近いものです。</p>
+<section id="id1">
+<h3>🟨 中身<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>要素</p></th>
+<th class="head"><p>役割</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>LUT</p></td>
+<td><p>小さな真理値表。4〜6入力の任意の論理を実現する</p></td>
+</tr>
+<tr class="row-odd"><td><p>FF(フリップフロップ)</p></td>
+<td><p>1ビットの記憶。クロックに同期して更新される</p></td>
+</tr>
+<tr class="row-even"><td><p>配線とスイッチ</p></td>
+<td><p>LUTやFFの間を自由につなぐ</p></td>
+</tr>
+<tr class="row-odd"><td><p>BRAM</p></td>
+<td><p>チップ内蔵のメモリ</p></td>
+</tr>
+<tr class="row-even"><td><p>DSP</p></td>
+<td><p>乗算・積和の専用回路</p></td>
+</tr>
+<tr class="row-odd"><td><p>PLL、I/O</p></td>
+<td><p>クロック生成、外部信号の入出力</p></td>
+</tr>
+</tbody>
+</table>
+<p>LUTの実体は小さなSRAMです。4入力LUTなら16ビットの表で、C++でいえば <code class="docutils literal notranslate"><span class="pre">table[a</span> <span class="pre">|</span> <span class="pre">b&lt;&lt;1</span> <span class="pre">|</span> <span class="pre">c&lt;&lt;2</span> <span class="pre">|</span> <span class="pre">d&lt;&lt;3]</span></code> を引くのと同じです。「書き込み」とは、この表の中身と配線スイッチの設定(ビットストリーム)を流し込むことです。多くのFPGAでは電源を切ると設定が消えるため、起動時にフラッシュから読み込みます。</p>
+</section>
+<section id="c-c">
+<h3>🟨 C/C++との違い<a class="headerlink" href="#c-c" title="Link to this heading">¶</a></h3>
+<p>記述にはVerilogやVHDLなどのHDLを使います。</p>
+<div class="highlight-verilog notranslate"><div class="highlight"><pre><span></span><span class="k">always</span><span class="w"> </span><span class="p">@(</span><span class="k">posedge</span><span class="w"> </span><span class="n">clk</span><span class="p">)</span><span class="w"> </span><span class="k">begin</span>
+<span class="w">    </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
+<span class="w">    </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="n">a</span><span class="p">;</span>
+<span class="k">end</span>
+</pre></div>
+</div>
+<p>Cなら一時変数が必要ですが、これだけで <code class="docutils literal notranslate"><span class="pre">a</span></code> と <code class="docutils literal notranslate"><span class="pre">b</span></code> が入れ替わります。<code class="docutils literal notranslate"><span class="pre">&lt;=</span></code> は、クロックの立ち上がりで全部を同時に更新するという意味だからです。</p>
+<ul class="simple">
+<li><p><strong>並列が基本</strong>：すべての <code class="docutils literal notranslate"><span class="pre">always</span></code> ブロックが常に同時に動きます。スレッドと違い、スケジューラもコンテキストスイッチもありません。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">for</span></code> は繰り返し実行ではない</strong>：合成時に展開され、回路がその個数だけ並びます。</p></li>
+<li><p><strong>順序は自分で作る</strong>：「Aの次にB」はステートマシンで書きます。</p></li>
+<li><p><strong>排他の代わりにクロックを意識する</strong>：同じクロック内ならmutexは不要です。ただし、異なるクロック間の受け渡し(CDC)には、同期化FFや非同期FIFOが要ります。</p></li>
+</ul>
+<p>C++で書ける高位合成(HLS)もありますが、どんな回路になるかを想像できないと性能は出ません。</p>
+</section>
+<section id="id2">
+<h3>🟨 開発の流れ<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p>HDLを書く</p></li>
+<li><p>シミュレーションで波形を確認する</p></li>
+<li><p>論理合成でLUTやFFに変換する</p></li>
+<li><p>配置配線を行う</p></li>
+<li><p>タイミングを確認する</p></li>
+<li><p>書き込む</p></li>
+</ol>
+<p>ソフトにない関門が5です。FF間の信号が1クロック以内に届かなければ、論理が正しくても誤動作します。その場合は、途中にFFを挟んで処理を分割します(パイプライン化)。</p>
+</section>
+<section id="id3">
+<h3>🟨 他のデバイスとの使い分け<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>得意</p></th>
+<th class="head"><p>苦手</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU/マイコン</p></td>
+<td><p>複雑な分岐、開発の速さ</p></td>
+<td><p>ns単位の確実な応答</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU</p></td>
+<td><p>大量データの一括演算</p></td>
+<td><p>低遅延、I/O直結</p></td>
+</tr>
+<tr class="row-even"><td><p>FPGA</p></td>
+<td><p>低遅延、一定した応答時間、独自I/O</p></td>
+<td><p>開発工数、単価、複雑な制御</p></td>
+</tr>
+<tr class="row-odd"><td><p>ASIC</p></td>
+<td><p>量産時の単価、性能、電力</p></td>
+<td><p>初期費用、変更不可</p></td>
+</tr>
+</tbody>
+</table>
+<p>主な用途は、通信機器やSmartNIC、産業用のモーター制御や高速I/O、画像処理、ASICの試作などです。逆に、マイコンで間に合う処理なら、たいていマイコンのほうが楽です。</p>
+</section>
+<section id="id4">
+<h3>🟨 始めるなら<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>お持ちのボードでは、<strong>Tang Nano 9K</strong>が最初の一台に向いています。約8,600 LUTあり、USB接続だけで書き込めてLEDも載っています。iCESugar(iCE40)とColorlight i5(ECP5)は、オープンソースのYosys + nextpnrと相性が良く、規模が必要になったら約24,000 LUTのColorlight i5が使えます。</p>
+<p>課題は、次の順が進めやすいです。</p>
+<ol class="arabic simple">
+<li><p>Lチカ(カウンタ)</p></li>
+<li><p>UART送信(ステートマシン)</p></li>
+<li><p>UART受信(非同期入力の同期化)</p></li>
+<li><p>FIFO</p></li>
+<li><p>小さなRISC-V CPU</p></li>
+</ol>
+<p>検証には<strong>Verilator</strong>がおすすめです。VerilogをC++のクラスに変換するので、テストベンチをC++で書けます。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="d3ee76c1.html"><span class="label">‹ 前へ</span><span class="title">🟦 電子回路</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
