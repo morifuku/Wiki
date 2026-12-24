@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 Newral Networkについて解説して &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/3cade51b.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 埋め込みモデル" href="03eadd84.html" />
+    <link rel="prev" title="📙 Attension" href="dd79b157.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b520e0fb.html">🟪 AI用語集</a>
+    <span class="sep">»</span><a href="ad75a559.html">🟦 基礎</a>
+    <span class="sep">»</span><span class="current">📙 Newral Networkについて解説して</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (8)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (9)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b520e0fb.html">🟪 AI用語集 (21)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c9a16c3f.html">🟦 イメージ生成 (13)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="33ee0fa4.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b3c428.html">🟦 コマンド (1)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="ad75a559.html">🟦 基礎 (3)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="dd79b157.html">📙 Attension</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 Newral Networkについて解説して</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03eadd84.html">📙 埋め込みモデル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="81a7a571.html">🟦 推論エンジン (3)</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 Newral Networkについて解説して</a><ul>
+<li><a class="reference internal" href="#q-newral-network">🟩 Q: Newral Networkについて解説して</a><ul>
+<li><a class="reference internal" href="#id1">🟨 1. ニューロン</a></li>
+<li><a class="reference internal" href="#id2">🟨 2. 層を重ねる</a></li>
+<li><a class="reference internal" href="#id3">🟨 3. 学習</a></li>
+<li><a class="reference internal" href="#c-xor">🟨 4. C++での最小実装（XORの学習）</a></li>
+<li><a class="reference internal" href="#id4">🟨 5. 代表的な種類</a></li>
+<li><a class="reference internal" href="#id5">🟨 6. 注意点</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="newral-network">
+<h1>📙 Newral Networkについて解説して<a class="headerlink" href="#newral-network" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/24公開 2026/12/24更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/24</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-newral-network">
+<h2>🟩 Q: Newral Networkについて解説して<a class="headerlink" href="#q-newral-network" title="Link to this heading">¶</a></h2>
+<p>ニューラルネットワークの仕組みを、数式とC++の最小実装で解説します。先に、載せるコードの動作を確認します。</p>
+<p>ニューラルネットワーク（Neural Network、NN）は、<strong>大量の調整可能なパラメータを持つ関数</strong>です。プログラマがルールを書く代わりに、入力と正解の例を見せ、誤差が減るようにパラメータを自動調整します。脳の神経細胞がヒントになった名前ですが、実体は行列積と簡単な非線形関数の繰り返しです。</p>
+<section id="id1">
+<h3>🟨 1. ニューロン<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>1個のニューロンは、入力の重み付き和にバイアスを足し、活性化関数 <span class="math notranslate nohighlight">\(f\)</span> に通します。</p>
+<div class="math notranslate nohighlight">
+\[
+y = f\left(\sum_i w_i x_i + b\right)
+\]</div>
+<ul class="simple">
+<li><p><strong>重み <span class="math notranslate nohighlight">\(w\)</span></strong>：各入力をどれだけ重視するか</p></li>
+<li><p><strong>バイアス <span class="math notranslate nohighlight">\(b\)</span></strong>：反応しやすさのオフセット</p></li>
+<li><p><strong>活性化関数 <span class="math notranslate nohighlight">\(f\)</span></strong>：ReLU（<span class="math notranslate nohighlight">\(\max(0,x)\)</span>）、sigmoid、tanhなどの非線形関数</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>🟨 2. 層を重ねる<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>ニューロンを並べたものが層で、1層分の計算は行列で書けます。</p>
+<div class="math notranslate nohighlight">
+\[
+\mathbf{h} = f(W\mathbf{x} + \mathbf{b})
+\]</div>
+<p>これを「入力層 → 隠れ層 → 出力層」とつなぎます。隠れ層を多く重ねたものが<strong>ディープラーニング</strong>です。</p>
+<p>非線形関数は必須です。<span class="math notranslate nohighlight">\(W_2(W_1\mathbf{x})\)</span> は <span class="math notranslate nohighlight">\((W_2W_1)\mathbf{x}\)</span> と同じなので、線形のままでは何層重ねても1層分の表現力しかありません。例えばXORは1本の直線では分離できず、非線形の隠れ層があって初めて解けます。</p>
+</section>
+<section id="id3">
+<h3>🟨 3. 学習<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>次の4段階を繰り返します。</p>
+<ol class="arabic simple">
+<li><p><strong>順伝播</strong>：入力から出力を計算する</p></li>
+<li><p><strong>損失の計算</strong>：出力と正解のずれを1つの数値 <span class="math notranslate nohighlight">\(L\)</span> にする</p></li>
+<li><p><strong>逆伝播</strong>：連鎖律を使い、出力側から順に各重みの勾配 <span class="math notranslate nohighlight">\(\partial L/\partial w\)</span> を求める</p></li>
+<li><p><strong>更新</strong>：損失が減る方向へ重みを少し動かす（<span class="math notranslate nohighlight">\(\eta\)</span> は学習率）</p></li>
+</ol>
+<div class="math notranslate nohighlight">
+\[
+w \leftarrow w - \eta \frac{\partial L}{\partial w}
+\]</div>
+<p>逆伝播は途中の計算結果を使い回すので、パラメータが何億個あっても、全勾配を順伝播の数倍程度の計算量で求められます。</p>
+<p>学習後に順伝播だけを行うのが<strong>推論</strong>です。</p>
+</section>
+<section id="c-xor">
+<h3>🟨 4. C++での最小実装（XORの学習）<a class="headerlink" href="#c-xor" title="Link to this heading">¶</a></h3>
+<p>ライブラリなしで、上の4段階をそのまま書いたものです。</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cmath&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;random&gt;</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">constexpr</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">H</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w">                       </span><span class="c1">// 隠れ層のニューロン数</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">X</span><span class="p">[</span><span class="mi">4</span><span class="p">][</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{{</span><span class="mi">0</span><span class="p">,</span><span class="mi">0</span><span class="p">},{</span><span class="mi">0</span><span class="p">,</span><span class="mi">1</span><span class="p">},{</span><span class="mi">1</span><span class="p">,</span><span class="mi">0</span><span class="p">},{</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">}};</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">T</span><span class="p">[</span><span class="mi">4</span><span class="p">]</span><span class="w">    </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">};</span><span class="w">       </span><span class="c1">// XOR の正解</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">mt19937</span><span class="w"> </span><span class="n">rng</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">normal_distribution</span><span class="o">&lt;</span><span class="kt">double</span><span class="o">&gt;</span><span class="w"> </span><span class="n">N</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+
+<span class="w">    </span><span class="kt">double</span><span class="w"> </span><span class="n">W</span><span class="p">[</span><span class="n">H</span><span class="p">][</span><span class="mi">2</span><span class="p">],</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="n">H</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{},</span><span class="w"> </span><span class="n">V</span><span class="p">[</span><span class="n">H</span><span class="p">],</span><span class="w"> </span><span class="n">c</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w">    </span><span class="c1">// 重みとバイアス</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">H</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">W</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="p">(</span><span class="n">rng</span><span class="p">);</span><span class="w"> </span><span class="n">W</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="p">(</span><span class="n">rng</span><span class="p">);</span><span class="w"> </span><span class="n">V</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">N</span><span class="p">(</span><span class="n">rng</span><span class="p">);</span><span class="w"> </span><span class="p">}</span>
+
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.1</span><span class="p">;</span><span class="w">                     </span><span class="c1">// 学習率</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">epoch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">epoch</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">5000</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">epoch</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kt">double</span><span class="w"> </span><span class="n">loss</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+<span class="w">        </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mi">4</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// 1. 順伝播</span>
+<span class="w">            </span><span class="kt">double</span><span class="w"> </span><span class="n">h</span><span class="p">[</span><span class="n">H</span><span class="p">],</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c</span><span class="p">;</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">H</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="n">h</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">tanh</span><span class="p">(</span><span class="n">W</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">W</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="o">*</span><span class="n">X</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">b</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span>
+<span class="w">                </span><span class="n">z</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">V</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">[</span><span class="n">j</span><span class="p">];</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">exp</span><span class="p">(</span><span class="o">-</span><span class="n">z</span><span class="p">));</span><span class="w">   </span><span class="c1">// sigmoid</span>
+<span class="w">            </span><span class="c1">// 2. 損失（交差エントロピー）</span>
+<span class="w">            </span><span class="n">loss</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">T</span><span class="p">[</span><span class="n">n</span><span class="p">]</span><span class="o">*</span><span class="n">std</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">T</span><span class="p">[</span><span class="n">n</span><span class="p">])</span><span class="o">*</span><span class="n">std</span><span class="o">::</span><span class="n">log</span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+<span class="w">            </span><span class="c1">// 3. 逆伝播  4. 更新</span>
+<span class="w">            </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dz</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">T</span><span class="p">[</span><span class="n">n</span><span class="p">];</span><span class="w">                </span><span class="c1">// dL/dz</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">j</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">H</span><span class="p">;</span><span class="w"> </span><span class="o">++</span><span class="n">j</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">const</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">dh</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">V</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="mi">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">h</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="o">*</span><span class="n">h</span><span class="p">[</span><span class="n">j</span><span class="p">]);</span><span class="w">  </span><span class="c1">// tanh' = 1 - h^2</span>
+<span class="w">                </span><span class="n">V</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w">    </span><span class="o">-=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">h</span><span class="p">[</span><span class="n">j</span><span class="p">];</span>
+<span class="w">                </span><span class="n">W</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dh</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">X</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="mi">0</span><span class="p">];</span>
+<span class="w">                </span><span class="n">W</span><span class="p">[</span><span class="n">j</span><span class="p">][</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dh</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">X</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="mi">1</span><span class="p">];</span>
+<span class="w">                </span><span class="n">b</span><span class="p">[</span><span class="n">j</span><span class="p">]</span><span class="w">    </span><span class="o">-=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dh</span><span class="p">;</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">            </span><span class="n">c</span><span class="w"> </span><span class="o">-=</span><span class="w"> </span><span class="n">lr</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dz</span><span class="p">;</span>
+<span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">epoch</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">5000</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"%g xor %g = %.3f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">X</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">X</span><span class="p">[</span><span class="n">n</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span><span class="w"> </span><span class="n">y</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">epoch</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mi">1000</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">printf</span><span class="p">(</span><span class="s">"epoch %d loss %.4f</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">epoch</span><span class="p">,</span><span class="w"> </span><span class="n">loss</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">4</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">g++</span> <span class="pre">-std=c++17</span> <span class="pre">-O2</span></code> での実行結果（抜粋）です。XORのルールはどこにも書いていませんが、例だけから学習できています。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">epoch</span> <span class="mi">0</span> <span class="n">loss</span> <span class="mf">1.0267</span>
+<span class="n">epoch</span> <span class="mi">1000</span> <span class="n">loss</span> <span class="mf">0.0062</span>
+<span class="mi">0</span> <span class="n">xor</span> <span class="mi">0</span> <span class="o">=</span> <span class="mf">0.000</span>
+<span class="mi">0</span> <span class="n">xor</span> <span class="mi">1</span> <span class="o">=</span> <span class="mf">0.999</span>
+<span class="mi">1</span> <span class="n">xor</span> <span class="mi">0</span> <span class="o">=</span> <span class="mf">0.999</span>
+<span class="mi">1</span> <span class="n">xor</span> <span class="mi">1</span> <span class="o">=</span> <span class="mf">0.002</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>🟨 5. 代表的な種類<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>種類</p></th>
+<th class="head"><p>特徴</p></th>
+<th class="head"><p>主な用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MLP（全結合）</p></td>
+<td><p>全入力を全ニューロンに接続</p></td>
+<td><p>表形式データ、他モデルの部品</p></td>
+</tr>
+<tr class="row-odd"><td><p>CNN</p></td>
+<td><p>小さなフィルタを画像全体で共有</p></td>
+<td><p>画像認識、外観検査</p></td>
+</tr>
+<tr class="row-even"><td><p>RNN / LSTM</p></td>
+<td><p>内部状態を持ち、順に処理</p></td>
+<td><p>時系列、音声</p></td>
+</tr>
+<tr class="row-odd"><td><p>Transformer</p></td>
+<td><p>Attentionで要素間の関連を直接計算</p></td>
+<td><p>LLM、翻訳、画像生成</p></td>
+</tr>
+</tbody>
+</table>
+<p>ChatGPTやClaudeのようなLLMは、Transformerを大規模にしたものです。</p>
+</section>
+<section id="id5">
+<h3>🟨 6. 注意点<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>過学習</strong>：訓練データを丸暗記し、未知のデータに弱くなります。学習に使わない検証データで確認し、データ追加や正則化で抑えます。</p></li>
+<li><p><strong>勾配消失</strong>：層が深いと勾配が小さくなり、学習が進みにくくなります。ReLU、残差接続、正規化で緩和します。</p></li>
+<li><p><strong>説明しにくさ</strong>：判断の根拠が多数の重みに分散しているため、理由を追いにくくなります。</p></li>
+<li><p><strong>計算量</strong>：処理の大半は並列化しやすい行列積なので、GPUが向いています。</p></li>
+</ul>
+<p>次に掘り下げるなら、<strong>逆伝播の数式の導出</strong>か、<strong>TransformerのAttention</strong>がおすすめです。</p>
+<p>👉 <a class="reference internal" href="dd79b157.html"><span class="std std-doc">Attention</span></a></p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="dd79b157.html"><span class="label">‹ 前へ</span><span class="title">📙 Attension</span></a>
+      <a class="next" href="03eadd84.html"><span class="label">次へ ›</span><span class="title">📙 埋め込みモデル</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
