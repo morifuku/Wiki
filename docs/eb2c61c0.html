@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📗 OAI Full Stack 5G-NR RF 構築ログ &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/eb2c61c0.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📗 OpenShift環境でCNFをビルドする" href="f8e59f38.html" />
+    <link rel="prev" title="📗 OAI Full Stack 5G-NR RF シミュレーション" href="8d8bf6a9.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="f1fc17b1.html">🟪 5Gラボ構築</a>
+    <span class="sep">»</span><a href="064200a8.html">🟦 Durantaプロジェクト</a>
+    <span class="sep">»</span><span class="current">📗 OAI Full Stack 5G-NR RF 構築ログ</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (22)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (8)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (10)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="064200a8.html">🟦 Durantaプロジェクト (4)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="e0b57fe0.html">📙 概要</a></li>
+<li class="toctree-l3"><a class="reference internal" href="8d8bf6a9.html">📗 OAI Full Stack 5G-NR RF シミュレーション</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 OAI Full Stack 5G-NR RF 構築ログ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="f8e59f38.html">📗 OpenShift環境でCNFをビルドする</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="018996a8.html">🟦 OpenShift SNO環境構築 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="e5958488.html">🟦 RWN構成の5Gラボ構築 (3)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 用語集 (22)</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📗 OAI Full Stack 5G-NR RF 構築ログ</a><ul>
+<li><a class="reference internal" href="#docker-ce">🟩 Docker-ceをインストール</a></li>
+<li><a class="reference internal" href="#dockerhubcontainer-network-function-cnf">🟩 DockerHubからContainer Network Function (CNF) 取得と確認</a></li>
+<li><a class="reference internal" href="#docker-composecnf">🟩 Docker composeでCNFを起動する</a><ul>
+<li><a class="reference internal" href="#amfsmfupfdn">🟨 AMF、SMF、UPF、DNの起動</a></li>
+<li><a class="reference internal" href="#id1">🟨 起動確認</a></li>
+<li><a class="reference internal" href="#rfsim5g-publicrfsim5g-traffic">🟨 rfsim5g-publicとrfsim5g-trafficのブリッジもできている</a></li>
+<li><a class="reference internal" href="#gnb">🟨 gNBの起動</a></li>
+<li><a class="reference internal" href="#nr-ue">🟨 NR-UEの起動</a></li>
+<li><a class="reference internal" href="#id2">🟨 NR-UEの中に入ってみる</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="oai-full-stack-5g-nr-rf">
+<h1>📗 OAI Full Stack 5G-NR RF 構築ログ<a class="headerlink" href="#oai-full-stack-5g-nr-rf" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/26公開 2026/12/26更新</p>
+<section id="docker-ce">
+<h2>🟩 Docker-ceをインストール<a class="headerlink" href="#docker-ce" title="Link to this heading">¶</a></h2>
+<p>以下のようにClaudeにお任せ</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span><span class="o">-</span><span class="n">ceをセットアップして</span>
+</pre></div>
+</div>
+</section>
+<section id="dockerhubcontainer-network-function-cnf">
+<h2>🟩 DockerHubからContainer Network Function (CNF) 取得と確認<a class="headerlink" href="#dockerhubcontainer-network-function-cnf" title="Link to this heading">¶</a></h2>
+<p>DockerHubでアカウントを作成してから、CNFをダウンロードする。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker login -u hogehoge
+Password: ******
+$ docker pull mysql:9.6
+$ docker pull oaisoftwarealliance/oai-amf:v2.2.2
+$ docker pull oaisoftwarealliance/oai-smf:v2.2.2
+$ docker pull oaisoftwarealliance/oai-upf:v2.2.2
+$ docker pull oaisoftwarealliance/trf-gen-cn5g:latest
+$ docker pull oaisoftwarealliance/oai-gnb:develop
+$ docker pull oaisoftwarealliance/oai-nr-ue:develop
+
+$ docker image ls
+IMAGE                                     ID             DISK USAGE   CONTENT SIZE   EXTRA
+busybox:latest                            850f8d5ddea5        6.8MB         2.23MB        
+hello-world:latest                        8c1bdbe92e92       25.9kB         9.49kB        
+mysql:9.6                                 c5df04bee1a4       1.27GB          283MB        
+oaisoftwarealliance/oai-amf:v2.2.2        2935c9a8b472        269MB         66.7MB        
+oaisoftwarealliance/oai-gnb:develop       1bf4f854fc11        774MB          190MB        
+oaisoftwarealliance/oai-nr-ue:develop     3fb1e6c11672        721MB          179MB        
+oaisoftwarealliance/oai-smf:v2.2.2        6f7a499255d0        264MB         64.9MB        
+oaisoftwarealliance/oai-upf:v2.2.2        4ebdb0f7b5e4        416MB          104MB        
+oaisoftwarealliance/trf-gen-cn5g:latest   3f9ab2e401d2        370MB         84.4MB 
+</pre></div>
+</div>
+</section>
+<section id="docker-composecnf">
+<h2>🟩 Docker composeでCNFを起動する<a class="headerlink" href="#docker-composecnf" title="Link to this heading">¶</a></h2>
+<section id="amfsmfupfdn">
+<h3>🟨 AMF、SMF、UPF、DNの起動<a class="headerlink" href="#amfsmfupfdn" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>$ OAIは、OAIをcloneした場所</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">docker-compose</span></code> コマンドは、<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span></code> になっている</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cd $OAI/ci-scripts/yaml_files/5g_rfsimulator
+$ docker compose up -d mysql oai-amf oai-smf oai-upf oai-ext-dn
+[+] up 7/7
+ ✔ Network rfsim5g-oai-public-net  Created                                                                                                                                               
+ ✔ Network rfsim5g-oai-traffic-net Created                                                                                                                                               
+ ✔ Container rfsim5g-mysql         Started                                                                                                                                               
+ ✔ Container rfsim5g-oai-amf       Started                                                                                                                                               
+ ✔ Container rfsim5g-oai-smf       Started                                                                                                                                               
+ ✔ Container rfsim5g-oai-upf       Started                                                                                                                                               
+ ✔ Container rfsim5g-oai-ext-dn    Started                                                                                                                                               
+</pre></div>
+</div>
+</section>
+<section id="id1">
+<h3>🟨 起動確認<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>AMF、SMF、UPF、DNのCNFが起動している。mysqlは認証系のCNFを代替したもの</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose ps -a
+NAME                 IMAGE                                     COMMAND                  SERVICE      CREATED              STATUS                        PORTS
+rfsim5g-mysql        mysql:9.6                                 "docker-entrypoint.s…"   mysql        About a minute ago   Up About a minute (healthy)   3306/tcp, 33060/tcp
+rfsim5g-oai-amf      oaisoftwarealliance/oai-amf:v2.2.2        "/openair-amf/bin/oa…"   oai-amf      About a minute ago   Up About a minute (healthy)   80/tcp, 5342-5344/tcp, 9090/tcp, 38412/sctp
+rfsim5g-oai-ext-dn   oaisoftwarealliance/trf-gen-cn5g:latest   "/bin/bash -c ' ipta…"   oai-ext-dn   About a minute ago   Up About a minute (healthy)   
+rfsim5g-oai-smf      oaisoftwarealliance/oai-smf:v2.2.2        "/openair-smf/bin/oa…"   oai-smf      About a minute ago   Up About a minute (healthy)   80/tcp, 5342-5344/tcp, 9090/tcp, 8805/udp
+rfsim5g-oai-upf      oaisoftwarealliance/oai-upf:v2.2.2        "sh /openair-upf/bin…"   oai-upf      About a minute ago   Up About a minute (healthy)   2152/udp, 8805/udp, 5342-5344/tcp
+</pre></div>
+</div>
+</section>
+<section id="rfsim5g-publicrfsim5g-traffic">
+<h3>🟨 rfsim5g-publicとrfsim5g-trafficのブリッジもできている<a class="headerlink" href="#rfsim5g-publicrfsim5g-traffic" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ifconfig
+docker0: flags=4099&lt;UP,BROADCAST,MULTICAST&gt;  mtu 1500
+        inet 172.17.0.1  netmask 255.255.0.0  broadcast 172.17.255.255
+        inet6 fe80::25:64ff:feb7:cefa  prefixlen 64  scopeid 0x20&lt;link&gt;
+        ether 02:25:64:b7:ce:fa  txqueuelen 0  (Ethernet)
+        RX packets 48  bytes 2750 (2.7 KB)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 74  bytes 547988 (547.9 KB)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0  
+
+rfsim5g-public: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu 1500
+        inet 192.168.71.129  netmask 255.255.255.192  broadcast 192.168.71.191
+        inet6 fe80::c81c:d4ff:fe93:c69e  prefixlen 64  scopeid 0x20&lt;link&gt;
+        ether ca:1c:d4:93:c6:9e  txqueuelen 0  (Ethernet)
+        RX packets 13  bytes 364 (364.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 5  bytes 526 (526.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+rfsim5g-traffic: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu 1500
+        inet 192.168.72.129  netmask 255.255.255.192  broadcast 192.168.72.191
+        inet6 fe80::acf0:a8ff:fe98:a512  prefixlen 64  scopeid 0x20&lt;link&gt;
+        ether ae:f0:a8:98:a5:12  txqueuelen 0  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+</pre></div>
+</div>
+</section>
+<section id="gnb">
+<h3>🟨 gNBの起動<a class="headerlink" href="#gnb" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose up -d oai-gnb
+[+] up 6/6
+ ✔ Container rfsim5g-oai-ext-dn Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-upf    Running                                                                                                                                                  
+ ✔ Container rfsim5g-mysql      Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-smf    Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-amf    Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-gnb    Started                                                                                                                                                  
+
+$ docker compose up -d oai-cu
+no such service: oai-cu ▶︎無視してよい
+$ docker compose up -d oai-du
+no such service: oai-du ▶︎無視してよい
+ $ docker compose ps -a
+NAME                 IMAGE                                     COMMAND                  SERVICE      CREATED          STATUS                    PORTS
+rfsim5g-mysql        mysql:9.6                                 "docker-entrypoint.s…"   mysql        10 minutes ago   Up 10 minutes (healthy)   3306/tcp, 33060/tcp
+rfsim5g-oai-amf      oaisoftwarealliance/oai-amf:v2.2.2        "/openair-amf/bin/oa…"   oai-amf      10 minutes ago   Up 10 minutes (healthy)   80/tcp, 5342-5344/tcp, 9090/tcp, 38412/sctp
+rfsim5g-oai-ext-dn   oaisoftwarealliance/trf-gen-cn5g:latest   "/bin/bash -c ' ipta…"   oai-ext-dn   10 minutes ago   Up 10 minutes (healthy)   
+rfsim5g-oai-gnb      oaisoftwarealliance/oai-gnb:develop       "/tini -v -- /opt/oa…"   oai-gnb      5 minutes ago    Up 5 minutes (healthy)    
+rfsim5g-oai-smf      oaisoftwarealliance/oai-smf:v2.2.2        "/openair-smf/bin/oa…"   oai-smf      10 minutes ago   Up 10 minutes (healthy)   80/tcp, 5342-5344/tcp, 9090/tcp, 8805/udp
+rfsim5g-oai-upf      oaisoftwarealliance/oai-upf:v2.2.2        "sh /openair-upf/bin…"   oai-upf      10 minutes ago   Up 10 minutes (healthy)   2152/udp, 8805/udp, 5342-5344/tcp
+root@pc22b:~/openairinterface5g/ci-scripts/yaml_files/5g_rfsimulator# 
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>CU+DUの分離型ではないので、gNBが1つ上がっている。CUとDUの起動は失敗するが無視してよい。</p></li>
+</ul>
+</section>
+<section id="nr-ue">
+<h3>🟨 NR-UEの起動<a class="headerlink" href="#nr-ue" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose up -d oai-nr-ue
+[+] up 7/7
+ ✔ Container rfsim5g-oai-upf    Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-amf    Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-ext-dn Running                                                                                                                                                  
+ ✔ Container rfsim5g-mysql      Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-gnb    Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-smf    Running                                                                                                                                                  
+ ✔ Container rfsim5g-oai-nr-ue  Started                                                                                                                                                  
+</pre></div>
+</div>
+</section>
+<section id="id2">
+<h3>🟨 NR-UEの中に入ってみる<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>GTPのトンネルを経由して、DNの世界に直結しているように見えている（はず）</p></li>
+<li><p>ここで <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">client</span></code> を起動して、DNにある <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">server</span></code> と通信を楽しむ（はず）</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
+<span class="n">root</span><span class="nd">@pc22b</span><span class="p">:</span><span class="o">~/</span><span class="n">openairinterface5g</span><span class="o">/</span><span class="n">ci</span><span class="o">-</span><span class="n">scripts</span><span class="o">/</span><span class="n">yaml_files</span><span class="o">/</span><span class="mi">5</span><span class="n">g_rfsimulator</span><span class="c1"># docker exec -it rfsim5g-oai-nr-ue /bin/bash</span>
+<span class="n">root</span><span class="o">@</span><span class="mi">58</span><span class="n">d6305a5522</span><span class="p">:</span><span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">oai</span><span class="o">-</span><span class="n">nr</span><span class="o">-</span><span class="n">ue</span><span class="c1"># ifconfig</span>
+<span class="n">eth0</span><span class="p">:</span> <span class="n">flags</span><span class="o">=</span><span class="mi">4163</span><span class="o">&lt;</span><span class="n">UP</span><span class="p">,</span><span class="n">BROADCAST</span><span class="p">,</span><span class="n">RUNNING</span><span class="p">,</span><span class="n">MULTICAST</span><span class="o">&gt;</span>  <span class="n">mtu</span> <span class="mi">1500</span>
+        <span class="n">inet</span> <span class="mf">192.168.71.150</span>  <span class="n">netmask</span> <span class="mf">255.255.255.192</span>  <span class="n">broadcast</span> <span class="mf">192.168.71.191</span>
+        <span class="n">ether</span> <span class="mi">7</span><span class="n">a</span><span class="p">:</span><span class="n">b5</span><span class="p">:</span><span class="mi">80</span><span class="p">:</span><span class="n">e3</span><span class="p">:</span><span class="n">f8</span><span class="p">:</span><span class="mi">28</span>  <span class="n">txqueuelen</span> <span class="mi">0</span>  <span class="p">(</span><span class="n">Ethernet</span><span class="p">)</span>
+        <span class="n">RX</span> <span class="n">packets</span> <span class="mi">4319751</span>  <span class="nb">bytes</span> <span class="mi">76745923070</span> <span class="p">(</span><span class="mf">76.7</span> <span class="n">GB</span><span class="p">)</span>
+        <span class="n">RX</span> <span class="n">errors</span> <span class="mi">0</span>  <span class="n">dropped</span> <span class="mi">0</span>  <span class="n">overruns</span> <span class="mi">0</span>  <span class="n">frame</span> <span class="mi">0</span>
+        <span class="n">TX</span> <span class="n">packets</span> <span class="mi">4053781</span>  <span class="nb">bytes</span> <span class="mi">76729944750</span> <span class="p">(</span><span class="mf">76.7</span> <span class="n">GB</span><span class="p">)</span>
+        <span class="n">TX</span> <span class="n">errors</span> <span class="mi">0</span>  <span class="n">dropped</span> <span class="mi">0</span> <span class="n">overruns</span> <span class="mi">0</span>  <span class="n">carrier</span> <span class="mi">0</span>  <span class="n">collisions</span> <span class="mi">0</span>
+
+<span class="n">lo</span><span class="p">:</span> <span class="n">flags</span><span class="o">=</span><span class="mi">73</span><span class="o">&lt;</span><span class="n">UP</span><span class="p">,</span><span class="n">LOOPBACK</span><span class="p">,</span><span class="n">RUNNING</span><span class="o">&gt;</span>  <span class="n">mtu</span> <span class="mi">65536</span>
+        <span class="n">inet</span> <span class="mf">127.0.0.1</span>  <span class="n">netmask</span> <span class="mf">255.0.0.0</span>
+        <span class="n">inet6</span> <span class="p">::</span><span class="mi">1</span>  <span class="n">prefixlen</span> <span class="mi">128</span>  <span class="n">scopeid</span> <span class="mh">0x10</span><span class="o">&lt;</span><span class="n">host</span><span class="o">&gt;</span>
+        <span class="n">loop</span>  <span class="n">txqueuelen</span> <span class="mi">1000</span>  <span class="p">(</span><span class="n">Local</span> <span class="n">Loopback</span><span class="p">)</span>
+        <span class="n">RX</span> <span class="n">packets</span> <span class="mi">0</span>  <span class="nb">bytes</span> <span class="mi">0</span> <span class="p">(</span><span class="mf">0.0</span> <span class="n">B</span><span class="p">)</span>
+        <span class="n">RX</span> <span class="n">errors</span> <span class="mi">0</span>  <span class="n">dropped</span> <span class="mi">0</span>  <span class="n">overruns</span> <span class="mi">0</span>  <span class="n">frame</span> <span class="mi">0</span>
+        <span class="n">TX</span> <span class="n">packets</span> <span class="mi">0</span>  <span class="nb">bytes</span> <span class="mi">0</span> <span class="p">(</span><span class="mf">0.0</span> <span class="n">B</span><span class="p">)</span>
+        <span class="n">TX</span> <span class="n">errors</span> <span class="mi">0</span>  <span class="n">dropped</span> <span class="mi">0</span> <span class="n">overruns</span> <span class="mi">0</span>  <span class="n">carrier</span> <span class="mi">0</span>  <span class="n">collisions</span> <span class="mi">0</span>
+
+<span class="n">oaitun_ue1</span><span class="p">:</span> <span class="n">flags</span><span class="o">=</span><span class="mi">209</span><span class="o">&lt;</span><span class="n">UP</span><span class="p">,</span><span class="n">POINTOPOINT</span><span class="p">,</span><span class="n">RUNNING</span><span class="p">,</span><span class="n">NOARP</span><span class="o">&gt;</span>  <span class="n">mtu</span> <span class="mi">1500</span>
+        <span class="n">inet</span> <span class="mf">12.1.1.2</span>  <span class="n">netmask</span> <span class="mf">255.255.255.255</span>  <span class="n">destination</span> <span class="mf">12.1.1.2</span>
+        <span class="n">unspec</span> <span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span><span class="o">-</span><span class="mi">00</span>  <span class="n">txqueuelen</span> <span class="mi">500</span>  <span class="p">(</span><span class="n">UNSPEC</span><span class="p">)</span>
+        <span class="n">RX</span> <span class="n">packets</span> <span class="mi">0</span>  <span class="nb">bytes</span> <span class="mi">0</span> <span class="p">(</span><span class="mf">0.0</span> <span class="n">B</span><span class="p">)</span>
+        <span class="n">RX</span> <span class="n">errors</span> <span class="mi">0</span>  <span class="n">dropped</span> <span class="mi">0</span>  <span class="n">overruns</span> <span class="mi">0</span>  <span class="n">frame</span> <span class="mi">0</span>
+        <span class="n">TX</span> <span class="n">packets</span> <span class="mi">0</span>  <span class="nb">bytes</span> <span class="mi">0</span> <span class="p">(</span><span class="mf">0.0</span> <span class="n">B</span><span class="p">)</span>
+        <span class="n">TX</span> <span class="n">errors</span> <span class="mi">0</span>  <span class="n">dropped</span> <span class="mi">0</span> <span class="n">overruns</span> <span class="mi">0</span>  <span class="n">carrier</span> <span class="mi">0</span>  <span class="n">collisions</span> <span class="mi">0</span>
+
+<span class="n">root</span><span class="o">@</span><span class="mi">58</span><span class="n">d6305a5522</span><span class="p">:</span><span class="o">/</span><span class="n">opt</span><span class="o">/</span><span class="n">oai</span><span class="o">-</span><span class="n">nr</span><span class="o">-</span><span class="n">ue</span><span class="c1"># exit</span>
+<span class="n">exit</span>
+</pre></div>
+</div>
+<p>以下、準備中</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="8d8bf6a9.html"><span class="label">‹ 前へ</span><span class="title">📗 OAI Full Stack 5G-NR RF シミュレーション</span></a>
+      <a class="next" href="f8e59f38.html"><span class="label">次へ ›</span><span class="title">📗 OpenShift環境でCNFをビルドする</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
