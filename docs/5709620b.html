@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>📗 ピンマップ &#8212; Llama in Bliss</title>
+    <title>📗 Tang Nano 9Kピンマップ &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
@@ -15,7 +15,7 @@
     <script src="_static/translations.js?v=4755f45a"></script>
     <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
     <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
-    <link rel="canonical" href="https://wiki.morifuku.net/4f73b826.html" />
+    <link rel="canonical" href="https://wiki.morifuku.net/5709620b.html" />
     <link rel="icon" href="_static/llama.ico"/>
     <link rel="index" title="索引" href="genindex.html" />
     <link rel="search" title="検索" href="search.html" />
@@ -41,7 +41,7 @@
     <a href="index.html">ホーム</a>
     <span class="sep">»</span><a href="b953ef3b.html">🟪 FPGA回路生成AI</a>
     <span class="sep">»</span><a href="fc6f4c95.html">🟦 FPGAにNeural Networkを形成する</a>
-    <span class="sep">»</span><span class="current">📗 ピンマップ</span>
+    <span class="sep">»</span><span class="current">📗 Tang Nano 9Kピンマップ</span>
   </nav>
 </header>
 <div class="page">
@@ -68,7 +68,7 @@
 <li class="toctree-l3"><a class="reference internal" href="0e99f033.html">📙 実装概要</a></li>
 <li class="toctree-l3"><a class="reference internal" href="7d35f25d.html">📙 メカ概要</a></li>
 <li class="toctree-l3"><a class="reference internal" href="6e6d0821.html">📙 回路図</a></li>
-<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 ピンマップ</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📗 Tang Nano 9Kピンマップ</a></li>
 </ul>
 </li>
 </ul>
@@ -83,8 +83,8 @@
 <nav class="pagetoc" aria-labelledby="pagetoc-label">
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
-<li><a class="reference internal" href="#">📗 ピンマップ</a><ul>
-<li><a class="reference internal" href="#id2">🟨 外観</a></li>
+<li><a class="reference internal" href="#">📗 Tang Nano 9Kピンマップ</a><ul>
+<li><a class="reference internal" href="#id1">🟨 外観</a></li>
 </ul>
 </li>
 </ul>
@@ -94,12 +94,66 @@
   <div class="content">
   <main class="body" role="main">
     
-  <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>📗 ピンマップ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+  <section class="tex2jax_ignore mathjax_ignore" id="tang-nano-9k">
+<h1>📗 Tang Nano 9Kピンマップ<a class="headerlink" href="#tang-nano-9k" title="Link to this heading">¶</a></h1>
 <p class="page-dates">2026/12/26公開 2026/12/26更新</p>
-<p><img alt="" src="_images/91a284579a93.png" style="width: 1025px;" /></p>
-<section id="id2">
-<h2>🟨 外観<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<p>使用するピンは以下だけとなる。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>PIN#</p></th>
+<th class="head"><p>NAME</p></th>
+<th class="head"><p>Note</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>25</p></td>
+<td><p>IOB8A</p></td>
+<td><p>SCLK</p></td>
+</tr>
+<tr class="row-odd"><td><p>26</p></td>
+<td><p>IOB8B</p></td>
+<td><p>MISO</p></td>
+</tr>
+<tr class="row-even"><td><p>27</p></td>
+<td><p>IOB11A</p></td>
+<td><p>MOSI</p></td>
+</tr>
+<tr class="row-odd"><td><p>28</p></td>
+<td><p>IOB11B</p></td>
+<td><p>CS_n</p></td>
+</tr>
+<tr class="row-even"><td><p>29</p></td>
+<td><p>IOB13A</p></td>
+<td><p>PWM A</p></td>
+</tr>
+<tr class="row-odd"><td><p>30</p></td>
+<td><p>IOB13B</p></td>
+<td><p>PWM B</p></td>
+</tr>
+<tr class="row-even"><td><p>-</p></td>
+<td><p>5V</p></td>
+<td><p>USBからの電源供給があるときは電源出力端子、ないときは外部電源入力端子となる※</p></td>
+</tr>
+<tr class="row-odd"><td><p>-</p></td>
+<td><p>GND</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>-</p></td>
+<td><p>3V3</p></td>
+<td><p>電源供給元がどちらであっても電源出力端子（入力禁止）</p></td>
+</tr>
+<tr class="row-odd"><td><p>※ USBと外部電源を同時に接続しないこと</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><img alt="" src="_images/91a284579a93.png" style="width: 1025px;" /></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<section id="id1">
+<h2>🟨 外観<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p><img alt="" src="_images/038c06fcae11.png" style="width: 970px;" /></p>
 </section>
 </section>
