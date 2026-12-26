@@ -151,13 +151,13 @@ oaisoftwarealliance/trf-gen-cn5g:latest   3f9ab2e401d2        370MB         84.4
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cd $OAI/ci-scripts/yaml_files/5g_rfsimulator
 $ docker compose up -d mysql oai-amf oai-smf oai-upf oai-ext-dn
 [+] up 7/7
- ✔ Network rfsim5g-oai-public-net  Created                                                                                                                                               
- ✔ Network rfsim5g-oai-traffic-net Created                                                                                                                                               
- ✔ Container rfsim5g-mysql         Started                                                                                                                                               
- ✔ Container rfsim5g-oai-amf       Started                                                                                                                                               
- ✔ Container rfsim5g-oai-smf       Started                                                                                                                                               
- ✔ Container rfsim5g-oai-upf       Started                                                                                                                                               
- ✔ Container rfsim5g-oai-ext-dn    Started                                                                                                                                               
+ ✔ Network rfsim5g-oai-public-net  Created
+ ✔ Network rfsim5g-oai-traffic-net Created
+ ✔ Container rfsim5g-mysql         Started
+ ✔ Container rfsim5g-oai-amf       Started
+ ✔ Container rfsim5g-oai-smf       Started
+ ✔ Container rfsim5g-oai-upf       Started
+ ✔ Container rfsim5g-oai-ext-dn    Started
 </pre></div>
 </div>
 </section>
@@ -212,12 +212,12 @@ rfsim5g-traffic: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu 1500
 <h3>🟨 gNBの起動<a class="headerlink" href="#gnb" title="Link to this heading">¶</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose up -d oai-gnb
 [+] up 6/6
- ✔ Container rfsim5g-oai-ext-dn Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-upf    Running                                                                                                                                                  
- ✔ Container rfsim5g-mysql      Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-smf    Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-amf    Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-gnb    Started                                                                                                                                                  
+ ✔ Container rfsim5g-oai-ext-dn Running
+ ✔ Container rfsim5g-oai-upf    Running
+ ✔ Container rfsim5g-mysql      Running
+ ✔ Container rfsim5g-oai-smf    Running
+ ✔ Container rfsim5g-oai-amf    Running
+ ✔ Container rfsim5g-oai-gnb    Started
 
 $ docker compose up -d oai-cu
 no such service: oai-cu ▶︎無視してよい
@@ -242,13 +242,13 @@ root@pc22b:~/openairinterface5g/ci-scripts/yaml_files/5g_rfsimulator#
 <h3>🟨 NR-UEの起動<a class="headerlink" href="#nr-ue" title="Link to this heading">¶</a></h3>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose up -d oai-nr-ue
 [+] up 7/7
- ✔ Container rfsim5g-oai-upf    Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-amf    Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-ext-dn Running                                                                                                                                                  
- ✔ Container rfsim5g-mysql      Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-gnb    Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-smf    Running                                                                                                                                                  
- ✔ Container rfsim5g-oai-nr-ue  Started                                                                                                                                                  
+ ✔ Container rfsim5g-oai-upf    Running
+ ✔ Container rfsim5g-oai-amf    Running
+ ✔ Container rfsim5g-oai-ext-dn Running
+ ✔ Container rfsim5g-mysql      Running
+ ✔ Container rfsim5g-oai-gnb    Running
+ ✔ Container rfsim5g-oai-smf    Running
+ ✔ Container rfsim5g-oai-nr-ue  Started
 </pre></div>
 </div>
 </section>
