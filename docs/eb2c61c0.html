@@ -83,10 +83,8 @@
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
 <li><a class="reference internal" href="#">📗 OAI Full Stack 5G-NR RF 構築ログ解説</a><ul>
-<li><a class="reference internal" href="#docker-ce">🟩 Docker-ceをインストール</a><ul>
-<li><a class="reference internal" href="#yaml">YAMLファイルをコピーして、作業場所に移動</a></li>
-</ul>
-</li>
+<li><a class="reference internal" href="#docker-ce">🟩 Docker-ceをインストール</a></li>
+<li><a class="reference internal" href="#yaml">🟩 YAMLファイルをコピーして、作業場所に移動</a></li>
 <li><a class="reference internal" href="#dockerhubcontainer-network-function-cnf">🟩 DockerHubからContainer Network Function (CNF) 取得と確認</a></li>
 <li><a class="reference internal" href="#docker-composecnfbridgecreate">🟩 Docker composeでCNFとbridgeをcreateする</a><ul>
 <li><a class="reference internal" href="#rfsim5g-publicrfsim5g-traffic">🟨 rfsim5g-publicとrfsim5g-trafficのブリッジもできている</a></li>
@@ -122,20 +120,22 @@
 <p class="page-dates">2026/12/26公開 2026/12/27更新</p>
 <section id="docker-ce">
 <h2>🟩 Docker-ceをインストール<a class="headerlink" href="#docker-ce" title="Link to this heading">¶</a></h2>
-<p>以下のようにClaudeにお任せ</p>
+<p>以下のプロンプトでClaudeにインストールしてもらう。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span><span class="o">-</span><span class="n">ceをセットアップして</span>
 </pre></div>
 </div>
+<p>OAIのリポジトリをクローンする。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ git clone https://github.com/duranta-project/openairinterface5g.git
+</pre></div>
+</div>
+</section>
 <section id="yaml">
-<h3>YAMLファイルをコピーして、作業場所に移動<a class="headerlink" href="#yaml" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>$ OAIは、OAIをcloneした場所</p></li>
-</ul>
+<h2>🟩 YAMLファイルをコピーして、作業場所に移動<a class="headerlink" href="#yaml" title="Link to this heading">¶</a></h2>
+<p>$OAIは、OAIをcloneした場所。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cp -r $OAI$/ci-scripts .
 $ cd ci-scripts/yaml_files/5g_rfsimulator
 </pre></div>
 </div>
-</section>
 </section>
 <section id="dockerhubcontainer-network-function-cnf">
 <h2>🟩 DockerHubからContainer Network Function (CNF) 取得と確認<a class="headerlink" href="#dockerhubcontainer-network-function-cnf" title="Link to this heading">¶</a></h2>
