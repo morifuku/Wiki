@@ -191,10 +191,10 @@ rfsim5g-traffic: flags=4099&lt;UP,BROADCAST,MULTICAST&gt;  mtu 1500
 <section id="bridgetcpdump">
 <h2>🟩 別ターミナルで、bridgeをtcpdump開始<a class="headerlink" href="#bridgetcpdump" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ターミナルA: 制御系 (SBI, N4/PFCP, MySQL, 後でgNBのN2/N3)</span>
-<span class="n">tcpdump</span> <span class="o">-</span><span class="n">i</span> <span class="n">rfsim5g</span><span class="o">-</span><span class="n">public</span> <span class="o">-</span><span class="n">nn</span> <span class="o">-</span><span class="n">s0</span> <span class="o">-</span><span class="n">U</span> <span class="o">-</span><span class="n">Z</span> <span class="n">root</span> <span class="o">-</span><span class="n">w</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">pcap</span> <span class="ow">not</span> <span class="n">tcp</span> <span class="n">port</span> <span class="mi">4043</span>
+<span class="c1"># tcpdump -i rfsim5g-public -nn -s0 -U -Z root -w /tmp/public.pcap not tcp port 4043</span>
 
 <span class="c1"># ターミナルB: N6側 (UPF - ext-dn)</span>
-<span class="n">tcpdump</span> <span class="o">-</span><span class="n">i</span> <span class="n">rfsim5g</span><span class="o">-</span><span class="n">traffic</span> <span class="o">-</span><span class="n">nn</span> <span class="o">-</span><span class="n">s0</span> <span class="o">-</span><span class="n">U</span> <span class="o">-</span><span class="n">Z</span> <span class="n">root</span> <span class="o">-</span><span class="n">w</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">traffic</span><span class="o">.</span><span class="n">pcap</span> <span class="ow">not</span> <span class="n">tcp</span> <span class="n">port</span> <span class="mi">4043</span>
+<span class="c1"># tcpdump -i rfsim5g-traffic -nn -s0 -U -Z root -w /tmp/traffic.pcap not tcp port 4043</span>
 </pre></div>
 </div>
 <p>無線IQデータ (TCP 4043) が大量に流れるので取らないようにする。gNBとUEの間の「電波」をTCPで送っているので、通信していなくても流れ続ける。</p>
@@ -253,7 +253,6 @@ rfsim5g-oai-ext-dn   oaisoftwarealliance/trf-gen-cn5g:latest   "/bin/bash -c ' i
 rfsim5g-oai-gnb      oaisoftwarealliance/oai-gnb:develop       "/tini -v -- /opt/oa…"   oai-gnb      5 minutes ago    Up 5 minutes (healthy)    
 rfsim5g-oai-smf      oaisoftwarealliance/oai-smf:v2.2.2        "/openair-smf/bin/oa…"   oai-smf      10 minutes ago   Up 10 minutes (healthy)   80/tcp, 5342-5344/tcp, 9090/tcp, 8805/udp
 rfsim5g-oai-upf      oaisoftwarealliance/oai-upf:v2.2.2        "sh /openair-upf/bin…"   oai-upf      10 minutes ago   Up 10 minutes (healthy)   2152/udp, 8805/udp, 5342-5344/tcp
-root@pc22b:~/openairinterface5g/ci-scripts/yaml_files/5g_rfsimulator# 
 </pre></div>
 </div>
 <ul class="simple">
@@ -332,7 +331,7 @@ exit
 <section id="pcap">
 <h2>🟩 PCAP確認<a class="headerlink" href="#pcap" title="Link to this heading">¶</a></h2>
 <p>取得したpcapを確認する</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">root</span><span class="nd">@pc22b</span><span class="p">:</span><span class="o">~/</span><span class="n">Stage</span><span class="o">/</span><span class="n">OAI</span><span class="o">.</span><span class="n">docker</span><span class="nd">@pc22b</span><span class="o">/</span><span class="n">ci</span><span class="o">-</span><span class="n">scripts</span><span class="o">/</span><span class="n">yaml_files</span><span class="o">/</span><span class="mi">5</span><span class="n">g_rfsimulator</span><span class="c1"># ll -h /tmp/*.pcap</span>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ll -h /tmp/*.pcap</span>
 <span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span>  <span class="mi">25</span><span class="n">K</span> <span class="n">Dec</span> <span class="mi">27</span> <span class="mi">01</span><span class="p">:</span><span class="mi">16</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">pcap</span>
 <span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span> <span class="mf">6.1</span><span class="n">K</span> <span class="n">Dec</span> <span class="mi">27</span> <span class="mi">01</span><span class="p">:</span><span class="mi">15</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">traffic</span><span class="o">.</span><span class="n">pcap</span>
 </pre></div>
