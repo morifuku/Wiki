@@ -83,18 +83,31 @@
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
 <li><a class="reference internal" href="#">📗 OAI Full Stack 5G-NR RF 構築ログ解説</a><ul>
-<li><a class="reference internal" href="#docker-ce">🟩 Docker-ceをインストール</a></li>
+<li><a class="reference internal" href="#docker-ce">🟩 Docker-ceをインストール</a><ul>
+<li><a class="reference internal" href="#yaml">YAMLファイルをコピーして、作業場所に移動</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#dockerhubcontainer-network-function-cnf">🟩 DockerHubからContainer Network Function (CNF) 取得と確認</a></li>
-<li><a class="reference internal" href="#docker-composecnf">🟩 Docker composeでCNFを起動する</a><ul>
+<li><a class="reference internal" href="#docker-composecnfbridgecreate">🟩 Docker composeでCNFとbridgeをcreateする</a><ul>
+<li><a class="reference internal" href="#rfsim5g-publicrfsim5g-traffic">🟨 rfsim5g-publicとrfsim5g-trafficのブリッジもできている</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bridgetcpdump">🟩 別ターミナルで、bridgeをtcpdump開始</a></li>
+<li><a class="reference internal" href="#cnf">🟩 CNFを起動する</a><ul>
 <li><a class="reference internal" href="#amfsmfupfdn">🟨 AMF、SMF、UPF、DNの起動</a></li>
 <li><a class="reference internal" href="#id1">🟨 起動確認</a></li>
-<li><a class="reference internal" href="#rfsim5g-publicrfsim5g-traffic">🟨 rfsim5g-publicとrfsim5g-trafficのブリッジもできている</a></li>
 <li><a class="reference internal" href="#gnb">🟨 gNBの起動</a></li>
 <li><a class="reference internal" href="#nr-ue">🟨 NR-UEの起動</a></li>
 <li><a class="reference internal" href="#id2">🟨 NR-UEの中に入ってみる</a></li>
 </ul>
 </li>
-<li><a class="reference internal" href="#id3">🟩 お掃除</a></li>
+<li><a class="reference internal" href="#id3">🟩 停止とお掃除</a></li>
+<li><a class="reference internal" href="#pcap">🟩 PCAP確認</a><ul>
+<li><a class="reference internal" href="#gnb-amf">🟨 gNB-AMF間</a></li>
+<li><a class="reference internal" href="#amf-smfsbi">🟨 AMF-SMF間などのSBI</a></li>
+<li><a class="reference internal" href="#smf-upfpfcp">🟨 SMF-UPF間のPFCP</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -106,13 +119,26 @@
     
   <section class="tex2jax_ignore mathjax_ignore" id="oai-full-stack-5g-nr-rf">
 <h1>📗 OAI Full Stack 5G-NR RF 構築ログ解説<a class="headerlink" href="#oai-full-stack-5g-nr-rf" title="Link to this heading">¶</a></h1>
-<p class="page-dates">2026/12/26公開 2026/12/26更新</p>
+<p class="page-dates">2026/12/26公開 2026/12/27更新</p>
 <section id="docker-ce">
 <h2>🟩 Docker-ceをインストール<a class="headerlink" href="#docker-ce" title="Link to this heading">¶</a></h2>
 <p>以下のようにClaudeにお任せ</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">docker</span><span class="o">-</span><span class="n">ceをセットアップして</span>
 </pre></div>
 </div>
+<section id="yaml">
+<h3>YAMLファイルをコピーして、作業場所に移動<a class="headerlink" href="#yaml" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><ul>
+<li><p>$ OAIは、OAIをcloneした場所</p></li>
+</ul>
+</li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cp -r $OAI$/ci-scripts .
+$ cd ci-scripts/yaml_files/5g_rfsimulator
+</pre></div>
+</div>
+</section>
 </section>
 <section id="dockerhubcontainer-network-function-cnf">
 <h2>🟩 DockerHubからContainer Network Function (CNF) 取得と確認<a class="headerlink" href="#dockerhubcontainer-network-function-cnf" title="Link to this heading">¶</a></h2>
@@ -141,16 +167,45 @@ oaisoftwarealliance/trf-gen-cn5g:latest   3f9ab2e401d2        370MB         84.4
 </pre></div>
 </div>
 </section>
-<section id="docker-composecnf">
-<h2>🟩 Docker composeでCNFを起動する<a class="headerlink" href="#docker-composecnf" title="Link to this heading">¶</a></h2>
+<section id="docker-composecnfbridgecreate">
+<h2>🟩 Docker composeでCNFとbridgeをcreateする<a class="headerlink" href="#docker-composecnfbridgecreate" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose create mysql oai-amf oai-smf oai-upf oai-ext-dn
+</pre></div>
+</div>
+<section id="rfsim5g-publicrfsim5g-traffic">
+<h3>🟨 rfsim5g-publicとrfsim5g-trafficのブリッジもできている<a class="headerlink" href="#rfsim5g-publicrfsim5g-traffic" title="Link to this heading">¶</a></h3>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ifconfig
+rfsim5g-public: flags=4099&lt;UP,BROADCAST,MULTICAST&gt;  mtu 1500
+        inet 192.168.71.129  netmask 255.255.255.192  broadcast 192.168.71.191
+        ether aa:c9:63:74:09:20  txqueuelen 0  (Ethernet)
+        RX packets 0  bytes 0 (0.0 B)
+        RX errors 0  dropped 0  overruns 0  frame 0
+        TX packets 0  bytes 0 (0.0 B)
+        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
+
+rfsim5g-traffic: flags=4099&lt;UP,BROADCAST,MULTICAST&gt;  mtu 1500
+        inet 192.168.72.129  netmask 255.255.255.192  broadcast 192.168.72.191
+        ether 5e:3b:9c:7b:e8:e0  txqueuelen 0  (Ethernet)
+</pre></div>
+</div>
+</section>
+</section>
+<section id="bridgetcpdump">
+<h2>🟩 別ターミナルで、bridgeをtcpdump開始<a class="headerlink" href="#bridgetcpdump" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ターミナルA: 制御系 (SBI, N4/PFCP, MySQL, 後でgNBのN2/N3)</span>
+<span class="n">tcpdump</span> <span class="o">-</span><span class="n">i</span> <span class="n">rfsim5g</span><span class="o">-</span><span class="n">public</span> <span class="o">-</span><span class="n">nn</span> <span class="o">-</span><span class="n">s0</span> <span class="o">-</span><span class="n">U</span> <span class="o">-</span><span class="n">Z</span> <span class="n">root</span> <span class="o">-</span><span class="n">w</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">pcap</span> <span class="ow">not</span> <span class="n">tcp</span> <span class="n">port</span> <span class="mi">4043</span>
+
+<span class="c1"># ターミナルB: N6側 (UPF - ext-dn)</span>
+<span class="n">tcpdump</span> <span class="o">-</span><span class="n">i</span> <span class="n">rfsim5g</span><span class="o">-</span><span class="n">traffic</span> <span class="o">-</span><span class="n">nn</span> <span class="o">-</span><span class="n">s0</span> <span class="o">-</span><span class="n">U</span> <span class="o">-</span><span class="n">Z</span> <span class="n">root</span> <span class="o">-</span><span class="n">w</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">traffic</span><span class="o">.</span><span class="n">pcap</span> <span class="ow">not</span> <span class="n">tcp</span> <span class="n">port</span> <span class="mi">4043</span>
+</pre></div>
+</div>
+<p>無線IQデータ (TCP 4043) が大量に流れるので取らないようにする。gNBとUEの間の「電波」をTCPで送っているので、通信していなくても流れ続けます。</p>
+</section>
+<section id="cnf">
+<h2>🟩 CNFを起動する<a class="headerlink" href="#cnf" title="Link to this heading">¶</a></h2>
 <section id="amfsmfupfdn">
 <h3>🟨 AMF、SMF、UPF、DNの起動<a class="headerlink" href="#amfsmfupfdn" title="Link to this heading">¶</a></h3>
-<ul class="simple">
-<li><p>$ OAIは、OAIをcloneした場所</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">docker-compose</span></code> コマンドは、<code class="docutils literal notranslate"><span class="pre">docker</span> <span class="pre">compose</span></code> になっている</p></li>
-</ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cd $OAI/ci-scripts/yaml_files/5g_rfsimulator
-$ docker compose up -d mysql oai-amf oai-smf oai-upf oai-ext-dn
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose up -d mysql oai-amf oai-smf oai-upf oai-ext-dn
 [+] up 7/7
  ✔ Network rfsim5g-oai-public-net  Created
  ✔ Network rfsim5g-oai-traffic-net Created
@@ -174,38 +229,6 @@ rfsim5g-oai-amf      oaisoftwarealliance/oai-amf:v2.2.2        "/openair-amf/bin
 rfsim5g-oai-ext-dn   oaisoftwarealliance/trf-gen-cn5g:latest   "/bin/bash -c ' ipta…"   oai-ext-dn   About a minute ago   Up About a minute (healthy)   
 rfsim5g-oai-smf      oaisoftwarealliance/oai-smf:v2.2.2        "/openair-smf/bin/oa…"   oai-smf      About a minute ago   Up About a minute (healthy)   80/tcp, 5342-5344/tcp, 9090/tcp, 8805/udp
 rfsim5g-oai-upf      oaisoftwarealliance/oai-upf:v2.2.2        "sh /openair-upf/bin…"   oai-upf      About a minute ago   Up About a minute (healthy)   2152/udp, 8805/udp, 5342-5344/tcp
-</pre></div>
-</div>
-</section>
-<section id="rfsim5g-publicrfsim5g-traffic">
-<h3>🟨 rfsim5g-publicとrfsim5g-trafficのブリッジもできている<a class="headerlink" href="#rfsim5g-publicrfsim5g-traffic" title="Link to this heading">¶</a></h3>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ ifconfig
-docker0: flags=4099&lt;UP,BROADCAST,MULTICAST&gt;  mtu 1500
-        inet 172.17.0.1  netmask 255.255.0.0  broadcast 172.17.255.255
-        inet6 fe80::25:64ff:feb7:cefa  prefixlen 64  scopeid 0x20&lt;link&gt;
-        ether 02:25:64:b7:ce:fa  txqueuelen 0  (Ethernet)
-        RX packets 48  bytes 2750 (2.7 KB)
-        RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 74  bytes 547988 (547.9 KB)
-        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0  
-
-rfsim5g-public: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu 1500
-        inet 192.168.71.129  netmask 255.255.255.192  broadcast 192.168.71.191
-        inet6 fe80::c81c:d4ff:fe93:c69e  prefixlen 64  scopeid 0x20&lt;link&gt;
-        ether ca:1c:d4:93:c6:9e  txqueuelen 0  (Ethernet)
-        RX packets 13  bytes 364 (364.0 B)
-        RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 5  bytes 526 (526.0 B)
-        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
-
-rfsim5g-traffic: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu 1500
-        inet 192.168.72.129  netmask 255.255.255.192  broadcast 192.168.72.191
-        inet6 fe80::acf0:a8ff:fe98:a512  prefixlen 64  scopeid 0x20&lt;link&gt;
-        ether ae:f0:a8:98:a5:12  txqueuelen 0  (Ethernet)
-        RX packets 0  bytes 0 (0.0 B)
-        RX errors 0  dropped 0  overruns 0  frame 0
-        TX packets 0  bytes 0 (0.0 B)
-        TX errors 0  dropped 0 overruns 0  carrier 0  collisions 0
 </pre></div>
 </div>
 </section>
@@ -256,11 +279,10 @@ root@pc22b:~/openairinterface5g/ci-scripts/yaml_files/5g_rfsimulator#
 <section id="id2">
 <h3>🟨 NR-UEの中に入ってみる<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><p>GTPのトンネルを経由して、DNの世界に直結しているように見えている（はず）</p></li>
-<li><p>ここで <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">client</span></code> を起動して、DNにある <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">server</span></code> と通信を楽しむ（はず）</p></li>
+<li><p>GTPのトンネルを経由して、DNの世界に直結しているように見えている（はず。別途確認予定）</p></li>
+<li><p>ここで <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">client</span></code> を起動して、DNにある <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">server</span></code> と通信を楽しむ（はず。別途確認予定）</p></li>
 </ul>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>
-$ docker exec -it rfsim5g-oai-nr-ue /bin/bash
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker exec -it rfsim5g-oai-nr-ue /bin/bash
 root@58d6305a5522:/opt/oai-nr-ue# ifconfig
 eth0: flags=4163&lt;UP,BROADCAST,RUNNING,MULTICAST&gt;  mtu 1500
         inet 192.168.71.150  netmask 255.255.255.192  broadcast 192.168.71.191
@@ -291,11 +313,10 @@ root@58d6305a5522:/opt/oai-nr-ue# exit
 exit
 </pre></div>
 </div>
-<p>以下、準備中</p>
 </section>
 </section>
 <section id="id3">
-<h2>🟩 お掃除<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<h2>🟩 停止とお掃除<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker compose down
 [+] down 9/9
  ✔ Container rfsim5g-oai-nr-ue     Removed
@@ -309,6 +330,28 @@ exit
  ✔ Network rfsim5g-oai-traffic-net Removed
 </pre></div>
 </div>
+</section>
+<section id="pcap">
+<h2>🟩 PCAP確認<a class="headerlink" href="#pcap" title="Link to this heading">¶</a></h2>
+<p>取得したpcapを確認する</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">root</span><span class="nd">@pc22b</span><span class="p">:</span><span class="o">~/</span><span class="n">Stage</span><span class="o">/</span><span class="n">OAI</span><span class="o">.</span><span class="n">docker</span><span class="nd">@pc22b</span><span class="o">/</span><span class="n">ci</span><span class="o">-</span><span class="n">scripts</span><span class="o">/</span><span class="n">yaml_files</span><span class="o">/</span><span class="mi">5</span><span class="n">g_rfsimulator</span><span class="c1"># ll -h /tmp/*.pcap</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span>  <span class="mi">25</span><span class="n">K</span> <span class="n">Dec</span> <span class="mi">27</span> <span class="mi">01</span><span class="p">:</span><span class="mi">16</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">public</span><span class="o">.</span><span class="n">pcap</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span> <span class="mf">6.1</span><span class="n">K</span> <span class="n">Dec</span> <span class="mi">27</span> <span class="mi">01</span><span class="p">:</span><span class="mi">15</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">traffic</span><span class="o">.</span><span class="n">pcap</span>
+</pre></div>
+</div>
+<p>WireSharkでデコードしてみると、色々なやりとりが生々しく録れている。</p>
+<section id="gnb-amf">
+<h3>🟨 gNB-AMF間<a class="headerlink" href="#gnb-amf" title="Link to this heading">¶</a></h3>
+<p><img alt="" class="zoomable" src="_images/f6b4357cafed.png" /></p>
+</section>
+<section id="amf-smfsbi">
+<h3>🟨 AMF-SMF間などのSBI<a class="headerlink" href="#amf-smfsbi" title="Link to this heading">¶</a></h3>
+<p><img alt="" class="zoomable" src="_images/a8af49c2357c.png" /></p>
+</section>
+<section id="smf-upfpfcp">
+<h3>🟨 SMF-UPF間のPFCP<a class="headerlink" href="#smf-upfpfcp" title="Link to this heading">¶</a></h3>
+<p><img alt="" class="zoomable" src="_images/b383923767cc.png" /></p>
+</section>
 </section>
 </section>
 
