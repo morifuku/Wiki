@@ -129,10 +129,7 @@
 <section id="yaml">
 <h3>YAMLファイルをコピーして、作業場所に移動<a class="headerlink" href="#yaml" title="Link to this heading">¶</a></h3>
 <ul class="simple">
-<li><ul>
 <li><p>$ OAIは、OAIをcloneした場所</p></li>
-</ul>
-</li>
 </ul>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ cp -r $OAI$/ci-scripts .
 $ cd ci-scripts/yaml_files/5g_rfsimulator
@@ -199,7 +196,7 @@ rfsim5g-traffic: flags=4099&lt;UP,BROADCAST,MULTICAST&gt;  mtu 1500
 <span class="n">tcpdump</span> <span class="o">-</span><span class="n">i</span> <span class="n">rfsim5g</span><span class="o">-</span><span class="n">traffic</span> <span class="o">-</span><span class="n">nn</span> <span class="o">-</span><span class="n">s0</span> <span class="o">-</span><span class="n">U</span> <span class="o">-</span><span class="n">Z</span> <span class="n">root</span> <span class="o">-</span><span class="n">w</span> <span class="o">/</span><span class="n">tmp</span><span class="o">/</span><span class="n">traffic</span><span class="o">.</span><span class="n">pcap</span> <span class="ow">not</span> <span class="n">tcp</span> <span class="n">port</span> <span class="mi">4043</span>
 </pre></div>
 </div>
-<p>無線IQデータ (TCP 4043) が大量に流れるので取らないようにする。gNBとUEの間の「電波」をTCPで送っているので、通信していなくても流れ続けます。</p>
+<p>無線IQデータ (TCP 4043) が大量に流れるので取らないようにする。gNBとUEの間の「電波」をTCPで送っているので、通信していなくても流れ続ける。</p>
 </section>
 <section id="cnf">
 <h2>🟩 CNFを起動する<a class="headerlink" href="#cnf" title="Link to this heading">¶</a></h2>
@@ -280,7 +277,7 @@ root@pc22b:~/openairinterface5g/ci-scripts/yaml_files/5g_rfsimulator#
 <h3>🟨 NR-UEの中に入ってみる<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
 <ul class="simple">
 <li><p>GTPのトンネルを経由して、DNの世界に直結しているように見えている（はず。別途確認予定）</p></li>
-<li><p>ここで <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">client</span></code> を起動して、DNにある <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">server</span></code> と通信を楽しむ（はず。別途確認予定）</p></li>
+<li><p>ここで <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">client</span></code> を起動して、DNにある <code class="docutils literal notranslate"><span class="pre">iperf</span> <span class="pre">server</span></code> と通信を楽める（はず。別途確認予定）</p></li>
 </ul>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ docker exec -it rfsim5g-oai-nr-ue /bin/bash
 root@58d6305a5522:/opt/oai-nr-ue# ifconfig
