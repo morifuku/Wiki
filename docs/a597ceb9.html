@@ -98,13 +98,13 @@
     
   <section class="tex2jax_ignore mathjax_ignore" id="claudeicloudimap-mcp">
 <h1>🟦 ClaudeからiCloudメールにアクセスするIMAP MCP<a class="headerlink" href="#claudeicloudimap-mcp" title="Link to this heading">¶</a></h1>
-<p>Claude Duetから、icloud.comメールをレプリケーションしたローカルのIMAPサーバにアクセスできるようにして、 <strong>仕事</strong> をしてもらう。いわゆるIMAP MCPを作る。icloud.comメールだけでなく、IMAPアクセスできるメールサービスならすべて対応可能（gmail.com、yahoo.com、outlook.com等）となる。また、<a class="reference internal" href="675d40a9.html"><span class="std std-doc">ドキュメントRAG</span></a> からメールを読み込むAPIとなる。</p>
+<p>iCloudメールをレプリケーションしたローカルのIMAPサーバに、Claude Duetからアクセスできるようにして、 <strong>仕事</strong> をしてもらう。いわゆるIMAP MCPを作る。iCloudメールだけでなく、IMAPをサポートするメールサービスならすべて対応可能（gmail.com、yahoo.com、outlook.com等）となる。また、<a class="reference internal" href="675d40a9.html"><span class="std std-doc">ドキュメントRAG</span></a> からローカルメールを読み込むAPIとなる。</p>
 <section id="imap-mcp">
 <h2>🟨 現在のIMAP MCP構成<a class="headerlink" href="#imap-mcp" title="Link to this heading">¶</a></h2>
-<p><strong>仕事</strong> 以外のメールをClaudeに読まれたくないので、以下のようにしている。以前、GMailとClaudeを標準プラグインで繋いだら、全メールを読まれていて驚愕した。</p>
+<p><strong>仕事</strong> 以外のiCloudメールをClaudeに読まれたくないので、現在のIMAP MCPは以下のようにしている（以前、GMailとClaudeを標準プラグインで繋いだら、全てのGMailメールをClaudeに読まれていて驚愕した）。</p>
 <ul class="simple">
 <li><p>iCloudメールをThundarbirdでダウンロード</p></li>
-<li><p>ThundarbirdでClaudeに見せたいメールだけをフィルタリングして、ローカルIMAPサーバに転送</p></li>
+<li><p>Thundarbirdで <strong>仕事</strong> 対象のメールだけをフィルタリングして、ローカルIMAPサーバに転送</p></li>
 <li><p>ローカルIMAPサーバにアクセスするためのMCPをnginxに実装</p></li>
 <li><p>MCPからローカルIMAPサーバにアクセスできるようにする</p></li>
 <li><p>Claude側にIMAPアクセス用の <strong>カスタムコネクタ</strong> を登録する</p></li>
@@ -112,7 +112,7 @@
 </section>
 <section id="id1">
 <h2>🟨 シンプルなIMAP MCP構成<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
-<p>フィルタリングが不要なら、以下の構成となる。</p>
+<p>メールのフィルタリングが不要なら、以下の構成となる。</p>
 <ul class="simple">
 <li><p>iCloudメールとローカルIMAPサーバを同期させる</p></li>
 <li><p>ローカルIMAPサーバにアクセスするためのMCPをnginxに実装</p></li>
@@ -123,10 +123,10 @@
 <section id="id2">
 <h2>🟨 必要なもの<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
+<li><p>dovecot: ローカルIMAPサーバとして使用</p></li>
 <li><p>DNS登録: CluadeからMCPへアクセスできるように入り口を登録（mcp.hogehoge.com等）</p></li>
 <li><p>MCPアクセスにはhttpsが使われるので、証明書を作成してnginxに登録する</p></li>
 <li><p>nginx:  MCPを実装。URLはClaudeとMCPだけが知っているプリシェアドのもの</p></li>
-<li><p>dovecot: ローカルIMAPサーバとして使用</p></li>
 </ul>
 </section>
 <section id="contents">
