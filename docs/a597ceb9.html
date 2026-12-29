@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>🟦 ClaudeからiCloudメールにアクセス &#8212; Llama in Bliss</title>
+    <title>🟦 ClaudeからiCloudメールにアクセスするIMAP MCP &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
@@ -40,7 +40,7 @@
   <nav class="breadcrumbs" aria-label="現在位置">
     <a href="index.html">ホーム</a>
     <span class="sep">»</span><a href="62b19eba.html">🟪 ローカルLLM構築</a>
-    <span class="sep">»</span><span class="current">🟦 ClaudeからiCloudメールにアクセス</span>
+    <span class="sep">»</span><span class="current">🟦 ClaudeからiCloudメールにアクセスするIMAP MCP</span>
   </nav>
 </header>
 <div class="page">
@@ -59,7 +59,7 @@
 <ul class="current">
 <li class="toctree-l1 current"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (26)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="675d40a9.html">🟦 ドキュメントRAG (11)</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">🟦 ClaudeからiCloudメールにアクセス (4)</a><ul>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">🟦 ClaudeからiCloudメールにアクセスするIMAP MCP (4)</a><ul>
 <li class="toctree-l3"><a class="reference internal" href="659bb3fd.html">📗 nginxとdovecotのインストールと設定</a></li>
 <li class="toctree-l3"><a class="reference internal" href="fac9dca8.html">📗 MCPの実装</a></li>
 <li class="toctree-l3"><a class="reference internal" href="66bba94c.html">📗 通信経路の設定</a></li>
@@ -82,10 +82,10 @@
 <nav class="pagetoc" aria-labelledby="pagetoc-label">
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
-<li><a class="reference internal" href="#">🟦 ClaudeからiCloudメールにアクセス</a><ul>
-<li><a class="reference internal" href="#id1">🟨 現在の構成</a></li>
-<li><a class="reference internal" href="#id2">🟨 シンプルな構成</a></li>
-<li><a class="reference internal" href="#id3">🟨 必要なもの</a></li>
+<li><a class="reference internal" href="#">🟦 ClaudeからiCloudメールにアクセスするIMAP MCP</a><ul>
+<li><a class="reference internal" href="#imap-mcp">🟨 現在のIMAP MCP構成</a></li>
+<li><a class="reference internal" href="#id1">🟨 シンプルなIMAP MCP構成</a></li>
+<li><a class="reference internal" href="#id2">🟨 必要なもの</a></li>
 <li><a class="reference internal" href="#contents">🟩 Contents:</a></li>
 </ul>
 </li>
@@ -96,13 +96,11 @@
   <div class="content">
   <main class="body" role="main">
     
-  <section class="tex2jax_ignore mathjax_ignore" id="claudeicloud">
-<h1>🟦 ClaudeからiCloudメールにアクセス<a class="headerlink" href="#claudeicloud" title="Link to this heading">¶</a></h1>
-<p>Claude Duetから、icloud.comメールをレプリケーションしたローカルのIMAPサーバにアクセスできるようにして、 <strong>仕事</strong> をしてもらう。<br />
-icloud.comメールだけでなく、IMAPアクセスできるメールサービスならなんでも対応可能（gmail.com、yahoo.com、outlook.com等）。<br />
-<a class="reference internal" href="675d40a9.html"><span class="std std-doc">ドキュメントRAG</span></a> からもアクセスできるようにする予定。</p>
-<section id="id1">
-<h2>🟨 現在の構成<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
+  <section class="tex2jax_ignore mathjax_ignore" id="claudeicloudimap-mcp">
+<h1>🟦 ClaudeからiCloudメールにアクセスするIMAP MCP<a class="headerlink" href="#claudeicloudimap-mcp" title="Link to this heading">¶</a></h1>
+<p>Claude Duetから、icloud.comメールをレプリケーションしたローカルのIMAPサーバにアクセスできるようにして、 <strong>仕事</strong> をしてもらう。いわゆるIMAP MCPを作る。icloud.comメールだけでなく、IMAPアクセスできるメールサービスならすべて対応可能（gmail.com、yahoo.com、outlook.com等）となる。また、<a class="reference internal" href="675d40a9.html"><span class="std std-doc">ドキュメントRAG</span></a> からメールを読み込むAPIとなる。</p>
+<section id="imap-mcp">
+<h2>🟨 現在のIMAP MCP構成<a class="headerlink" href="#imap-mcp" title="Link to this heading">¶</a></h2>
 <p><strong>仕事</strong> 以外のメールをClaudeに読まれたくないので、以下のようにしている。以前、GMailとClaudeを標準プラグインで繋いだら、全メールを読まれていて驚愕した。</p>
 <ul class="simple">
 <li><p>iCloudメールをThundarbirdでダウンロード</p></li>
@@ -112,8 +110,8 @@ icloud.comメールだけでなく、IMAPアクセスできるメールサービ
 <li><p>Claude側にIMAPアクセス用の <strong>カスタムコネクタ</strong> を登録する</p></li>
 </ul>
 </section>
-<section id="id2">
-<h2>🟨 シンプルな構成<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<section id="id1">
+<h2>🟨 シンプルなIMAP MCP構成<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h2>
 <p>フィルタリングが不要なら、以下の構成となる。</p>
 <ul class="simple">
 <li><p>iCloudメールとローカルIMAPサーバを同期させる</p></li>
@@ -122,13 +120,13 @@ icloud.comメールだけでなく、IMAPアクセスできるメールサービ
 <li><p>Claude側にIMAPアクセス用の <strong>カスタムコネクタ</strong> を登録する</p></li>
 </ul>
 </section>
-<section id="id3">
-<h2>🟨 必要なもの<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<section id="id2">
+<h2>🟨 必要なもの<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p>DNS登録: CluadeからMCPへアクセスできるように入り口を登録（mcp.hogehoge.com等）</p></li>
-<li><p>MCPアクセスにhttpsを使うので、証明書を作成してnginxに登録</p></li>
+<li><p>MCPアクセスにはhttpsが使われるので、証明書を作成してnginxに登録する</p></li>
 <li><p>nginx:  MCPを実装。URLはClaudeとMCPだけが知っているプリシェアドのもの</p></li>
-<li><p>dovecot: ローカルIMAPサーバ</p></li>
+<li><p>dovecot: ローカルIMAPサーバとして使用</p></li>
 </ul>
 </section>
 <section id="contents">
