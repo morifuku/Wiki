@@ -90,7 +90,7 @@
 <li><a class="reference internal" href="#">📙 メカ概要</a><ul>
 <li><a class="reference internal" href="#q-2">🟩 Q: 写真のように2軸でいいですか？</a><ul>
 <li><a class="reference internal" href="#id2">🟨 向きに注意</a></li>
-<li><a class="reference internal" href="#id3">🟨 図1との違い</a></li>
+<li><a class="reference internal" href="#id3">🟨 実装概要の図との違い</a></li>
 <li><a class="reference internal" href="#id4">🟨 組む前の確認</a></li>
 </ul>
 </li>
@@ -106,7 +106,7 @@
     
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>📙 メカ概要<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
-<p class="page-dates">2026/12/23公開 2026/12/25更新</p>
+<p class="page-dates">2026/12/23公開 2026/12/29更新</p>
 <ul class="simple">
 <li><p>質問者: Shigeru Morifuku</p></li>
 <li><p>回答者: Claude Opus 5.6</p></li>
@@ -133,13 +133,14 @@
 <p>片方の軸が垂直だと、その軸は首振り（ヨー）になり、傾きを直せません。写真の状態なら、両端のどちらかを土台に固定して立てれば、この形になるはずです。</p>
 </section>
 <section id="id3">
-<h3>🟨 図1との違い<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
-<p>図1は2個のサーボが棒で台を押す形でしたが、写真は軸を積み重ねる形です。</p>
+<h3>🟨 実装概要の図との違い<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>実装概要の図（下図）では2個のサーボが棒で台を押す形でしたが、写真は軸を積み重ねる形です。</p>
 <ul class="simple">
 <li><p><strong>良い点</strong>: サーボの角度がほぼそのまま台の角度になり、棒の長さの換算が要りません。最初の1台にはこちらが簡単です。</p></li>
 <li><p><strong>弱い点</strong>: 下のサーボが、上のサーボと台の重さも支えます。また2軸の高さが離れているので、傾きを直すと台の位置が横に少しずれます。</p></li>
 </ul>
 <p>載せる物は軽くし、台の重心を上の軸に近づけると、動きが安定します。</p>
+<p><img alt="" class="zoomable" src="_images/319974688923.png" style="width: 774px;" /></p>
 </section>
 <section id="id4">
 <h3>🟨 組む前の確認<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
