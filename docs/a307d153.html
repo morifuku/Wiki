@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 センサー仕様 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/a307d153.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 メカ概要" href="7d35f25d.html" />
+    <link rel="prev" title="📙 実装概要" href="0e99f033.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b953ef3b.html">🟪 FPGA回路生成AI</a>
+    <span class="sep">»</span><a href="fc6f4c95.html">🟦 FPGAにNeural Networkを形成する</a>
+    <span class="sep">»</span><span class="current">📙 センサー仕様</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="d45d7e76.html">🟪 CUDAアプリ開発 (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (26)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (13)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="c8ed8d0d.html">🟦 クイックスタート (3)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="fc6f4c95.html">🟦 FPGAにNeural Networkを形成する (10)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="5727f78f.html">📙 水平台の動作原理</a></li>
+<li class="toctree-l3"><a class="reference internal" href="ffb50f42.html">📙 FPGAへのNN形成方式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="0e99f033.html">📙 実装概要</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 センサー仕様</a></li>
+<li class="toctree-l3"><a class="reference internal" href="7d35f25d.html">📙 メカ概要</a></li>
+<li class="toctree-l3"><a class="reference internal" href="6e6d0821.html">📙 回路図</a></li>
+<li class="toctree-l3"><a class="reference internal" href="5709620b.html">📗 Tang Nano 9Kピンマップ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="5d35865f.html">📗 パーツ配置と半田付け</a></li>
+<li class="toctree-l3"><a class="reference internal" href="0de61178.html">📗 キャリブレーション（自律学習）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="eb5f72a2.html">📗 ビットストリーム作成</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 用語集 (24)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ce4e39a3.html">🟪 wiki.morifuku.net について</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 センサー仕様</a><ul>
+<li><a class="reference internal" href="#q-kxr94-2050-3">🟩 Q: KXR94-2050（3軸加速度計）</a><ul>
+<li><a class="reference internal" href="#id2">🟨 できること、できないこと</a></li>
+<li><a class="reference internal" href="#id3">🟨 つなぎ方</a></li>
+<li><a class="reference internal" href="#id4">🟨 傾きの計算</a></li>
+<li><a class="reference internal" href="#id5">🟨 おすすめの進め方</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q-enc-03rc-r">🟩 Q: ENC-03RC-R（ジャイロ）</a><ul>
+<li><a class="reference internal" href="#id6">🟨 1個で足りる理由</a></li>
+<li><a class="reference internal" href="#id7">🟨 回路図から分かる特性</a></li>
+<li><a class="reference internal" href="#id8">🟨 注意: ゆっくりした回転が消える</a></li>
+<li><a class="reference internal" href="#id9">🟨 つなぎ方</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 センサー仕様<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/30公開 2026/12/30更新</p>
+<ul class="simple">
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/23</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-kxr94-2050-3">
+<h2>🟩 Q: KXR94-2050（3軸加速度計）<a class="headerlink" href="#q-kxr94-2050-3" title="Link to this heading">¶</a></h2>
+<p>3軸の加速度センサーです。KXR94-2050は±2gの3軸加速度計で、回る速さは測れません。</p>
+<section id="id2">
+<h3>🟨 できること、できないこと<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>用途</p></th>
+<th class="head"><p>可否</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>静止時やゆっくりした動きでの傾き測定</p></td>
+<td><p>◎</p></td>
+</tr>
+<tr class="row-odd"><td><p>PIDだけの水平台（ゆっくり動かす）</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-even"><td><p>素早い揺れの測定と先読み</p></td>
+<td><p>△ 誤差が大きい</p></td>
+</tr>
+</tbody>
+</table>
+<p>加速度センサーは、重力の向きから傾きを求めます。そのため、横に動かした加速度も「傾き」と誤って読みます。たとえば±5°・1Hzの揺れで、回転の中心から10cm離して付けると、<strong>最大約2°の誤差</strong>が出ます。これを補うのがジャイロです。</p>
+</section>
+<section id="id3">
+<h3>🟨 つなぎ方<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<p>出力はアナログ電圧で、Tang Nano 9KにはADCがないため、<strong>外付けのADCが必要</strong>です。8チャンネル・12ビット・SPIのMCP3208なら、1個で2モジュール分の6軸を読めます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>端子</p></th>
+<th class="head"><p>接続先</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>① Vdd</p></td>
+<td><p>3.3V</p></td>
+</tr>
+<tr class="row-odd"><td><p>② Enable</p></td>
+<td><p>Vdd（GNDだとスタンバイ）</p></td>
+</tr>
+<tr class="row-even"><td><p>③ GND</p></td>
+<td><p>GND（FPGA、ADCと共通）</p></td>
+</tr>
+<tr class="row-odd"><td><p>④ Vmux</p></td>
+<td><p>未接続</p></td>
+</tr>
+<tr class="row-even"><td><p>⑤ Self Test</p></td>
+<td><p>GND（Vddだとテスト用に出力がずれる）</p></td>
+</tr>
+<tr class="row-odd"><td><p>⑥⑦⑧ Out X/Y/Z</p></td>
+<td><p>MCP3208の入力</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>電源は3.3Vにします。</strong> 5Vでも動きますが、出力とADCの電圧が上がり、FPGAの3.3V入力を傷める恐れがあります。MCP3208の電源と基準電圧も3.3Vにそろえてください。</p></li>
+<li><p><strong>出力ごとに、GNDとの間に0.1μFを足します。</strong> 帯域が800Hzから約48Hzに下がり、ノイズとサーボの振動を減らせます。</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>🟨 傾きの計算<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>3.3V時は、0gで1.65V、1gあたり660mV変わります。水平付近では1°が約11.5mVなので、MCP3208なら約0.07°刻みで読めます。サーボの約0.5°より十分細かい値です。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="kt">float</span><span class="w"> </span><span class="n">ax</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">vx</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.65f</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.66f</span><span class="p">;</span><span class="w">   </span><span class="c1">// 単位: g</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">ay</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">vy</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.65f</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.66f</span><span class="p">;</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">az</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">vz</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="mf">1.65f</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.66f</span><span class="p">;</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">roll</span><span class="w">  </span><span class="o">=</span><span class="w"> </span><span class="n">atan2f</span><span class="p">(</span><span class="n">ay</span><span class="p">,</span><span class="w"> </span><span class="n">az</span><span class="p">);</span><span class="w">      </span><span class="c1">// 単位: rad</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">pitch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">atan2f</span><span class="p">(</span><span class="o">-</span><span class="n">ax</span><span class="p">,</span><span class="w"> </span><span class="n">sqrtf</span><span class="p">(</span><span class="n">ay</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">ay</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">az</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">az</span><span class="p">));</span>
+</pre></div>
+</div>
+<p>0gの電圧には個体差があるので、最初に水平に置いて測り、1.65Vをその値に置き換えます。</p>
+</section>
+<section id="id5">
+<h3>🟨 おすすめの進め方<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>手持ちの2個とMCP3208で</strong>、傾きの読み取りとゆっくり動くPIDの水平台を作ります。</p></li>
+<li><p><strong>先読みに進むときに</strong>、6軸IMUのモジュールを2個買います。SPIかI2Cで直接つながり、ADCも要りません。</p></li>
+</ol>
+<p>最初から先読みまで進めるつもりなら、MCP3208を買わずに6軸IMUを買うほうが近道です。計画中の倒立振子にもジャイロは必要なので、無駄になりません。</p>
+</section>
+</section>
+<section id="q-enc-03rc-r">
+<h2>🟩 Q: ENC-03RC-R（ジャイロ）<a class="headerlink" href="#q-enc-03rc-r" title="Link to this heading">¶</a></h2>
+<p><strong>使えます。しかも1個で足ります。</strong> このモジュールは本物のジャイロで、手持ちの部品だけで先読みまで試せる見込みです。前回「先読みには6軸IMUを2個買う」と書きましたが、まだ買わなくて大丈夫です。</p>
+<section id="id6">
+<h3>🟨 1個で足りる理由<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>水平台に必要な回転はロールとピッチの2軸で、このモジュールにはジャイロがちょうど2個あります。素早い揺れを測りたいのは土台側だけなので、次のように分けます。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>場所</p></th>
+<th class="head"><p>付けるもの</p></th>
+<th class="head"><p>役割</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>土台</p></td>
+<td><p>ENC-03RCモジュール＋KXR94の1個目</p></td>
+<td><p>揺れを測って先読みする</p></td>
+</tr>
+<tr class="row-odd"><td><p>台の上</p></td>
+<td><p>KXR94の2個目</p></td>
+<td><p>残った傾きをPIDでゆっくり直す</p></td>
+</tr>
+</tbody>
+</table>
+<p>アナログ出力は2＋3＋3＝8本で、<strong>MCP3208の8チャンネルにぴったり収まります</strong>。買い足す主な部品はMCP3208だけです。</p>
+</section>
+<section id="id7">
+<h3>🟨 回路図から分かる特性<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<p>ENC-03Rは±300°/sまで測れ、感度は0.67mV/(°/s)、静止時の出力は1.35Vです。回路図の定数を合わせると、次のようになります。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>項目</p></th>
+<th class="head"><p>計算</p></th>
+<th class="head"><p>結果</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>増幅</p></td>
+<td><p>1＋91k/10k</p></td>
+<td><p>約10倍</p></td>
+</tr>
+<tr class="row-odd"><td><p>OUTの感度</p></td>
+<td><p>0.67mV×10.1</p></td>
+<td><p>約6.8mV/(°/s)</p></td>
+</tr>
+<tr class="row-even"><td><p>測れる範囲</p></td>
+<td><p>出力が0Vに達するまで</p></td>
+<td><p>約±200°/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>低い側の限界</p></td>
+<td><p>4.7μFと100kΩ</p></td>
+<td><p><strong>約0.34Hz</strong></p></td>
+</tr>
+</tbody>
+</table>
+<p>±5°・1Hzの揺れは最大31°/sなので、範囲は十分です。</p>
+</section>
+<section id="id8">
+<h3>🟨 注意: ゆっくりした回転が消える<a class="headerlink" href="#id8" title="Link to this heading">¶</a></h3>
+<p>C6とR1（C7とR4）のハイパスフィルタが、静止時のずれを取り除く代わりに、ゆっくりした回転も消します。さらに、1Hzの揺れでは信号が約19°、時間にして約50ms進んで見えます。先読み時間と同じくらいのずれなので、<strong>補正は必須</strong>です。</p>
+<p>補正は計算で済みます。加速度の傾きと合わせる処理に、まとめて入れられます。</p>
+<div class="highlight-c notranslate"><div class="highlight"><pre><span></span><span class="c1">// 1軸分、dt = 0.001秒ごとに実行</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">TAU</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0.47f</span><span class="p">;</span><span class="w">           </span><span class="c1">// 4.7uF × 100kΩ</span>
+<span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">KP</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">,</span><span class="w"> </span><span class="n">KI</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">;</span><span class="w">  </span><span class="c1">// 初期値。実機で調整する</span>
+
+<span class="kt">float</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">(</span><span class="n">v_out</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v_rest</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">0.00677f</span><span class="p">;</span><span class="w">  </span><span class="c1">// °/s</span>
+<span class="kt">float</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">accel_angle</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">angle</span><span class="p">;</span><span class="w">          </span><span class="c1">// 加速度の傾きとの差（°）</span>
+<span class="n">s</span><span class="w">     </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">y</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">TAU</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KI</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">;</span><span class="w">       </span><span class="c1">// 消えた低い成分を復元</span>
+<span class="n">rate</span><span class="w">   </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s</span><span class="p">;</span><span class="w">                         </span><span class="c1">// 補正後の角速度</span>
+<span class="n">angle</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="p">(</span><span class="n">rate</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">KP</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">dt</span><span class="p">;</span><span class="w">          </span><span class="c1">// 傾き</span>
+</pre></div>
+</div>
+<p>先読みは、<code class="docutils literal notranslate"><span class="pre">angle</span> <span class="pre">+</span> <span class="pre">rate</span> <span class="pre">*</span> <span class="pre">遅れ時間</span></code>で計算できます。</p>
+</section>
+<section id="id9">
+<h3>🟨 つなぎ方<a class="headerlink" href="#id9" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>VCCは3.3V</strong>にし、MCP3208と電源、GNDをそろえます。</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">v_rest</span></code>は実測します。</strong> 電源を入れて数秒待ち、静止させたまま平均を取ります。設計値は1.35Vです。</p></li>
+<li><p><strong>向きを合わせます。</strong> 2つの検出軸を、サーボの2軸とそれぞれ平行にします。符号は手で傾けて確認します。</p></li>
+<li><p><strong>土台の回転中心の近くに付けます。</strong> KXR94の誤差が減ります。</p></li>
+</ul>
+<p>ENC-03Rは温度で出力がずれやすく、応答も50Hzまでの古い部品です。精度を上げたくなったら、そのとき6軸IMUに替えれば十分です。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="0e99f033.html"><span class="label">‹ 前へ</span><span class="title">📙 実装概要</span></a>
+      <a class="next" href="7d35f25d.html"><span class="label">次へ ›</span><span class="title">📙 メカ概要</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
