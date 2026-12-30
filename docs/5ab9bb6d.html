@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 100万機インベーダーのデモ &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/5ab9bb6d.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 100万機インベーダーのビルド手順" href="5c9cc88b.html" />
+    <link rel="prev" title="📙 CUDAアプリ開発の概要" href="057d8b7f.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="d45d7e76.html">🟪 CUDAアプリ開発</a>
+    <span class="sep">»</span><span class="current">📙 100万機インベーダーのデモ</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="d45d7e76.html">🟪 CUDAアプリ開発 (3)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="057d8b7f.html">📙 CUDAアプリ開発の概要</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 100万機インベーダーのデモ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5c9cc88b.html">📙 100万機インベーダーのビルド手順</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (26)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (12)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 用語集 (23)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ce4e39a3.html">🟪 wiki.morifuku.net について</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 100万機インベーダーのデモ</a><ul>
+<li><a class="reference internal" href="#q-100">🟩 Q: インベーダーゲームの巨大版。100万機のインベーダーが一斉に降りてくる</a><ul>
+<li><a class="reference internal" href="#id2">🟨 コード完成。検証開始！</a></li>
+<li><a class="reference internal" href="#id3">🟨 ゲーム内容</a></li>
+<li><a class="reference internal" href="#gpu">🟨 GPU搭載マシンでの動かし方</a></li>
+<li><a class="reference internal" href="#cuda">🟨 CUDAの題材として面白いところ</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>📙 100万機インベーダーのデモ<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/30公開 2026/12/30更新</p>
+<ul class="simple">
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/30</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-100">
+<h2>🟩 Q: インベーダーゲームの巨大版。100万機のインベーダーが一斉に降りてくる<a class="headerlink" href="#q-100" title="Link to this heading">¶</a></h2>
+<p>これはCUDA向きの題材です。100万機それぞれに独立した位置と状態を持たせ、毎フレーム移動、当たり判定、描画をします。実際に動くものを作り、ここ（Claudeの環境）にはGPUがないので、同じロジックをCPUでも動かせる形にして検証します。</p>
+<section id="id2">
+<h3>🟨 コード完成。検証開始！<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>CPU版は動きました。nvccでコンパイルできるかと、見た目を確認します。</p>
+<p>見栄えは期待どおりですが、自動操縦が基地をほぼ無傷で守りきるほど簡単です。難度を上げ、拡大時に敵を見上げられるカメラも足します。</p>
+<p>100万機のインベーダーが降りてくるゲームを作りました。まず下の動画を見てみてください。</p>
+<p><video class="embed-video" src="/_videos/8551c88ce54d.mp4" controls preload="metadata" playsinline></video></p>
+<p><strong>GPUでの実行だけは未確認です。</strong> この環境にGPUがないため、確認できたのは次の2点です。</p>
+<ul class="simple">
+<li><p>CUDA版は、CUDA 13.5のnvccでビルドが通る</p></li>
+<li><p>同じコードのCPU版は、ウィンドウでの操作も含めて動く（動画もCPU版の自動操縦）</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>🟨 ゲーム内容<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p>敵は1250列×800行で、ちょうど100万機です。1体ずつ位置と状態を持ちます。</p></li>
+<li><p>最初は隊列のまま降下し、ばらばらと離脱する敵が増えていきます。12秒後に<strong>ALL OUT ATTACK</strong>となり、前列から順に全員が突っ込んできます。</p></li>
+<li><p>自機は毎秒1,920発を扇状に連射し、クリックした場所に爆弾を落とせます。</p></li>
+<li><p>ホイールで拡大すると、1体ずつのドット絵が見えます。</p></li>
+<li><p>自動操縦は67万体を倒したところで負けました。狙って爆弾を使えば、もっと粘れるはずです。</p></li>
+</ul>
+</section>
+<section id="gpu">
+<h3>🟨 GPU搭載マシンでの動かし方<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>build-essential<span class="w"> </span>pkg-config<span class="w"> </span>libsdl2-dev<span class="w">   </span><span class="c1"># CUDA Toolkitは別途必要</span>
+unzip<span class="w"> </span>million-invaders.zip<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="nb">cd</span><span class="w"> </span>million-invaders
+make
+./invaders<span class="w"> </span>--verify<span class="w"> </span><span class="m">600</span><span class="w">    </span><span class="c1"># GPU版とCPU版の結果が完全に一致するか検査</span>
+./invaders<span class="w"> </span>--bench<span class="w"> </span><span class="m">1500</span><span class="w">    </span><span class="c1"># 画面なしで速度測定</span>
+./invaders<span class="w">                 </span><span class="c1"># 遊ぶ</span>
+</pre></div>
+</div>
+<p>SSH越しでは<code class="docutils literal notranslate"><span class="pre">--verify</span></code>と<code class="docutils literal notranslate"><span class="pre">--bench</span></code>だけにし、遊ぶときはGPU搭載マシンにつないだ画面で起動してください。操作方法はREADMEにあります。</p>
+</section>
+<section id="cuda">
+<h3>🟨 CUDAの題材として面白いところ<a class="headerlink" href="#cuda" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>当たり判定:</strong> 100万機×数千発の総当たりを避け、弾を格子に登録して、各敵が周囲9マスだけを調べます。</p></li>
+<li><p><strong>描画:</strong> OpenGLには頼らず、100万機が<code class="docutils literal notranslate"><span class="pre">atomicMax</span></code>で同時に画面へ書き込みます。</p></li>
+<li><p><strong>再現性:</strong> 状態をすべて整数で持ち、GPUとCPUの結果がビット単位で一致するように設計しました。</p></li>
+</ul>
+<p>CPU版は、ここの2コアで1フレーム約20〜30msでした。<code class="docutils literal notranslate"><span class="pre">--bench</span></code>の結果を貼ってもらえれば、RTX 3060との差を見て、1,000万機への拡張や高速化を検討できます。<code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code>も入れてあるので、GPU搭載マシンのClaude Codeで「敵にも弾を撃たせて」のように頼んで改造することもできます。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="057d8b7f.html"><span class="label">‹ 前へ</span><span class="title">📙 CUDAアプリ開発の概要</span></a>
+      <a class="next" href="5c9cc88b.html"><span class="label">次へ ›</span><span class="title">📙 100万機インベーダーのビルド手順</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>

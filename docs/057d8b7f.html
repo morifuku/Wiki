@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 CUDAアプリ開発の概要 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/057d8b7f.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 100万機インベーダーのデモ" href="5ab9bb6d.html" />
+    <link rel="prev" title="🟪 CUDAアプリ開発" href="d45d7e76.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="d45d7e76.html">🟪 CUDAアプリ開発</a>
+    <span class="sep">»</span><span class="current">📙 CUDAアプリ開発の概要</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="d45d7e76.html">🟪 CUDAアプリ開発 (3)</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 CUDAアプリ開発の概要</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5ab9bb6d.html">📙 100万機インベーダーのデモ</a></li>
+<li class="toctree-l2"><a class="reference internal" href="5c9cc88b.html">📙 100万機インベーダーのビルド手順</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (26)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (12)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 用語集 (23)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ce4e39a3.html">🟪 wiki.morifuku.net について</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 CUDAアプリ開発の概要</a><ul>
+<li><a class="reference internal" href="#q-visualstudio-codeclaude-codecuda">🟩 Q: VisualStudio CodeとClaude CodeでCUDAアプリの開発できる？どんなもの作れるの？</a><ul>
+<li><a class="reference internal" href="#id1">🟨 開発環境</a></li>
+<li><a class="reference internal" href="#id2">🟨 作れるもの</a></li>
+<li><a class="reference internal" href="#id3">🟨 コードの例</a></li>
+<li><a class="reference internal" href="#claude-code">🟨 Claude Codeに任せるときのコツ</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="cuda">
+<h1>📙 CUDAアプリ開発の概要<a class="headerlink" href="#cuda" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2026/12/30公開 2026/12/30更新</p>
+<ul class="simple">
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2026/12/30</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-visualstudio-codeclaude-codecuda">
+<h2>🟩 Q: VisualStudio CodeとClaude CodeでCUDAアプリの開発できる？どんなもの作れるの？<a class="headerlink" href="#q-visualstudio-codeclaude-codecuda" title="Link to this heading">¶</a></h2>
+<p>VisualStudio (VS) CodeとClaude Codeの組み合わせでCUDA開発はできます。コードはC++ベースなので、C/C++とpthreadの経験があればそのまま生きます。</p>
+<section id="id1">
+<h3>🟨 開発環境<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>GPUのあるUbuntu機にすべて入れ、手元のVS CodeからRemote-SSHでつなぐ構成が素直です。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>役割</p></th>
+<th class="head"><p>ツール</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>コンパイル</p></td>
+<td><p>CUDA Toolkit（nvcc）＋ CMake</p></td>
+</tr>
+<tr class="row-odd"><td><p>編集・デバッグ</p></td>
+<td><p>VS Code ＋ Nsight Visual Studio Code Edition</p></td>
+</tr>
+<tr class="row-even"><td><p>実装・ビルド・テストの反復</p></td>
+<td><p>Claude Code（VS Code拡張、または統合ターミナルのCLI）</p></td>
+</tr>
+<tr class="row-odd"><td><p>性能計測</p></td>
+<td><p>Nsight Systems / Nsight Compute</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>デバッグはLinux側で行います。</strong> Nsightの拡張が動くのはLinux上で、WindowsやMacの場合はエディタからLinux環境に接続して使います。WSL2内のCUDAアプリも、Windows側のVS Codeからデバッグ可能です。</p></li>
+<li><p><strong>WSL2への外部からの接続には注意が必要です。</strong> 別PCからSSHでWSLに入ると、カーネル内で止まらないという報告があります。ネイティブUbuntuのpc19のほうが無難です。</p></li>
+<li><p><strong>Claude CodeはGPUのあるマシンで動かします。</strong> そうすれば、ビルド、実行、エラー修正まで任せられます。Remote-SSHで拡張の調子が悪ければ、統合ターミナルで<code class="docutils literal notranslate"><span class="pre">claude</span></code>を使えば済みます。その場合は、拡張とは別にCLI本体のインストールが必要です。</p></li>
+</ul>
+</section>
+<section id="id2">
+<h3>🟨 作れるもの<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>CUDAは、同じ計算を大量のデータに並列で行う処理に向いています。</p>
+<ul class="simple">
+<li><p><strong>画像・映像:</strong> フィルタ、歪み補正、カメラ映像のリアルタイム処理、外観検査の前処理</p></li>
+<li><p><strong>信号処理:</strong> 多チャンネルFFT、振動解析による異常検知、SDR、音声処理</p></li>
+<li><p><strong>AI:</strong> 自作の推論エンジン、PyTorchのカスタム演算、llama.cppの改造</p></li>
+<li><p><strong>ベクトル検索:</strong> 総当たりの類似検索（Qdrantとの速度比較も面白い題材です）</p></li>
+<li><p><strong>シミュレーション:</strong> 流体、熱伝導、粒子、モンテカルロ法</p></li>
+<li><p><strong>描画:</strong> レイトレーシング、フラクタル、点群処理</p></li>
+</ul>
+<p>逆に、分岐だらけの処理、少量データ、PLC通信のようなI/O待ち中心の処理は速くなりません。工作機械アプリなら、通信はCPUで行い、集めた波形や画像の解析をGPUに回す形が合います。</p>
+</section>
+<section id="id3">
+<h3>🟨 コードの例<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="c1">// saxpy.cu : y = a*x + y を100万要素並列に計算</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cstdio&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;vector&gt;</span>
+<span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;cuda_runtime.h&gt;</span>
+
+<span class="n">__global__</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">saxpy</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="w"> </span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">float</span><span class="o">*</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">blockIdx</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">blockDim</span><span class="p">.</span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">threadIdx</span><span class="p">.</span><span class="n">x</span><span class="p">;</span><span class="w">  </span><span class="c1">// 自分の担当要素</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="n">n</span><span class="p">)</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">x</span><span class="p">[</span><span class="n">i</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="n">i</span><span class="p">];</span>
+<span class="p">}</span>
+
+<span class="kt">int</span><span class="w"> </span><span class="n">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">const</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="mi">20</span><span class="p">;</span>
+<span class="w">    </span><span class="n">std</span><span class="o">::</span><span class="n">vector</span><span class="o">&lt;</span><span class="kt">float</span><span class="o">&gt;</span><span class="w"> </span><span class="n">x</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">1.0f</span><span class="p">),</span><span class="w"> </span><span class="n">y</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">2.0f</span><span class="p">);</span>
+<span class="w">    </span><span class="kt">float</span><span class="w"> </span><span class="o">*</span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="o">*</span><span class="n">dy</span><span class="p">;</span>
+<span class="w">    </span><span class="n">cudaMalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">));</span>
+<span class="w">    </span><span class="n">cudaMalloc</span><span class="p">(</span><span class="o">&amp;</span><span class="n">dy</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">));</span>
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">),</span><span class="w"> </span><span class="n">cudaMemcpyHostToDevice</span><span class="p">);</span>
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">dy</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">),</span><span class="w"> </span><span class="n">cudaMemcpyHostToDevice</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">saxpy</span><span class="o">&lt;&lt;&lt;</span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="mi">255</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mi">256</span><span class="p">,</span><span class="w"> </span><span class="mi">256</span><span class="o">&gt;&gt;&gt;</span><span class="p">(</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="mf">3.0f</span><span class="p">,</span><span class="w"> </span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="n">dy</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">cudaMemcpy</span><span class="p">(</span><span class="n">y</span><span class="p">.</span><span class="n">data</span><span class="p">(),</span><span class="w"> </span><span class="n">dy</span><span class="p">,</span><span class="w"> </span><span class="n">n</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="k">sizeof</span><span class="p">(</span><span class="kt">float</span><span class="p">),</span><span class="w"> </span><span class="n">cudaMemcpyDeviceToHost</span><span class="p">);</span>
+<span class="w">    </span><span class="n">printf</span><span class="p">(</span><span class="s">"y[0] = %f, %s</span><span class="se">\n</span><span class="s">"</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span><span class="w"> </span><span class="n">cudaGetErrorString</span><span class="p">(</span><span class="n">cudaGetLastError</span><span class="p">()));</span>
+<span class="w">    </span><span class="n">cudaFree</span><span class="p">(</span><span class="n">dx</span><span class="p">);</span><span class="w"> </span><span class="n">cudaFree</span><span class="p">(</span><span class="n">dy</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvcc<span class="w"> </span>-O2<span class="w"> </span>saxpy.cu<span class="w"> </span>-o<span class="w"> </span>saxpy<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>./saxpy<span class="w">   </span><span class="c1"># y[0] = 5.000000, no error</span>
+</pre></div>
+</div>
+</section>
+<section id="claude-code">
+<h3>🟨 Claude Codeに任せるときのコツ<a class="headerlink" href="#claude-code" title="Link to this heading">¶</a></h3>
+<p>「動くが遅い」「たまに結果が違う」コードができやすいので、<code class="docutils literal notranslate"><span class="pre">CLAUDE.md</span></code>に次を書いておくと効きます。</p>
+<ul class="simple">
+<li><p>CPU版も作り、結果が一致するかテストする</p></li>
+<li><p>CUDA APIの戻り値を必ず確認する</p></li>
+<li><p>転送時間込みで速度を測る</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">compute-sanitizer</span></code>でメモリ違反と競合を調べる</p></li>
+</ul>
+<p>最初の題材には<strong>画像フィルタ</strong>がおすすめです。結果が目で見え、CPU版との速度差も分かりやすく、メモリ配置の最適化まで学べます。まずpc19で<code class="docutils literal notranslate"><span class="pre">nvidia-smi</span></code>と<code class="docutils literal notranslate"><span class="pre">nvcc</span> <span class="pre">--version</span></code>を実行し、結果を貼ってもらえれば、それに合わせた導入手順を出します。</p>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="d45d7e76.html"><span class="label">‹ 前へ</span><span class="title">🟪 CUDAアプリ開発</span></a>
+      <a class="next" href="5ab9bb6d.html"><span class="label">次へ ›</span><span class="title">📙 100万機インベーダーのデモ</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
