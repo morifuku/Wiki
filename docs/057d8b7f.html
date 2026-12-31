@@ -96,7 +96,7 @@
     
   <section class="tex2jax_ignore mathjax_ignore" id="cuda">
 <h1>📙 CUDAアプリ開発の概要<a class="headerlink" href="#cuda" title="Link to this heading">¶</a></h1>
-<p class="page-dates">2026/12/30公開 2026/12/30更新</p>
+<p class="page-dates">2026/12/30公開 2026/12/31更新</p>
 <ul class="simple">
 <li><p>回答者: Claude Opus 5.6</p></li>
 <li><p>回答日: 2026/12/30</p></li>
@@ -131,7 +131,7 @@
 </table>
 <ul class="simple">
 <li><p><strong>デバッグはLinux側で行います。</strong> Nsightの拡張が動くのはLinux上で、WindowsやMacの場合はエディタからLinux環境に接続して使います。WSL2内のCUDAアプリも、Windows側のVS Codeからデバッグ可能です。</p></li>
-<li><p><strong>WSL2への外部からの接続には注意が必要です。</strong> 別PCからSSHでWSLに入ると、カーネル内で止まらないという報告があります。ネイティブUbuntuのpc19のほうが無難です。</p></li>
+<li><p><strong>WSL2への外部からの接続には注意が必要です。</strong> 別PCからSSHでWSLに入ると、カーネル内で止まらないという報告があります。ネイティブUbuntuのほうが無難です。</p></li>
 <li><p><strong>Claude CodeはGPUのあるマシンで動かします。</strong> そうすれば、ビルド、実行、エラー修正まで任せられます。Remote-SSHで拡張の調子が悪ければ、統合ターミナルで<code class="docutils literal notranslate"><span class="pre">claude</span></code>を使えば済みます。その場合は、拡張とは別にCLI本体のインストールが必要です。</p></li>
 </ul>
 </section>
