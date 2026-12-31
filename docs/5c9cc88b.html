@@ -5,7 +5,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>📙 100万機インベーダーのビルド手順 &#8212; Llama in Bliss</title>
+    <title>📗 100万機インベーダーのビルド手順 &#8212; Llama in Bliss</title>
     <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
     <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
     <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
@@ -40,7 +40,7 @@
   <nav class="breadcrumbs" aria-label="現在位置">
     <a href="index.html">ホーム</a>
     <span class="sep">»</span><a href="d45d7e76.html">🟪 CUDAアプリ開発</a>
-    <span class="sep">»</span><span class="current">📙 100万機インベーダーのビルド手順</span>
+    <span class="sep">»</span><span class="current">📗 100万機インベーダーのビルド手順</span>
   </nav>
 </header>
 <div class="page">
@@ -61,7 +61,7 @@
 <li class="toctree-l1 current"><a class="reference internal" href="d45d7e76.html">🟪 CUDAアプリ開発 (3)</a><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="057d8b7f.html">📙 CUDAアプリ開発の概要</a></li>
 <li class="toctree-l2"><a class="reference internal" href="5ab9bb6d.html">📙 100万機インベーダーを作ろう</a></li>
-<li class="toctree-l2 current"><a class="current reference internal" href="#">📙 100万機インベーダーのビルド手順</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">📗 100万機インベーダーのビルド手順</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (13)</a></li>
@@ -77,7 +77,7 @@
 <nav class="pagetoc" aria-labelledby="pagetoc-label">
   <h3 id="pagetoc-label">このページの目次</h3>
   <ul>
-<li><a class="reference internal" href="#">📙 100万機インベーダーのビルド手順</a><ul>
+<li><a class="reference internal" href="#">📗 100万機インベーダーのビルド手順</a><ul>
 <li><a class="reference internal" href="#gpu">🟨 GPU環境確認</a></li>
 <li><a class="reference internal" href="#cuda">🟨 CUDAコンパイラードライバーのインストール</a></li>
 <li><a class="reference internal" href="#id2">🟨 メイク</a></li>
@@ -92,7 +92,7 @@
   <main class="body" role="main">
     
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
-<h1>📙 100万機インベーダーのビルド手順<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
+<h1>📗 100万機インベーダーのビルド手順<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
 <p class="page-dates">2026/12/30公開 2026/12/31更新</p>
 <section id="gpu">
 <h2>🟨 GPU環境確認<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h2>
@@ -165,12 +165,14 @@
 </section>
 <section id="id3">
 <h2>🟨 起動してみる<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
-<p>sshで接続しているとややこしいので、本体のコンソールで起動してみる。</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># cat inv.sh </span>
-<span class="c1">#!/bin/bash</span>
+<p>sshでリモートから接続しているとややこしいので、本体のコンソールで起動してみる。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ./inv.sh </span>
+</pre></div>
+</div>
+<p>inv.hの中身</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 <span class="n">export</span> <span class="n">SDL_KMSDRM_DEVICE_INDEX</span><span class="o">=</span><span class="mi">1</span>
-<span class="c1"># ./invaders</span>
-<span class="n">root</span><span class="nd">@pc19</span><span class="p">:</span><span class="o">~/</span><span class="n">Stage</span><span class="o">/</span><span class="n">Cuda</span><span class="nd">@pc19</span><span class="o">/</span><span class="n">million</span><span class="o">-</span><span class="n">invaders</span><span class="c1"># ./inv.sh </span>
+<span class="o">./</span><span class="n">invaders</span>
 </pre></div>
 </div>
 <p>デモビデオと同じ動きをした。GPUが2枚あるマシンなので、SDL_KMSDRM_DEVICE_INDEXでGPUの識別を設定しないとだめらしい。</p>
@@ -192,7 +194,7 @@
 </tr>
 </tbody>
 </table>
-<p>card0のRTX 3060でCUDAを動かして、card1のマザボのGPU（Intel UHD 630）で本体コンソールに映し出すということか。ちなみに、GPUのメモリを124MBしか消費してない。</p>
+<p>card0のRTX 3060でCUDAアプリを動かして、card1のマザボのGPU（Intel UHD 630）で本体コンソールに映し出すということか。ちなみに、GPUのメモリを124MBしか消費してない。</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># nvidia-smi</span>
 <span class="n">Thu</span> <span class="n">Dec</span> <span class="mi">31</span> <span class="mi">18</span><span class="p">:</span><span class="mi">23</span><span class="p">:</span><span class="mi">26</span> <span class="mi">2026</span>       
 <span class="o">+-----------------------------------------------------------------------------------------+</span>
@@ -214,7 +216,7 @@
 <span class="o">|=========================================================================================|</span>
 <span class="o">|</span>    <span class="mi">0</span>   <span class="n">N</span><span class="o">/</span><span class="n">A</span>  <span class="n">N</span><span class="o">/</span><span class="n">A</span>     <span class="mi">24198</span>      <span class="n">C</span>   <span class="o">./</span><span class="n">invaders</span>                                    <span class="mi">124</span><span class="n">MiB</span> <span class="o">|</span>
 <span class="o">+-----------------------------------------------------------------------------------------+</span>
-<span class="n">root</span><span class="nd">@pc19</span><span class="p">:</span><span class="o">~/</span><span class="n">Stage</span><span class="o">/</span><span class="n">Cuda</span><span class="nd">@pc19</span><span class="o">/</span><span class="n">million</span><span class="o">-</span><span class="n">invaders</span><span class="c1"># </span>
+<span class="c1"># </span>
 </pre></div>
 </div>
 </section>
