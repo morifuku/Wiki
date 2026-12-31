@@ -74,13 +74,150 @@
 </ul>
 
 </nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 100万機インベーダーのビルド手順</a><ul>
+<li><a class="reference internal" href="#gpu">🟨 GPU環境確認</a></li>
+<li><a class="reference internal" href="#cuda">🟨 CUDAコンパイラードライバーのインストール</a></li>
+<li><a class="reference internal" href="#id2">🟨 メイク</a></li>
+<li><a class="reference internal" href="#id3">🟨 起動してみる</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
   </aside>
   <div class="content">
   <main class="body" role="main">
     
   <section class="tex2jax_ignore mathjax_ignore" id="id1">
 <h1>📙 100万機インベーダーのビルド手順<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h1>
-<p class="page-dates">2026/12/30公開 2026/12/30更新</p>
+<p class="page-dates">2026/12/30公開 2026/12/31更新</p>
+<section id="gpu">
+<h2>🟨 GPU環境確認<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># nvidia-smi</span>
+<span class="n">Thu</span> <span class="n">Dec</span> <span class="mi">31</span> <span class="mi">17</span><span class="p">:</span><span class="mi">29</span><span class="p">:</span><span class="mi">34</span> <span class="mi">2026</span>       
+<span class="o">+-----------------------------------------------------------------------------------------+</span>
+<span class="o">|</span> <span class="n">NVIDIA</span><span class="o">-</span><span class="n">SMI</span> <span class="mf">550.163.01</span>             <span class="n">Driver</span> <span class="n">Version</span><span class="p">:</span> <span class="mf">550.163.01</span>     <span class="n">CUDA</span> <span class="n">Version</span><span class="p">:</span> <span class="mf">12.4</span>     <span class="o">|</span>
+<span class="o">|-----------------------------------------+------------------------+----------------------+</span>
+<span class="o">|</span> <span class="n">GPU</span>  <span class="n">Name</span>                 <span class="n">Persistence</span><span class="o">-</span><span class="n">M</span> <span class="o">|</span> <span class="n">Bus</span><span class="o">-</span><span class="n">Id</span>          <span class="n">Disp</span><span class="o">.</span><span class="n">A</span> <span class="o">|</span> <span class="n">Volatile</span> <span class="n">Uncorr</span><span class="o">.</span> <span class="n">ECC</span> <span class="o">|</span>
+<span class="o">|</span> <span class="n">Fan</span>  <span class="n">Temp</span>   <span class="n">Perf</span>          <span class="n">Pwr</span><span class="p">:</span><span class="n">Usage</span><span class="o">/</span><span class="n">Cap</span> <span class="o">|</span>           <span class="n">Memory</span><span class="o">-</span><span class="n">Usage</span> <span class="o">|</span> <span class="n">GPU</span><span class="o">-</span><span class="n">Util</span>  <span class="n">Compute</span> <span class="n">M</span><span class="o">.</span> <span class="o">|</span>
+<span class="o">|</span>                                         <span class="o">|</span>                        <span class="o">|</span>               <span class="n">MIG</span> <span class="n">M</span><span class="o">.</span> <span class="o">|</span>
+<span class="o">|=========================================+========================+======================|</span>
+<span class="o">|</span>   <span class="mi">0</span>  <span class="n">NVIDIA</span> <span class="n">GeForce</span> <span class="n">RTX</span> <span class="mi">3060</span>        <span class="n">Off</span> <span class="o">|</span>   <span class="mi">00000000</span><span class="p">:</span><span class="mi">01</span><span class="p">:</span><span class="mf">00.0</span> <span class="n">Off</span> <span class="o">|</span>                  <span class="n">N</span><span class="o">/</span><span class="n">A</span> <span class="o">|</span>
+<span class="o">|</span>  <span class="mi">0</span><span class="o">%</span>   <span class="mi">37</span><span class="n">C</span>    <span class="n">P8</span>             <span class="mi">13</span><span class="n">W</span> <span class="o">/</span>  <span class="mi">170</span><span class="n">W</span> <span class="o">|</span>   <span class="mi">10128</span><span class="n">MiB</span> <span class="o">/</span>  <span class="mi">12288</span><span class="n">MiB</span> <span class="o">|</span>      <span class="mi">0</span><span class="o">%</span>      <span class="n">Default</span> <span class="o">|</span>
+<span class="o">|</span>                                         <span class="o">|</span>                        <span class="o">|</span>                  <span class="n">N</span><span class="o">/</span><span class="n">A</span> <span class="o">|</span>
+<span class="o">+-----------------------------------------+------------------------+----------------------+</span>
+                                                                                         
+<span class="o">+-----------------------------------------------------------------------------------------+</span>
+<span class="o">|</span> <span class="n">Processes</span><span class="p">:</span>                                                                              <span class="o">|</span>
+<span class="o">|</span>  <span class="n">GPU</span>   <span class="n">GI</span>   <span class="n">CI</span>        <span class="n">PID</span>   <span class="n">Type</span>   <span class="n">Process</span> <span class="n">name</span>                              <span class="n">GPU</span> <span class="n">Memory</span> <span class="o">|</span>
+<span class="o">|</span>        <span class="n">ID</span>   <span class="n">ID</span>                                                               <span class="n">Usage</span>      <span class="o">|</span>
+<span class="o">|=========================================================================================|</span>
+<span class="o">|</span>    <span class="mi">0</span>   <span class="n">N</span><span class="o">/</span><span class="n">A</span>  <span class="n">N</span><span class="o">/</span><span class="n">A</span>      <span class="mi">2340</span>      <span class="n">C</span>   <span class="o">/</span><span class="n">root</span><span class="o">/</span><span class="n">llama</span><span class="o">-</span><span class="n">b13056</span><span class="o">/</span><span class="n">llama</span><span class="o">-</span><span class="n">server</span>             <span class="mi">10012</span><span class="n">MiB</span> <span class="o">|</span>
+<span class="o">|</span>    <span class="mi">0</span>   <span class="n">N</span><span class="o">/</span><span class="n">A</span>  <span class="n">N</span><span class="o">/</span><span class="n">A</span>      <span class="mi">2858</span>      <span class="n">G</span>   <span class="o">/</span><span class="n">usr</span><span class="o">/</span><span class="n">lib</span><span class="o">/</span><span class="n">xorg</span><span class="o">/</span><span class="n">Xorg</span>                              <span class="mi">4</span><span class="n">MiB</span> <span class="o">|</span>
+<span class="o">+-----------------------------------------------------------------------------------------+</span>
+<span class="c1"># </span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>NVIDIA GeForce RTX 3060</p></li>
+<li><p>CUDA Version: 12.4</p></li>
+<li><p>llama-serverが動いてメモリを消費しているので止める</p></li>
+</ul>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># systemctl disable llama-server</span>
+<span class="c1"># systemctl stop llama-server</span>
+</pre></div>
+</div>
+</section>
+<section id="cuda">
+<h2>🟨 CUDAコンパイラードライバーのインストール<a class="headerlink" href="#cuda" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># sudo apt install build-essential pkg-config libsdl2-dev</span>
+<span class="c1"># sudo apt install nvidia-cuda-toolkit</span>
+<span class="c1"># nvcc --version</span>
+<span class="n">nvcc</span><span class="p">:</span> <span class="n">NVIDIA</span> <span class="p">(</span><span class="n">R</span><span class="p">)</span> <span class="n">Cuda</span> <span class="n">compiler</span> <span class="n">driver</span>
+<span class="n">Copyright</span> <span class="p">(</span><span class="n">c</span><span class="p">)</span> <span class="mi">2005</span><span class="o">-</span><span class="mi">2023</span> <span class="n">NVIDIA</span> <span class="n">Corporation</span>
+<span class="n">Built</span> <span class="n">on</span> <span class="n">Fri_Jan__6_16</span><span class="p">:</span><span class="mi">45</span><span class="p">:</span><span class="mi">21</span><span class="n">_PST_2023</span>
+<span class="n">Cuda</span> <span class="n">compilation</span> <span class="n">tools</span><span class="p">,</span> <span class="n">release</span> <span class="mf">12.0</span><span class="p">,</span> <span class="n">V12</span><span class="mf">.0.140</span>
+<span class="n">Build</span> <span class="n">cuda_12</span><span class="mf">.0</span><span class="o">.</span><span class="n">r12</span><span class="mf">.0</span><span class="o">/</span><span class="n">compiler</span><span class="mf">.32267302_0</span>
+<span class="c1"># </span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>nvccのバージョンはV12.0.140</p></li>
+</ul>
+</section>
+<section id="id2">
+<h2>🟨 メイク<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h2>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># make NVCC="nvcc -DSDL_DISABLE_IMMINTRIN_H"</span>
+<span class="c1"># ls -l</span>
+<span class="o">-</span><span class="n">rwxr</span><span class="o">-</span><span class="n">xr</span><span class="o">-</span><span class="n">x</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span> <span class="mi">939752</span> <span class="n">Dec</span> <span class="mi">31</span> <span class="mi">17</span><span class="p">:</span><span class="mi">46</span> <span class="n">invaders</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span>  <span class="mi">25453</span> <span class="n">Dec</span> <span class="mi">30</span> <span class="mi">18</span><span class="p">:</span><span class="mi">48</span> <span class="n">main</span><span class="o">.</span><span class="n">cu</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span>    <span class="mi">565</span> <span class="n">Dec</span> <span class="mi">30</span> <span class="mi">18</span><span class="p">:</span><span class="mi">46</span> <span class="n">Makefile</span>
+<span class="o">-</span><span class="n">rw</span><span class="o">-</span><span class="n">r</span><span class="o">--</span><span class="n">r</span><span class="o">--</span> <span class="mi">1</span> <span class="n">root</span> <span class="n">root</span>   <span class="mi">1164</span> <span class="n">Dec</span> <span class="mi">30</span> <span class="mi">18</span><span class="p">:</span><span class="mi">52</span> <span class="n">README</span><span class="o">.</span><span class="n">md</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>NVCC=&quot;nvcc -DSDL_DISABLE_IMMINTRIN_H&quot;をつけないとmakeできなかった</p></li>
+<li><p>無事invadersという実行ファイルができている</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>🟨 起動してみる<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h2>
+<p>sshで接続しているとややこしいので、本体のコンソールで起動してみる。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># cat inv.sh </span>
+<span class="c1">#!/bin/bash</span>
+<span class="n">export</span> <span class="n">SDL_KMSDRM_DEVICE_INDEX</span><span class="o">=</span><span class="mi">1</span>
+<span class="c1"># ./invaders</span>
+<span class="n">root</span><span class="nd">@pc19</span><span class="p">:</span><span class="o">~/</span><span class="n">Stage</span><span class="o">/</span><span class="n">Cuda</span><span class="nd">@pc19</span><span class="o">/</span><span class="n">million</span><span class="o">-</span><span class="n">invaders</span><span class="c1"># ./inv.sh </span>
+</pre></div>
+</div>
+<p>デモビデオと同じ動きをした。GPUが2枚あるマシンなので、SDL_KMSDRM_DEVICE_INDEXでGPUの識別を設定しないとだめらしい。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>デバイス</p></th>
+<th class="head"><p>GPU</p></th>
+<th class="head"><p>モニター</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>card0</p></td>
+<td><p>NVIDIA RTX 3060</p></td>
+<td><p>すべての端子が未接続</p></td>
+</tr>
+<tr class="row-odd"><td><p>card1</p></td>
+<td><p>Intel UHD 630（オンボード）</p></td>
+<td><p>HDMI-A-1 に接続中</p></td>
+</tr>
+</tbody>
+</table>
+<p>card0のRTX 3060でCUDAを動かして、card1のマザボのGPU（Intel UHD 630）で本体コンソールに映し出すということか。ちなみに、GPUのメモリを124MBしか消費してない。</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># nvidia-smi</span>
+<span class="n">Thu</span> <span class="n">Dec</span> <span class="mi">31</span> <span class="mi">18</span><span class="p">:</span><span class="mi">23</span><span class="p">:</span><span class="mi">26</span> <span class="mi">2026</span>       
+<span class="o">+-----------------------------------------------------------------------------------------+</span>
+<span class="o">|</span> <span class="n">NVIDIA</span><span class="o">-</span><span class="n">SMI</span> <span class="mf">550.163.01</span>             <span class="n">Driver</span> <span class="n">Version</span><span class="p">:</span> <span class="mf">550.163.01</span>     <span class="n">CUDA</span> <span class="n">Version</span><span class="p">:</span> <span class="mf">12.4</span>     <span class="o">|</span>
+<span class="o">|-----------------------------------------+------------------------+----------------------+</span>
+<span class="o">|</span> <span class="n">GPU</span>  <span class="n">Name</span>                 <span class="n">Persistence</span><span class="o">-</span><span class="n">M</span> <span class="o">|</span> <span class="n">Bus</span><span class="o">-</span><span class="n">Id</span>          <span class="n">Disp</span><span class="o">.</span><span class="n">A</span> <span class="o">|</span> <span class="n">Volatile</span> <span class="n">Uncorr</span><span class="o">.</span> <span class="n">ECC</span> <span class="o">|</span>
+<span class="o">|</span> <span class="n">Fan</span>  <span class="n">Temp</span>   <span class="n">Perf</span>          <span class="n">Pwr</span><span class="p">:</span><span class="n">Usage</span><span class="o">/</span><span class="n">Cap</span> <span class="o">|</span>           <span class="n">Memory</span><span class="o">-</span><span class="n">Usage</span> <span class="o">|</span> <span class="n">GPU</span><span class="o">-</span><span class="n">Util</span>  <span class="n">Compute</span> <span class="n">M</span><span class="o">.</span> <span class="o">|</span>
+<span class="o">|</span>                                         <span class="o">|</span>                        <span class="o">|</span>               <span class="n">MIG</span> <span class="n">M</span><span class="o">.</span> <span class="o">|</span>
+<span class="o">|=========================================+========================+======================|</span>
+<span class="o">|</span>   <span class="mi">0</span>  <span class="n">NVIDIA</span> <span class="n">GeForce</span> <span class="n">RTX</span> <span class="mi">3060</span>        <span class="n">Off</span> <span class="o">|</span>   <span class="mi">00000000</span><span class="p">:</span><span class="mi">01</span><span class="p">:</span><span class="mf">00.0</span> <span class="n">Off</span> <span class="o">|</span>                  <span class="n">N</span><span class="o">/</span><span class="n">A</span> <span class="o">|</span>
+<span class="o">|</span> <span class="mi">53</span><span class="o">%</span>   <span class="mi">37</span><span class="n">C</span>    <span class="n">P2</span>             <span class="mi">45</span><span class="n">W</span> <span class="o">/</span>  <span class="mi">170</span><span class="n">W</span> <span class="o">|</span>     <span class="mi">130</span><span class="n">MiB</span> <span class="o">/</span>  <span class="mi">12288</span><span class="n">MiB</span> <span class="o">|</span>      <span class="mi">6</span><span class="o">%</span>      <span class="n">Default</span> <span class="o">|</span>
+<span class="o">|</span>                                         <span class="o">|</span>                        <span class="o">|</span>                  <span class="n">N</span><span class="o">/</span><span class="n">A</span> <span class="o">|</span>
+<span class="o">+-----------------------------------------+------------------------+----------------------+</span>
+                                                                                         
+<span class="o">+-----------------------------------------------------------------------------------------+</span>
+<span class="o">|</span> <span class="n">Processes</span><span class="p">:</span>                                                                              <span class="o">|</span>
+<span class="o">|</span>  <span class="n">GPU</span>   <span class="n">GI</span>   <span class="n">CI</span>        <span class="n">PID</span>   <span class="n">Type</span>   <span class="n">Process</span> <span class="n">name</span>                              <span class="n">GPU</span> <span class="n">Memory</span> <span class="o">|</span>
+<span class="o">|</span>        <span class="n">ID</span>   <span class="n">ID</span>                                                               <span class="n">Usage</span>      <span class="o">|</span>
+<span class="o">|=========================================================================================|</span>
+<span class="o">|</span>    <span class="mi">0</span>   <span class="n">N</span><span class="o">/</span><span class="n">A</span>  <span class="n">N</span><span class="o">/</span><span class="n">A</span>     <span class="mi">24198</span>      <span class="n">C</span>   <span class="o">./</span><span class="n">invaders</span>                                    <span class="mi">124</span><span class="n">MiB</span> <span class="o">|</span>
+<span class="o">+-----------------------------------------------------------------------------------------+</span>
+<span class="n">root</span><span class="nd">@pc19</span><span class="p">:</span><span class="o">~/</span><span class="n">Stage</span><span class="o">/</span><span class="n">Cuda</span><span class="nd">@pc19</span><span class="o">/</span><span class="n">million</span><span class="o">-</span><span class="n">invaders</span><span class="c1"># </span>
+</pre></div>
+</div>
+</section>
 </section>
 
 
