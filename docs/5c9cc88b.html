@@ -169,13 +169,13 @@
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># ./inv.sh </span>
 </pre></div>
 </div>
-<p>inv.hの中身</p>
+<p>inv.shの中身</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="ch">#!/bin/bash</span>
 <span class="n">export</span> <span class="n">SDL_KMSDRM_DEVICE_INDEX</span><span class="o">=</span><span class="mi">1</span>
 <span class="o">./</span><span class="n">invaders</span>
 </pre></div>
 </div>
-<p>デモビデオと同じ動きをした。GPUが2枚あるマシンなので、SDL_KMSDRM_DEVICE_INDEXで本体コンソールのGPUを設定しないとだめらしい。</p>
+<p>無事、デモビデオと同じ動きをした。GPUが2枚あるマシンなので、SDL_KMSDRM_DEVICE_INDEXで本体コンソールのGPUを指定しないとだめらしい。</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p>デバイス</p></th>
