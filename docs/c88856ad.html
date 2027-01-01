@@ -96,6 +96,11 @@
 <li><a class="reference internal" href="#id4">🟨 配布時の注意</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#id5">🟩 図示して</a><ul>
+<li><a class="reference internal" href="#nvcc-a-out">🟨 nvccでビルドした <code class="docutils literal notranslate"><span class="pre">a.out</span></code> に何が入るかの図</a></li>
+<li><a class="reference internal" href="#gpu">🟨 GPU起動経路</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -206,6 +211,25 @@ strace<span class="w"> </span>-f<span class="w"> </span>-e<span class="w"> </spa
 <span class="w">     </span>-gencode<span class="w"> </span><span class="nv">arch</span><span class="o">=</span>compute_86,code<span class="o">=</span>compute_86<span class="w"> </span>foo.cu<span class="w"> </span>-o<span class="w"> </span>foo
 </pre></div>
 </div>
+</section>
+</section>
+<section id="id5">
+<h2>🟩 図示して<a class="headerlink" href="#id5" title="Link to this heading">¶</a></h2>
+<p>2枚に分けます。</p>
+<section id="nvcc-a-out">
+<h3>🟨 nvccでビルドした <code class="docutils literal notranslate"><span class="pre">a.out</span></code> に何が入るかの図<a class="headerlink" href="#nvcc-a-out" title="Link to this heading">¶</a></h3>
+<p><img alt="" class="zoomable" src="_images/4766e90defb3.png" /></p>
+</section>
+<section id="gpu">
+<h3>🟨 GPU起動経路<a class="headerlink" href="#gpu" title="Link to this heading">¶</a></h3>
+<p><img alt="" class="zoomable" src="_images/b40b921b2d40.png" /></p>
+<p>要点は、<strong>cudartまではa.outの中、<code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code> から先は実行先マシンのドライバ</strong>、という境界です。</p>
+<p>2枚目の図では、次の点を省略しています。</p>
+<ul class="simple">
+<li><p><strong>ドアベルの後</strong>：GPUはドアベルで通知を受けると、キューに積まれたコマンドを自分で読みに行き、SMに仕事を割り当てます。</p></li>
+<li><p><strong>SASSの準備</strong>：GPUに合うSASSがfatbinになければ、<code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code> 側がPTXをJITコンパイルしてからGPUメモリに置きます。</p></li>
+<li><p><strong>完了待ち</strong>：CPUはドアベルを叩いたらすぐ先へ進み、<code class="docutils literal notranslate"><span class="pre">cudaDeviceSynchronize()</span></code> などで完了を待ちます。</p></li>
+</ul>
 </section>
 </section>
 </section>
