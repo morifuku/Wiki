@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 DPUの立ち位置 &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/7fdca4e6.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 NVIDIAによるMellanox買収" href="2e26dc63.html" />
+    <link rel="prev" title="📙 ASICでのチェックサム計算" href="a64cea97.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="d6edb00f.html">🟪 雑学</a>
+    <span class="sep">»</span><a href="11c60431.html">🟦 ネットワーク雑学</a>
+    <span class="sep">»</span><span class="current">📙 DPUの立ち位置</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d45d7e76.html">🟪 CUDAアプリ開発 (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (13)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (26)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (60)</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="cecc1a88.html">🟦 AI雑学 (17)</a></li>
+<li class="toctree-l2 current"><a class="reference internal" href="11c60431.html">🟦 ネットワーク雑学 (16)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="0956e544.html">📙 010677で始まる電話番号</a></li>
+<li class="toctree-l3"><a class="reference internal" href="a64cea97.html">📙 ASICでのチェックサム計算</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 DPUの立ち位置</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2e26dc63.html">📙 NVIDIAによるMellanox買収</a></li>
+<li class="toctree-l3"><a class="reference internal" href="00eb5cbe.html">📙 Scatter-Gather Listの通信方式が、うまくいく理由</a></li>
+<li class="toctree-l3"><a class="reference internal" href="09d8c67b.html">📙 pingに応答するもの</a></li>
+<li class="toctree-l3"><a class="reference internal" href="63da1888.html">📙 セキュリティベンダーの業態変化</a></li>
+<li class="toctree-l3"><a class="reference internal" href="2ad76d82.html">📙 モバイル網のHSSと固定網のHSS</a></li>
+<li class="toctree-l3"><a class="reference internal" href="7721ecbf.html">📙 中華NICはなぜ安い</a></li>
+<li class="toctree-l3"><a class="reference internal" href="c689484d.html">📙 基地局の位置情報</a></li>
+<li class="toctree-l3"><a class="reference internal" href="902cf3fe.html">📙 家庭向け10Gbp光回線サービスと契約する意味</a></li>
+<li class="toctree-l3"><a class="reference internal" href="be8a6533.html">📙 衛星基地局間のハンドオーバ</a></li>
+<li class="toctree-l3"><a class="reference internal" href="86ed0bed.html">📙 車載型基地局</a></li>
+<li class="toctree-l3"><a class="reference internal" href="34799906.html">📙 閉域ネットワークはセキュアなのか</a></li>
+<li class="toctree-l3"><a class="reference internal" href="7ef83775.html">📙 電波暗室と無響室</a></li>
+<li class="toctree-l3"><a class="reference internal" href="3845c77f.html">📙 電電公社の電柱に残る古い地名</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="48f2beb4.html">🟦 ロボット雑学 (11)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cc140676.html">🟦 化学の雑学 (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="371ecd9e.html">🟦 その他 (13)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="b520e0fb.html">🟪 用語集 (25)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="ce4e39a3.html">🟪 wiki.morifuku.net について</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 DPUの立ち位置</a><ul>
+<li><a class="reference internal" href="#q-cpugpudpu">🟩 Q: CPUとGPUの立ち位置はわかるが、DPUがよくわからない。どんなメリットあるの？</a><ul>
+<li><a class="reference internal" href="#id1">🟨 中身</a></li>
+<li><a class="reference internal" href="#id2">🟨 解決する問題</a></li>
+<li><a class="reference internal" href="#id3">🟨 メリット</a></li>
+<li><a class="reference internal" href="#smartnic">🟨 SmartNICとの違い</a></li>
+<li><a class="reference internal" href="#id4">🟨 必要になる場面</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#q">🟩 Q: コアやメモリ増やせば済む話と思った</a></li>
+<li><a class="reference internal" href="#q-dpdk">🟩 Q: たしかにDPDKとかはバカな処理にコアを専有させている</a></li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="dpu">
+<h1>📙 DPUの立ち位置<a class="headerlink" href="#dpu" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2027/01/01公開 2027/01/01更新</p>
+<ul class="simple">
+<li><p>質問者: Shigeru Morifuku</p></li>
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2027/1/1</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="q-cpugpudpu">
+<h2>🟩 Q: CPUとGPUの立ち位置はわかるが、DPUがよくわからない。どんなメリットあるの？<a class="headerlink" href="#q-cpugpudpu" title="Link to this heading">¶</a></h2>
+<p>DPU（Data Processing Unit）は、<strong>サーバーの「インフラ処理」をCPUから引き取る、NIC型の小さなコンピュータ</strong>です。CPUはアプリ、GPUは並列計算、DPUは「データの移動と、その途中の処理」を担当します。</p>
+<section id="id1">
+<h3>🟨 中身<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<p>普通のNICに、次のものを足した構成が典型です。</p>
+<ul class="simple">
+<li><p>汎用CPUコア（Armなど）と専用メモリ。多くはこの上で独自のLinuxが動く</p></li>
+<li><p>専用回路（暗号化、パケット処理、RDMA、圧縮など）</p></li>
+<li><p>ホストとつながるPCIeインターフェース</p></li>
+</ul>
+<p>ホストのOSから独立して動く点が、一般的なNICとの大きな違いです。代表例はNVIDIA BlueFieldで、AWSのNitroも同じ発想の仕組みです。</p>
+</section>
+<section id="id2">
+<h3>🟨 解決する問題<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p>仮想化環境やクラウドのサーバーでは、仮想スイッチ（OVS）、VXLAN、TLS/IPsec、ファイアウォール、ストレージ通信などもCPUが処理します。回線が100GbE、200GbEと速くなるほど、この負担でCPUコアが何個も埋まります。</p>
+<p>DPDKなら高速化はできますが、ポーリングでホストのコアを占有します。その処理ごとNIC側へ移すのがDPUです。</p>
+</section>
+<section id="id3">
+<h3>🟨 メリット<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<ol class="arabic simple">
+<li><p><strong>CPUコアが空く</strong>：空いた分をアプリやVMに回せます。クラウド事業者なら、売れるコアが増えます。</p></li>
+<li><p><strong>セキュリティを分離できる</strong>：ホストOSが乗っ取られても、ネットワーク制御やファイアウォールはDPU側に残せます（そのように構成した場合）。速度と並ぶ大きな利点です。</p></li>
+<li><p><strong>性能が安定する</strong>：専用回路で処理するので、遅延やジッタがホストの負荷に左右されにくくなります。</p></li>
+<li><p><strong>ストレージを仮想化できる</strong>：ネットワーク越しのストレージを、ホストにはローカルのNVMeとして見せられます。</p></li>
+<li><p><strong>GPUを待たせにくい</strong>：GPUクラスタで、通信やストレージI/Oの詰まりを減らせます。</p></li>
+</ol>
+</section>
+<section id="smartnic">
+<h3>🟨 SmartNICとの違い<a class="headerlink" href="#smartnic" title="Link to this heading">¶</a></h3>
+<p>境界は曖昧ですが、目安は次のとおりです。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>処理できる範囲</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>通常のNIC</p></td>
+<td><p>チェックサム、TSOなどの定型処理</p></td>
+</tr>
+<tr class="row-odd"><td><p>SmartNIC</p></td>
+<td><p>フロー処理や暗号化などもオフロード</p></td>
+</tr>
+<tr class="row-even"><td><p>DPU</p></td>
+<td><p>上記に加え、自前のOSで制御プログラムまで動かせる</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>🟨 必要になる場面<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<p>効果が出るのは、<strong>多数のVMやコンテナを動かすクラウド、大規模GPUクラスタ、100GbE級以上の環境</strong>です。</p>
+<p>一方、1〜10GbEの自宅や小規模LANでは、まず元が取れません。CPUに余裕があるうえ、本体価格、消費電力、管理するOSが1つ増える手間がかかるためです。低遅延やRDMAが目的なら、RDMA対応の通常のNICで足りることがほとんどです。</p>
+<p>また、DPUのArmコアはホストCPUより非力なのが普通です。専用回路に乗らない処理を移すと、かえって遅くなることがあります。</p>
+</section>
+</section>
+<section id="q">
+<h2>🟩 Q: コアやメモリ増やせば済む話と思った<a class="headerlink" href="#q" title="Link to this heading">¶</a></h2>
+<p>その感覚は、多くの環境で正しいです。CPUが足りないだけなら、コアを増やすほうが安くて簡単です。DPUが割に合うのは、次のどれかに当たるときです。</p>
+<p><strong>1. 台数が多い</strong></p>
+<p>たとえば64コアのうち16コアがインフラ処理に取られるとします。1台なら上位のCPUに替えれば済みますが、1万台だと16万コア分です。コア単位で課金されるソフトを使っていれば、ライセンス費も増えます。この規模なら、DPUを足すほうが安くなり得ます。</p>
+<p><strong>2. 汎用コアでは効率が悪い</strong></p>
+<p>200Gbpsで64バイトのパケットが流れ続けると、毎秒約3億個、1個あたり約3.4nsです。メモリアクセス1回が100ns前後なので、多数のコアで並列にさばくしかありません。専用回路なら、同じ処理をずっと少ない電力でこなせます。なお、これは最悪のケースで、大きいパケットが中心なら負担はかなり軽くなります。</p>
+<p><strong>3. 分離が目的</strong></p>
+<p>これだけは、コアやメモリをいくら増やしても解決しません。ホスト上で動くファイアウォールは、ホストのroot権限を取られれば止められてしまいます。別のコンピュータで動いていれば、ホスト側からは簡単に触れません。物理サーバーを丸ごと他人に貸すクラウドでは、特に重要です。</p>
+<p>1と2は結局コストの問題なので、コア増設と比べて安いほうを選べば十分です。<strong>コア増設では代えられないのは3だけ</strong>で、自分で管理するサーバーが数台という環境なら、「増やせば済む」で合っています。</p>
+</section>
+<section id="q-dpdk">
+<h2>🟩 Q: たしかにDPDKとかはバカな処理にコアを専有させている<a class="headerlink" href="#q-dpdk" title="Link to this heading">¶</a></h2>
+<p>そうですね、パケットが1つも来なくてもコア使用率は100%で、やっているのは「来た？」と聞き続けることだけです。</p>
+<p>ただ、高負荷時に限れば理にかなっています。割り込みやコンテキストスイッチには1回あたりµs単位のコストがかかることもあり、数ns〜数十nsおきにパケットが来る状況では、そのほうがよほど無駄です。ポーリングなら1回で32個などまとめて取れるので、忙しいほど効率が上がります。<strong>バカなのは暇なときだけ</strong>、とも言えます。</p>
+<p>そのため、中間的な方法もあります。</p>
+<ul class="simple">
+<li><p><strong>Linux標準のNAPI</strong>：最初は割り込みで起き、混んでいる間だけポーリングする</p></li>
+<li><p><strong>DPDKの割り込みモード</strong>：暇なときはRX割り込み待ちで眠る（<code class="docutils literal notranslate"><span class="pre">l3fwd-power</span></code>がサンプル）。復帰時に遅延が出る</p></li>
+<li><p><strong>AF_XDP</strong>：カーネルのドライバを使ったまま、カーネルの通常のネットワーク処理を迂回する。一般にDPDKより少し遅いが、コアを専有せずに使える</p></li>
+</ul>
+<p>DPUの場合も、ポーリングが消えるとは限りません。DPUのArmコア上でDPDKが回っている構成は普通にあり、その部分は<strong>バカな処理を安いコアに引っ越しさせただけ</strong>です。本当に効くのは、フローの最初のパケットだけソフトで判断し、以降は専用回路に任せる形です。OVSのハードウェアオフロードがこの方式で、2個目以降は基本的にどのCPUコアも通りません。</p>
+<p>このフローオフロードは、DPUでなくてもConnectX系など対応NICで使えます。コアの専有が気になるだけなら、DPUの前にこちらを検討するのが順当です。</p>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="a64cea97.html"><span class="label">‹ 前へ</span><span class="title">📙 ASICでのチェックサム計算</span></a>
+      <a class="next" href="2e26dc63.html"><span class="label">次へ ›</span><span class="title">📙 NVIDIAによるMellanox買収</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026,2027 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
