@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+
+<html lang="ja" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>📙 CUDAアプリを走らせるもの &#8212; Llama in Bliss</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/morifuku.css?v=f411a948" />
+    <link rel="stylesheet" type="text/css" href="_static/media.css?v=df41d558" />
+    <script src="_static/documentation_options.js?v=4eb6406d"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/translations.js?v=4755f45a"></script>
+    <script defer="defer" src="_static/youtube.js?v=894bc34c"></script>
+    <script defer="defer" src="_static/zoom.js?v=1260aa77"></script>
+    <link rel="canonical" href="https://wiki.morifuku.net/c88856ad.html" />
+    <link rel="icon" href="_static/llama.ico"/>
+    <link rel="index" title="索引" href="genindex.html" />
+    <link rel="search" title="検索" href="search.html" />
+    <link rel="next" title="📙 Neural Network" href="3cade51b.html" />
+    <link rel="prev" title="📙 CUDA" href="9aaec2eb.html" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://wiki.morifuku.net/llama.jpg">
+<script defer src="_static/pagetoc.js"></script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P82LK3ZSXZ"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-P82LK3ZSXZ');
+</script>
+  </head><body>
+<header class="site-header">
+  <div class="site-title">
+    <a href="index.html"><img class="logo" src="_static/llama.svg" alt=""><span>wiki.morifuku.net</span>
+    </a>
+  </div>
+  <nav class="breadcrumbs" aria-label="現在位置">
+    <a href="index.html">ホーム</a>
+    <span class="sep">»</span><a href="b520e0fb.html">🟪 用語集</a>
+    <span class="sep">»</span><a href="ad75a559.html">🟦 AI基礎</a>
+    <span class="sep">»</span><span class="current">📙 CUDAアプリを走らせるもの</span>
+  </nav>
+</header>
+<div class="page">
+  <aside class="sphinxsidebar" role="navigation">
+<search id="searchbox" style="display: none" role="search">
+  <h3 id="searchlabel">クイック検索</h3>
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"/>
+      <input type="submit" value="検索" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script>
+<nav class="globaltoc" aria-label="サイトナビゲーション">
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="f1fc17b1.html">🟪 5Gラボ構築 (10)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d45d7e76.html">🟪 CUDAアプリ開発 (3)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="b953ef3b.html">🟪 FPGA回路生成AI (13)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="6b650eba.html">🟪 イメージ生成AI (20)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="62b19eba.html">🟪 ローカルLLM構築 (26)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="3e0343c9.html">🟪 電子工作日記 (6)</a></li>
+<li class="toctree-l1"><a class="reference internal" href="d6edb00f.html">🟪 雑学 (59)</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="b520e0fb.html">🟪 用語集 (25)</a><ul class="current">
+<li class="toctree-l2 current"><a class="reference internal" href="ad75a559.html">🟦 AI基礎 (5)</a><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="dd79b157.html">📙 Attension</a></li>
+<li class="toctree-l3"><a class="reference internal" href="9aaec2eb.html">📙 CUDA</a></li>
+<li class="toctree-l3 current"><a class="current reference internal" href="#">📙 CUDAアプリを走らせるもの</a></li>
+<li class="toctree-l3"><a class="reference internal" href="3cade51b.html">📙 Neural Network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="03eadd84.html">📙 埋め込みモデル</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="c9a16c3f.html">🟦 イメージ生成 (14)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="33ee0fa4.html">🟦 エージェント (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="06b3c428.html">🟦 コマンド解説 (1)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="81a7a571.html">🟦 推論エンジン (3)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="d3ee76c1.html">🟦 電子回路 (1)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="ce4e39a3.html">🟪 wiki.morifuku.net について</a></li>
+</ul>
+
+</nav>
+<nav class="pagetoc" aria-labelledby="pagetoc-label">
+  <h3 id="pagetoc-label">このページの目次</h3>
+  <ul>
+<li><a class="reference internal" href="#">📙 CUDAアプリを走らせるもの</a><ul>
+<li><a class="reference internal" href="#nvcclibruntime-cuda">🟩 nvccで作られたファイルって、libとかruntimeとか入ってるの？CUDAアプリはどうやって動くの？</a><ul>
+<li><a class="reference internal" href="#id1">🟨 実行ファイルに入るもの</a></li>
+<li><a class="reference internal" href="#id2">🟨 動く仕組み</a></li>
+<li><a class="reference internal" href="#id3">🟨 自分で確認する方法</a></li>
+<li><a class="reference internal" href="#id4">🟨 配布時の注意</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+</nav>
+  </aside>
+  <div class="content">
+  <main class="body" role="main">
+    
+  <section class="tex2jax_ignore mathjax_ignore" id="cuda">
+<h1>📙 CUDAアプリを走らせるもの<a class="headerlink" href="#cuda" title="Link to this heading">¶</a></h1>
+<p class="page-dates">2027/01/01公開 2027/01/01更新</p>
+<ul class="simple">
+<li><p>回答者: Claude Opus 5.6</p></li>
+<li><p>回答日: 2027/1/1</p></li>
+<li><p>免責: 回答者は AI であり、間違えることがあります。</p></li>
+</ul>
+<section id="nvcclibruntime-cuda">
+<h2>🟩 nvccで作られたファイルって、libとかruntimeとか入ってるの？CUDAアプリはどうやって動くの？<a class="headerlink" href="#nvcclibruntime-cuda" title="Link to this heading">¶</a></h2>
+<p>はい、<strong>CUDAランタイム（cudart）は入っています</strong>。nvccはデフォルトで <code class="docutils literal notranslate"><span class="pre">libcudart_static.a</span></code> を静的リンクするからです。ただし、GPUを実際に動かすドライバ側のライブラリ（<code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code>）は入っておらず、実行するマシンに必要です。</p>
+<section id="id1">
+<h3>🟨 実行ファイルに入るもの<a class="headerlink" href="#id1" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>もの</p></th>
+<th class="head"><p>入るか</p></th>
+<th class="head"><p>補足</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>ホスト側コード（x86/ARM）</p></td>
+<td><p>○</p></td>
+<td><p>gccやMSVCがコンパイル</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU側コード（fatbin）</p></td>
+<td><p>○</p></td>
+<td><p>SASS（GPUの機械語）とPTX（中間コード）</p></td>
+</tr>
+<tr class="row-even"><td><p>CUDAランタイム</p></td>
+<td><p>○</p></td>
+<td><p>デフォルトは静的。<code class="docutils literal notranslate"><span class="pre">-cudart=shared</span></code> で <code class="docutils literal notranslate"><span class="pre">libcudart.so</span></code> に変更</p></td>
+</tr>
+<tr class="row-odd"><td><p>cuBLAS、cuFFTなど</p></td>
+<td><p>△</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">-lcublas</span></code> だと通常は動的リンクで、実行時に <code class="docutils literal notranslate"><span class="pre">.so</span></code> が必要</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code>（Driver API）</p></td>
+<td><p>×</p></td>
+<td><p>NVIDIAドライバに付属し、cudartが実行時に <code class="docutils literal notranslate"><span class="pre">dlopen</span></code> する</p></td>
+</tr>
+<tr class="row-odd"><td><p>カーネルドライバ（<code class="docutils literal notranslate"><span class="pre">nvidia.ko</span></code> など）</p></td>
+<td><p>×</p></td>
+<td><p>OS側にインストール</p></td>
+</tr>
+</tbody>
+</table>
+<p>普通のCUDAプログラムなら、実行先に必要なのは<strong>NVIDIAドライバだけ</strong>で、CUDA Toolkitは不要です。なお、<code class="docutils literal notranslate"><span class="pre">nvcc</span> <span class="pre">-c</span></code> で作った <code class="docutils literal notranslate"><span class="pre">.o</span></code> はリンク前なので、ランタイムは入っていません。</p>
+</section>
+<section id="id2">
+<h3>🟨 動く仕組み<a class="headerlink" href="#id2" title="Link to this heading">¶</a></h3>
+<p><strong>コンパイル時</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>foo.cu ─┬─ ホスト側 → gcc/MSVC ─────────────────┐
+        └─ GPU側 → PTX → ptxas → SASS → fatbin ─┴→ リンク → a.out
+                                     libcudart_static.a ↗
+</pre></div>
+</div>
+<p><strong>実行時</strong></p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>a.out（cudart内蔵）
+  ↓ dlopen
+libcuda.so（ユーザー空間ドライバ）
+  ↓ 初期化・メモリ確保など：ioctl    ↓ カーネル投入：mmap済み領域に直接書き込み
+nvidia.ko / nvidia-uvm.ko  ────────→  GPU
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">main()</span></code> の前に、nvccが生成した初期化コードがfatbinとカーネル関数をcudartに登録します。</p></li>
+<li><p>最初のCUDA呼び出しのころに、コンテキストが作られます。</p></li>
+<li><p>GPUに合うSASSがあれば、それをGPUメモリに転送します。なければ、ドライバがPTXをJITコンパイルします（結果は <code class="docutils literal notranslate"><span class="pre">~/.nv/ComputeCache</span></code> にキャッシュ）。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">kernel&lt;&lt;&lt;grid,</span> <span class="pre">block&gt;&gt;&gt;(args)</span></code> は、nvccによって <code class="docutils literal notranslate"><span class="pre">cudaLaunchKernel()</span></code> などの普通のC関数呼び出しに変換されています。</p></li>
+<li><p>ドライバがコマンドをリングバッファに積み、ドアベルレジスタを叩いてGPUに知らせます。投入のたびにシステムコールを呼ぶわけではないので高速です。</p></li>
+<li><p>GPUがコマンドを読み、ブロックを各SMに割り当て、32スレッド単位（warp）で実行します。</p></li>
+<li><p>CPU側は投入後すぐ先へ進みます。完了は <code class="docutils literal notranslate"><span class="pre">cudaDeviceSynchronize()</span></code> などで待ちます。</p></li>
+</ol>
+<p>GPUは、自分でプログラムを起動するのではなく、CPUから投げられた仕事を非同期に処理するデバイスです。DPDKやRDMAのキューとドアベルに近い構造です。</p>
+</section>
+<section id="id3">
+<h3>🟨 自分で確認する方法<a class="headerlink" href="#id3" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvcc<span class="w"> </span>foo.cu<span class="w"> </span>-o<span class="w"> </span>foo
+ldd<span class="w"> </span>foo<span class="w">                        </span><span class="c1"># libcudart.so も libcuda.so も出てこない</span>
+nvcc<span class="w"> </span>-cudart<span class="o">=</span>shared<span class="w"> </span>foo.cu<span class="w"> </span>-o<span class="w"> </span>foo_s
+ldd<span class="w"> </span>foo_s<span class="w">                      </span><span class="c1"># こちらは libcudart.so が出る</span>
+
+cuobjdump<span class="w"> </span>--list-elf<span class="w"> </span>foo<span class="w">       </span><span class="c1"># 入っているSASSの一覧</span>
+cuobjdump<span class="w"> </span>--list-ptx<span class="w"> </span>foo<span class="w">       </span><span class="c1"># 入っているPTXの一覧</span>
+cuobjdump<span class="w"> </span>-sass<span class="w"> </span>foo<span class="w">            </span><span class="c1"># GPU機械語の逆アセンブル</span>
+nvcc<span class="w"> </span>--dryrun<span class="w"> </span>foo.cu<span class="w">           </span><span class="c1"># nvccが内部で呼ぶコマンドを表示</span>
+strace<span class="w"> </span>-f<span class="w"> </span>-e<span class="w"> </span><span class="nv">trace</span><span class="o">=</span>openat,ioctl<span class="w"> </span>./foo<span class="w">   </span><span class="c1"># libcuda.so や /dev/nvidia* を開く様子</span>
+</pre></div>
+</div>
+</section>
+<section id="id4">
+<h3>🟨 配布時の注意<a class="headerlink" href="#id4" title="Link to this heading">¶</a></h3>
+<ul class="simple">
+<li><p><strong>ドライバが古い場合</strong>：ビルドに使ったCUDAに対してドライバが古すぎると、<code class="docutils literal notranslate"><span class="pre">CUDA</span> <span class="pre">driver</span> <span class="pre">version</span> <span class="pre">is</span> <span class="pre">insufficient</span> <span class="pre">for</span> <span class="pre">CUDA</span> <span class="pre">runtime</span> <span class="pre">version</span></code> などのエラーになります。</p></li>
+<li><p><strong>GPUの世代が違う場合</strong>：SASSは基本的に同じメジャー世代内でしか動きません。新しいGPUでも動かすにはPTXも入れておきます。例えば次の指定は、RTX 30系のSASSとPTXの両方を入れます。</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>nvcc<span class="w"> </span>-gencode<span class="w"> </span><span class="nv">arch</span><span class="o">=</span>compute_86,code<span class="o">=</span>sm_86<span class="w"> </span><span class="se">\</span>
+<span class="w">     </span>-gencode<span class="w"> </span><span class="nv">arch</span><span class="o">=</span>compute_86,code<span class="o">=</span>compute_86<span class="w"> </span>foo.cu<span class="w"> </span>-o<span class="w"> </span>foo
+</pre></div>
+</div>
+</section>
+</section>
+</section>
+
+
+  </main>
+    <nav class="prev-next" aria-label="前後のページ">
+      <a class="prev" href="9aaec2eb.html"><span class="label">‹ 前へ</span><span class="title">📙 CUDA</span></a>
+      <a class="next" href="3cade51b.html"><span class="label">次へ ›</span><span class="title">📙 Neural Network</span></a>
+    </nav>
+  </div>
+</div>
+<footer class="site-footer">© 2026,2027 森福茂 (Shigeru Morifuku)</footer>
+  </body>
+</html>
