@@ -106,7 +106,7 @@
 <p><strong>2. コマを画像で保存する</strong><br />
 <code class="docutils literal notranslate"><span class="pre">--ppm</span> <span class="pre">3</span> <span class="pre">frames</span></code>を付けると、3フレームに1枚、<code class="docutils literal notranslate"><span class="pre">fb</span></code>をPPM画像で保存します。PPMは短いヘッダの後にRGBを並べるだけの形式で、<code class="docutils literal notranslate"><span class="pre">savePPM()</span></code>は数行で済んでいます。</p>
 <p><strong>3. ffmpegで動画にする</strong><br />
-連番画像をH.264で圧縮し、1280×720に縮小しています。</p>
+<mark>連番画像をH.264で圧縮し、1280×720に縮小</mark> しています。</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>apt<span class="w"> </span>install<span class="w"> </span>ffmpeg
 make<span class="w"> </span>cpu
 mkdir<span class="w"> </span>-p<span class="w"> </span>frames
@@ -146,7 +146,7 @@ make
 <li><p>CPU版では、仮想画面でキーとマウスを操作した約10秒のプレイと、自動操縦120フレームを正しく録画できました。自動操縦の結果は録画の有無で変わりません。</p></li>
 <li><p>CUDA版は、nvcc 13.5でビルドが通ることだけを確認しました。<strong>RTX 3060での実行と録画は未確認です。</strong></p></li>
 </ul>
-<p>録画中は、変換にもCPUを使います。Ubuntu機で重く感じたら、終了時に出る「録画:」の行を貼ってください。省いた画面の数が分かるので、RTX 3060の動画変換機能(NVENC)への切り替えを検討できます。</p>
+<p>録画中は、変換にもCPUを使います。Ubuntu機で重く感じたら、終了時に出る「録画:」の行を貼ってください。省いた画面の数が分かるので、 <mark>RTX 3060の動画変換機能(NVENC)への切り替え</mark> を検討できます。</p>
 </section>
 </section>
 
