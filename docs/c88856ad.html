@@ -101,6 +101,13 @@
 <li><a class="reference internal" href="#gpu">🟨 GPU起動経路</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#gpupcie">🟩 GPUもPCIeデバイスなので、カーネルから直接見えるメモリ空間もあるのか</a><ul>
+<li><a class="reference internal" href="#nvidia-gpubar">🟨 NVIDIA GPUの主なBAR</a></li>
+<li><a class="reference internal" href="#id6">🟨 ユーザー空間からも見える</a></li>
+<li><a class="reference internal" href="#dma">🟨 大量転送にはDMAを使う</a></li>
+<li><a class="reference internal" href="#id7">🟨 手元で見る方法</a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -230,6 +237,77 @@ strace<span class="w"> </span>-f<span class="w"> </span>-e<span class="w"> </spa
 <li><p><strong>SASSの準備</strong>：GPUに合うSASSがfatbinになければ、<code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code> 側がPTXをJITコンパイルしてからGPUメモリに置きます。</p></li>
 <li><p><strong>完了待ち</strong>：CPUはドアベルを叩いたらすぐ先へ進み、<code class="docutils literal notranslate"><span class="pre">cudaDeviceSynchronize()</span></code> などで完了を待ちます。</p></li>
 </ul>
+</section>
+</section>
+<section id="gpupcie">
+<h2>🟩 GPUもPCIeデバイスなので、カーネルから直接見えるメモリ空間もあるのか<a class="headerlink" href="#gpupcie" title="Link to this heading">¶</a></h2>
+<p>はい、あります。普通のPCIeデバイスと同じく、GPUも<strong>BAR</strong>でレジスタやVRAMをホストの物理アドレス空間に出しています。OSのカーネルはそれを <code class="docutils literal notranslate"><span class="pre">ioremap</span></code> して、普通のメモリアクセス命令で読み書きできます。</p>
+<section id="nvidia-gpubar">
+<h3>🟨 NVIDIA GPUの主なBAR<a class="headerlink" href="#nvidia-gpubar" title="Link to this heading">¶</a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>BAR</p></th>
+<th class="head"><p>中身</p></th>
+<th class="head"><p>典型的なサイズ</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>BAR0</p></td>
+<td><p>制御レジスタ（MMIO）。最近の世代ではドアベルもここ</p></td>
+<td><p>16MB程度</p></td>
+</tr>
+<tr class="row-odd"><td><p>BAR1</p></td>
+<td><p><strong>VRAMを覗く窓</strong></p></td>
+<td><p>従来は256MB、Resizable BAR有効ならVRAM全体</p></td>
+</tr>
+<tr class="row-even"><td><p>BAR3</p></td>
+<td><p>ドライバ内部用の窓</p></td>
+<td><p>32MB程度</p></td>
+</tr>
+</tbody>
+</table>
+<p>BAR1が256MBの場合、VRAM全体は一度に見えません。GPU側のページテーブルで、窓の先をVRAMのどこに向けるかを切り替えます。</p>
+</section>
+<section id="id6">
+<h3>🟨 ユーザー空間からも見える<a class="headerlink" href="#id6" title="Link to this heading">¶</a></h3>
+<p>先ほどの図の「直接書き込み」がこれです。<code class="docutils literal notranslate"><span class="pre">nvidia.ko</span></code> がBARの一部をプロセスに <code class="docutils literal notranslate"><span class="pre">mmap</span></code> するので、以降 <code class="docutils literal notranslate"><span class="pre">libcuda.so</span></code> はシステムコールなしでドアベルを叩けます。DPDKがNICのBARを <code class="docutils literal notranslate"><span class="pre">mmap</span></code> するのと同じ手法です。</p>
+<p>ただし、<code class="docutils literal notranslate"><span class="pre">cudaMalloc()</span></code> が返すのはGPUの仮想アドレスです。BAR1に自動でマップされるわけではないので、通常はCPUから <code class="docutils literal notranslate"><span class="pre">*ptr</span></code> と参照すると落ちます。</p>
+</section>
+<section id="dma">
+<h3>🟨 大量転送にはDMAを使う<a class="headerlink" href="#dma" title="Link to this heading">¶</a></h3>
+<p>CPUからBAR1への書き込みはwrite combiningが効くのでそこそこ速いのですが、<strong>読み出しは非常に遅い</strong>です。キャッシュが効かず、毎回PCIeを往復するためです。そこで <code class="docutils literal notranslate"><span class="pre">cudaMemcpy</span></code> の大きな転送では、GPUのコピーエンジンがホストメモリにDMAします。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>向き</p></th>
+<th class="head"><p>仕組み</p></th>
+<th class="head"><p>用途</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>CPU → GPU</p></td>
+<td><p>BAR経由のMMIO</p></td>
+<td><p>ドアベル、レジスタ、小さなデータ</p></td>
+</tr>
+<tr class="row-odd"><td><p>GPU → ホストメモリ</p></td>
+<td><p>DMA（ページ固定が必要）</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cudaMemcpy</span></code>、<code class="docutils literal notranslate"><span class="pre">cudaHostAlloc</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>NIC → GPU</p></td>
+<td><p>NICがBAR1に直接DMA</p></td>
+<td><p>GPUDirect RDMA</p></td>
+</tr>
+</tbody>
+</table>
+<p>GPUDirect RDMAでは、NICのドライバが <code class="docutils literal notranslate"><span class="pre">nvidia_p2p_get_pages()</span></code> でVRAMの物理アドレスを得て、ホストメモリを経由せずに転送します。正式対応はデータセンター向けとワークステーション向けのGPUで、GeForceは対象外です。</p>
+</section>
+<section id="id7">
+<h3>🟨 手元で見る方法<a class="headerlink" href="#id7" title="Link to this heading">¶</a></h3>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>sudo<span class="w"> </span>lspci<span class="w"> </span>-vv<span class="w"> </span>-d<span class="w"> </span>10de:<span class="w">          </span><span class="c1"># Region 0, 1, 3 がBAR。Resizable BARの対応も出る</span>
+nvidia-smi<span class="w"> </span>-q<span class="w"> </span>-d<span class="w"> </span>MEMORY<span class="w">          </span><span class="c1"># "BAR1 Memory Usage" に窓のサイズと使用量</span>
+sudo<span class="w"> </span>grep<span class="w"> </span>-i<span class="w"> </span>nvidia<span class="w"> </span>/proc/iomem<span class="w">  </span><span class="c1"># 物理アドレス空間での位置</span>
+</pre></div>
+</div>
+<p>BAR1のTotalが256MiBならResizable BARは無効、VRAM容量以上なら有効です。</p>
 </section>
 </section>
 </section>
