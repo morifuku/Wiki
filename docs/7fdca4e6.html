@@ -108,7 +108,7 @@
 </ul>
 </li>
 <li><a class="reference internal" href="#q">🟩 Q: コアやメモリ増やせば済む話と思った</a></li>
-<li><a class="reference internal" href="#q-dpdk">🟩 Q: たしかにDPDKとかはバカな処理にコアを専有させている</a></li>
+<li><a class="reference internal" href="#q-dpdk">🟩 Q: たしかにDPDKとかはバカな処理にコアを占有させている</a></li>
 </ul>
 </li>
 </ul>
@@ -196,7 +196,7 @@
 <p>1と2は結局コストの問題なので、コア増設と比べて安いほうを選べば十分です。<strong>コア増設では代えられないのは3だけ</strong>で、自分で管理するサーバーが数台という環境なら、「増やせば済む」で合っています。</p>
 </section>
 <section id="q-dpdk">
-<h2>🟩 Q: たしかにDPDKとかはバカな処理にコアを専有させている<a class="headerlink" href="#q-dpdk" title="Link to this heading">¶</a></h2>
+<h2>🟩 Q: たしかにDPDKとかはバカな処理にコアを占有させている<a class="headerlink" href="#q-dpdk" title="Link to this heading">¶</a></h2>
 <p>そうですね、パケットが1つも来なくてもコア使用率は100%で、やっているのは「来た？」と聞き続けることだけです。</p>
 <p>ただ、高負荷時に限れば理にかなっています。割り込みやコンテキストスイッチには1回あたりµs単位のコストがかかることもあり、数ns〜数十nsおきにパケットが来る状況では、そのほうがよほど無駄です。ポーリングなら1回で32個などまとめて取れるので、忙しいほど効率が上がります。<strong>バカなのは暇なときだけ</strong>、とも言えます。</p>
 <p>そのため、中間的な方法もあります。</p>
